@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andromeda merger odds</title>
+<meta name="claude:search" content="An interactive simulation of whether the Milky Way and the Andromeda galaxy (M31) will merge in the next 10 billion years. A coloured map shows the merger probability for every possible sideways motion of M31, with each Hubble and Gaia measurement since 2012 drawn on it as an ellipse; clicking the map or moving sliders for proper motion, galaxy masses and the M33 and LMC satellites runs hundreds of fresh orbits in the browser and draws them with a probability-against-time curve. A Local Group collision calculator and orbit explorer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* VOICE everyday science for a curious amateur: exact numbers, calm ground, the simulation labelled as one
+   IDEA an astrometrist's proper-motion plot that you can click: every measurement of M31's sideways drift is an error ellipse, and each point is a different future
+   PICTURE the merger-probability map over M31's proper motion beside the live futures it implies: orbits in their own plane and the fraction merged against time
+   COLOUR white or deep night ground; Milky Way blue, M31 orange, satellites aqua; one violet ramp for probability; ink for your run
+   TYPE Literata 600 for titles and big figures, Source Sans 3 for text, labels and numbers
+   LAYOUT laptop: map left, futures and readouts right, controls under the map; phone: title, map, sticky readout, futures, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--panel:light-dark(#f4f5f7,#161a21);--ink:light-dark(#10131a,#e9ebf0);--ink2:light-dark(#4b5160,#b6bbc6);--muted:light-dark(#737985,#8d93a0);--grid:light-dark(#e7e8ec,#232833);--axis:light-dark(#b9bdc6,#454b59);--wash:light-dark(#e9ebef,#222731);--mw:light-dark(#2a78d6,#3987e5);--m31:light-dark(#eb6834,#d95926);--sat:light-dark(#1baf7a,#199e70);--v1:light-dark(#efedf9,#2b2742);--v2:light-dark(#d6d0f1,#3d3566);--v3:light-dark(#aa9fe3,#584b9a);--v4:light-dark(#7867c9,#7f6fd0);--v5:light-dark(#4a3aa7,#ada2ee);--serif:"Literata",Georgia,"Times New Roman",serif;--sans:"Source Sans 3","Segoe UI",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 var(--sans);overflow-x:clip}
+.band{padding:clamp(22px,3.4vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px)}
+h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:10px}
+p{margin:.4em 0 .8em;max-width:70ch}
+.lede{font-size:17px;color:var(--ink2);margin:10px 0 0}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px 40px;align-items:end}
+.sim{display:inline-block;font:600 13px var(--sans);color:var(--bg);background:var(--ink);border-radius:5px;padding:1px 8px;margin-bottom:10px}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px}
+.keys div{display:grid;align-content:start;border-top:2px solid var(--ink);padding-top:6px}
+.keys b{font:600 clamp(26px,3vw,36px)/1.1 var(--serif);font-variant-numeric:tabular-nums;white-space:nowrap}
+.keys small{font-size:14px;color:var(--ink2);line-height:1.35}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,36px);align-items:start;margin-top:22px}
+.fig{position:relative}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mapfig{height:clamp(360px,46vw,560px)}
+.orbfig{height:clamp(250px,26vw,330px)}
+.ptfig{height:clamp(170px,15vw,210px)}
+.fig svg text{font:13px var(--sans);fill:var(--ink2);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fig .tick{fill:var(--muted)}
+.fig .gl{stroke:var(--grid)}
+.fig .frame{fill:none;stroke:var(--axis)}
+.fig .ell{fill:none;stroke:var(--ink);stroke-width:1.2;opacity:.55}
+.fig .ell.on{opacity:1;stroke-width:2.4}
+.fig .lab{fill:var(--ink);font-weight:600}
+.fig .you{fill:var(--bg);stroke:var(--ink);stroke-width:2.4}
+.fig .ho{stroke:var(--ink);stroke-width:1.6}
+.fig .mw{fill:none;stroke:var(--mw);stroke-width:.8;opacity:.4}
+.fig .m31{fill:none;stroke:var(--m31);stroke-width:.8;opacity:.4}
+.fig .mrg{fill:var(--ink);opacity:.75}
+.fig .run{fill:none;stroke:var(--ink);stroke-width:2.2}
+.fig .ref{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4}
+.fig .hit{fill:transparent;cursor:crosshair}
+.ramp{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);margin:6px 0 0 56px}
+.ramp i{flex:0 1 220px;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--v1),var(--v2),var(--v3),var(--v4),var(--v5))}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--ink2);margin:0 0 4px}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend svg{width:22px;height:12px;flex:none}
+.side{display:grid;gap:12px}
+.readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px;background:var(--bg);border-bottom:1px solid var(--grid);padding-bottom:10px}
+.readout div{display:grid}
+.readout small{font-size:13px;color:var(--ink2)}
+.readout b{font:600 clamp(22px,2.4vw,30px)/1.1 var(--serif);white-space:nowrap;font-variant-numeric:tabular-nums}
+.readout b i{font:400 14px var(--sans);color:var(--ink2);font-style:normal}
+.status{font-size:14px;color:var(--ink2);min-height:1.5em}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px;margin-top:14px}
+.controls .full{grid-column:1/-1}
+.lbl{font-size:14px;color:var(--ink2)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+.seg button{font:inherit;font-size:14px;min-height:36px;padding:4px 12px;border-radius:18px;border:1px solid var(--axis);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--mw);outline-offset:2px}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:0 10px}
+.sl output{font:600 16px var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sl input{grid-column:1/-1}
+input[type=range]{width:100%;height:30px;margin:2px 0 0;accent-color:var(--ink);background:transparent}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.35;padding:6px 9px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-118%);display:none;z-index:3}
+.small{font-size:13px;color:var(--muted)}
+.lower{background:var(--panel)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,44px)}
+.rows{display:grid;gap:7px;margin-top:8px}
+.r{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.4em;gap:10px;align-items:center;font-size:14px}
+.r .nm{color:var(--ink2);line-height:1.25}
+#variants .r{grid-template-columns:minmax(0,16em) minmax(0,1fr) 3.2em}
+.sc{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.r .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tr{position:relative;height:14px;background:var(--wash);border-radius:7px}
+.tr .bar{position:absolute;left:0;top:0;bottom:0;background:var(--v4);border-radius:7px}
+.tr .lo,.tr .hi{position:absolute;top:1px;width:12px;height:12px;border-radius:6px;transform:translateX(-50%);border:2px solid var(--panel)}
+.tr .lo{background:var(--muted)}
+.tr .hi{background:var(--ink)}
+.tr .ln{position:absolute;top:6px;height:2px;background:var(--axis)}
+.about{font-size:15px}
+.about .cols{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:4px 36px}
+.about h3{font:600 16px var(--sans);margin:12px 0 2px}
+.about p{color:var(--ink2);margin:0 0 6px}
+a{color:inherit}
+@media(max-width:900px){.stage,.head,.cols{grid-template-columns:minmax(0,1fr)}.mapfig{height:clamp(340px,90vw,520px)}.orbfig{height:clamp(240px,60vw,340px)}.ptfig{height:200px}}
+@media(max-width:600px){.lede{font-size:16px}.keys{grid-template-columns:minmax(0,1fr)}.controls{grid-template-columns:minmax(0,1fr)}.readout{position:sticky;top:0;z-index:4;padding-top:8px}.readout b{font-size:20px}.r{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 4em}#variants .r{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3em}.ramp{margin-left:44px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="head">
+    <div>
+      <span class="sim">Simulation</span>
+      <h1>Will the Milky Way and Andromeda merge?</h1>
+      <p class="lede">M31 is falling towards us at 110 km/s, but whether it hits depends on how fast it drifts sideways: a few hundredths of a milliarcsecond a year. Click the map to pick that drift and watch hundreds of possible futures run in your browser.</p>
+    </div>
+    <div class="keys" id="keys"></div>
+  </div>
+  <div class="stage">
+    <div>
+      <div class="legend" id="maplegend"></div>
+      <div class="fig mapfig" id="mapbox"><svg id="map" role="img" aria-label="Merger probability over M31's proper motion"></svg><div class="tip" id="tip"></div></div>
+      <div class="ramp"><span>0%</span><i></i><span>100% merge within 10 billion years</span></div>
+      <div class="controls">
+        <div class="full"><span class="lbl">Starting values for everything else</span>
+          <div class="seg" id="scen"><button data-k="sawala">Sawala et al. 2025</button><button data-k="j7">Newest (Gaia DR4)</button></div></div>
+        <div class="full"><span class="lbl">M31's proper motion, as measured</span><div class="seg" id="presets"></div></div>
+        <div class="sl"><label class="lbl" for="pra">East, μ<sub>α*</sub> (μas/yr)</label><output id="opra"></output><input id="pra" type="range" min="-10" max="110" step="0.5"></div>
+        <div class="sl"><label class="lbl" for="pdec">North, μ<sub>δ</sub> (μas/yr)</label><output id="opdec"></output><input id="pdec" type="range" min="-100" max="20" step="0.5"></div>
+        <div class="sl"><label class="lbl" for="mmw">Milky Way mass (10¹² M☉)</label><output id="ommw"></output><input id="mmw" type="range" min="0.5" max="2" step="0.05"></div>
+        <div class="sl"><label class="lbl" for="m31">M31 mass (10¹² M☉)</label><output id="om31"></output><input id="m31" type="range" min="0.5" max="2.5" step="0.05"></div>
+        <div><span class="lbl">Satellites</span><div class="seg" id="sats"><button data-k="M33">M33</button><button data-k="LMC">Large Magellanic Cloud</button></div></div>
+        <div><span class="lbl">Futures per run</span><div class="seg" id="nrun"><button data-k="100">100</button><button data-k="250">250</button><button data-k="500">500</button></div></div>
+      </div>
+    </div>
+    <div class="side">
+      <div class="readout">
+        <div><small>Merge within 10 Gyr</small><b id="rp">–</b></div>
+        <div><small>Median merger</small><b id="rt">–</b></div>
+        <div><small>M31's sideways speed</small><b id="rv">–</b></div>
+      </div>
+      <div class="status" id="status" aria-live="polite"></div>
+      <div class="legend"><span><svg viewBox="0 0 22 12"><path d="M1 6h20" stroke="var(--mw)" stroke-width="2"/></svg>Milky Way</span><span><svg viewBox="0 0 22 12"><path d="M1 6h20" stroke="var(--m31)" stroke-width="2"/></svg>M31</span><span><svg viewBox="0 0 22 12"><circle cx="11" cy="6" r="3.5" fill="var(--ink)"/></svg>where they merge</span></div>
+      <div class="fig orbfig"><svg id="orb" role="img" aria-label="Simulated orbits in the plane of the Milky Way-M31 orbit"></svg></div>
+      <div class="fig ptfig"><svg id="pt" role="img" aria-label="Fraction of futures merged against time"></svg></div>
+      <p class="small">Each future draws every uncertain input (distances, velocities, proper motions, masses, halo concentrations) from its measured range; the proper motion is fixed where you click. Orbits are drawn in each pair's own orbital plane, centred on the centre of mass. Model of Sawala et al. 2025, integrated for a true 10 Gyr: rigid dark-matter haloes, approximate dynamical friction, a merger when centres pass within 20 kpc.</p>
+    </div>
+  </div>
+</div></header>
+<section class="band lower"><div class="wrap cols">
+  <div><h2>What decides it</h2><p>With the newest inputs, the share of futures that merge among the third with the lowest (grey) and highest (black) value of each input (lowest → highest on the right). Wide gaps matter most. The top row acts partly through the friction formula: a less concentrated Milky Way halo makes the model's friction reverse at a larger distance.</p><div class="rows" id="tornado"></div></div>
+  <div><h2>How much the model matters</h2><p>The same newest inputs under other modelling choices (10,000 futures each).</p><div class="rows" id="variants"></div></div>
+</div></section>
+<section class="band about"><div class="wrap">
+  <h2>About this simulation</h2>
+  <div class="cols">
+    <div><h3>What is measured</h3><p id="t-meas"></p>
+      <h3>The timing argument</h3><p id="t-timing"></p></div>
+    <div><h3>What is modelled</h3><p>Galaxies are rigid NFW dark-matter haloes that attract as softened points and slow each other by Chandrasekhar dynamical friction, a model taken over exactly from Sawala et al. (2025, Nature Astronomy), whose stored results this project reproduces realisation by realisation. Real haloes are stripped and deformed; friction is approximate, and inside about 30 kpc the formula even reverses sign, which flings about 1 in 70 of the simulated pairs apart after a close pass. The odds are a property of this model and of today's measurements, not a prophecy.</p>
+      <h3>Sources</h3><p>Sawala et al. 2025 (<a href="https://arxiv.org/abs/2408.00064">arXiv:2408.00064</a>); Wu et al. 2026 Gaia DR4 proper motions (<a href="https://arxiv.org/abs/2612.10982">arXiv:2612.10982</a>); van der Marel et al. 2012 and 2019; Salomon et al. 2021; Rusterucci et al. 2024. Built by the astrophysics atlas, project J7.</p></div>
+  </div>
+</div></section>
+<script id="engine">
+/*ENGINE*/
+</script>
+<script>
+{
+const D = /*DATA*/null;
+const $ = (id) => document.getElementById(id);
+const SVGNS = "http://www.w3.org/2000/svg";
+const PRETTY = {m_MW: "Milky Way mass", m_M31: "M31 mass", m_M33: "M33 mass", m_LMC: "LMC mass", c_MW: "Milky Way concentration", c_M31: "M31 concentration", c_M33: "M33 concentration", c_LMC: "LMC concentration", pm_ra_cosdec_M31: "M31 proper motion east", pm_dec_M31: "M31 proper motion north", dmod_M31: "M31 distance", vr_M31: "M31 radial velocity", pm_ra_cosdec_M33: "M33 proper motion east", pm_dec_M33: "M33 proper motion north", dmod_M33: "M33 distance", vr_M33: "M33 radial velocity", dmod_LMC: "LMC distance", vr_LMC: "LMC radial velocity", pm_ra_cosdec_LMC: "LMC proper motion east", pm_dec_LMC: "LMC proper motion north"};
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const pc = (p) => (100 * p).toFixed(0) + "%";
+const dr4 = D.ladder.find((l) => l.key === "dr4_wu") || D.ladder[D.ladder.length - 1];
+const st = {sc: "j7", preset: dr4.key, ra: dr4.ra[0], dec: dr4.dec[0], sra: dr4.ra[1], sdec: dr4.dec[1], mmw: D.priors.j7.m_MW[0] / 100, m31: D.priors.j7.m_M31[0] / 100, sats: {M33: true, LMC: true}, n: 250};
+const runs = [];
+let job = 0, worker = null, pending = 0, timer = 0, drawQueued = false;
+
+// colour ramp for probability, resolved from the theme's tokens
+let RAMP = [];
+function readRamp() {
+  const probe = document.createElement("span");
+  document.body.appendChild(probe);
+  RAMP = ["--v1", "--v2", "--v3", "--v4", "--v5"].map((v) => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color.match(/[\d.]+/g).slice(0, 3).map(Number); });
+  probe.remove();
+}
+function ramp(p) {
+  const x = Math.max(0, Math.min(1, p)) * (RAMP.length - 1), i = Math.min(RAMP.length - 2, Math.floor(x)), f = x - i;
+  return `rgb(${RAMP[i].map((c, k) => Math.round(c + (RAMP[i + 1][k] - c) * f)).join(",")})`;
+}
+
+// the head-on point: the proper motion that leaves M31 no sideways speed
+function sideways(sc, ra, dec) {
+  const pr = D.priors[sc];
+  const [x, v] = ENGINE.toGalactocentric(D.frame, D.sky.M31[0], D.sky.M31[1], pr.dmod_M31[0], ra, dec, pr.vr_M31[0]);
+  const r = Math.hypot(...x), vr = (x[0] * v[0] + x[1] * v[1] + x[2] * v[2]) / r;
+  return Math.sqrt(Math.max(0, v[0] ** 2 + v[1] ** 2 + v[2] ** 2 - vr * vr));
+}
+function headOn(sc) {
+  let best = [0, 0, 1e9];
+  for (let a = -10; a <= 110; a += 1) for (let d = -100; d <= 20; d += 1) { const t = sideways(sc, a, d); if (t < best[2]) best = [a, d, t]; }
+  for (let k = 0; k < 40; k++) for (const [da, dd] of [[0.1, 0], [-0.1, 0], [0, 0.1], [0, -0.1]]) { const t = sideways(sc, best[0] + da, best[1] + dd); if (t < best[2]) best = [best[0] + da, best[1] + dd, t]; }
+  return best;
+}
+const HEAD = {sawala: headOn("sawala"), j7: headOn("j7")};
+
+function el(tag, attrs, text) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+// the map
+function drawMap() {
+  const s = $("map"), W = s.clientWidth, H = s.clientHeight, M = D.maps[st.sc];
+  s.replaceChildren();
+  const ml = W < 520 ? 44 : 56, mb = 40, mt = 8, mr = 8;
+  const side = Math.max(120, Math.min(W - ml - mr, H - mt - mb));
+  const x0 = ml + (W - ml - mr - side) / 2, y0 = mt;
+  const ra0 = M.ra[0], ra1 = M.ra[M.ra.length - 1], de0 = M.dec[0], de1 = M.dec[M.dec.length - 1];
+  const sx = (a) => x0 + (a - ra0) / (ra1 - ra0) * side, sy = (d) => y0 + (de1 - d) / (de1 - de0) * side;
+  for (let i = 0; i < M.ra.length - 1; i++) for (let j = 0; j < M.dec.length - 1; j++) {
+    const p = M.p[i][j];
+    if (p === null) continue;
+    s.appendChild(el("rect", {x: sx(M.ra[i]), y: sy(M.dec[j + 1]), width: sx(M.ra[i + 1]) - sx(M.ra[i]) + 0.5, height: sy(M.dec[j]) - sy(M.dec[j + 1]) + 0.5, fill: ramp(p)}));
+  }
+  s.appendChild(el("rect", {x: x0, y: y0, width: side, height: side, class: "frame"}));
+  const step = W < 520 ? 40 : 20;
+  for (let a = Math.ceil(ra0 / step) * step; a <= ra1; a += step) s.appendChild(el("text", {x: sx(a), y: y0 + side + 16, "text-anchor": "middle", class: "tick"}, a));
+  for (let d = Math.ceil(de0 / step) * step; d <= de1; d += step) s.appendChild(el("text", {x: x0 - 6, y: sy(d) + 4, "text-anchor": "end", class: "tick"}, d));
+  s.appendChild(el("text", {x: x0 + side / 2, y: y0 + side + 34, "text-anchor": "middle"}, "east, μα* (μas/yr)"));
+  s.appendChild(el("text", {x: 12, y: y0 + side / 2, "text-anchor": "middle", transform: `rotate(-90 12 ${y0 + side / 2})`}, "north, μδ (μas/yr)"));
+  const kx = side / (ra1 - ra0), ky = side / (de1 - de0);
+  for (const l of D.ladder) {
+    if (!isFinite(l.ra[1]) || !isFinite(l.dec[1])) continue;
+    s.appendChild(el("ellipse", {cx: sx(l.ra[0]), cy: sy(l.dec[0]), rx: l.ra[1] * kx, ry: l.dec[1] * ky, class: "ell" + (l.key === st.preset ? " on" : "")}));
+  }
+  const h = HEAD[st.sc], hx = sx(h[0]), hy = sy(h[1]);
+  s.appendChild(el("path", {d: `M${hx - 5} ${hy - 5}L${hx + 5} ${hy + 5}M${hx - 5} ${hy + 5}L${hx + 5} ${hy - 5}`, class: "ho"}));
+  s.appendChild(el("text", {x: hx + 8, y: hy + 16, class: "lab"}, "head-on"));
+  const cur = D.ladder.find((l) => l.key === st.preset);
+  if (cur) {
+    const ly = sy(cur.dec[0]) - cur.dec[1] * ky - 8;
+    s.appendChild(el("text", {x: sx(cur.ra[0]), y: Math.max(y0 + 14, ly), "text-anchor": "middle", class: "lab"}, cur.label));
+  }
+  const ux = sx(st.ra), uy = sy(st.dec);
+  s.appendChild(el("circle", {cx: ux, cy: uy, r: 6, class: "you"}));
+  const hit = el("rect", {x: x0, y: y0, width: side, height: side, class: "hit"});
+  s.appendChild(hit);
+  const inv = (ev) => { const b = s.getBoundingClientRect(); const px = ev.clientX - b.left, py = ev.clientY - b.top; return [ra0 + (px - x0) / side * (ra1 - ra0), de1 - (py - y0) / side * (de1 - de0), px, py]; };
+  hit.onpointermove = (ev) => {
+    const [a, d, px, py] = inv(ev), i = Math.floor((a - ra0) / (M.ra[1] - M.ra[0])), j = Math.floor((d - de0) / (M.dec[1] - M.dec[0]));
+    const p = (M.p[i] || [])[j];
+    const t = $("tip");
+    t.textContent = `μα* ${a.toFixed(0)}, μδ ${d.toFixed(0)} μas/yr: ${p === null || p === undefined ? "no runs" : pc(p) + " merge"}`;
+    t.style.left = px + "px"; t.style.top = py + "px"; t.style.display = "block";
+  };
+  hit.onpointerleave = () => { $("tip").style.display = "none"; };
+  hit.onclick = (ev) => { const [a, d] = inv(ev); set({ra: Math.round(a * 2) / 2, dec: Math.round(d * 2) / 2, sra: 0, sdec: 0, preset: null}); };
+}
+
+// the futures: orbits in each pair's own plane
+function frameOf(r) {
+  const p = r.ic.pos, v = r.ic.vel, m = r.ic.mass;
+  const x = [0, 1, 2].map((k) => p[1][k] - p[0][k]), dv = [0, 1, 2].map((k) => v[1][k] - v[0][k]);
+  const n1 = Math.hypot(...x), e1 = x.map((c) => c / n1);
+  let e3 = [x[1] * dv[2] - x[2] * dv[1], x[2] * dv[0] - x[0] * dv[2], x[0] * dv[1] - x[1] * dv[0]];
+  const n3 = Math.hypot(...e3) || 1; e3 = e3.map((c) => c / n3);
+  const e2 = [e3[1] * e1[2] - e3[2] * e1[1], e3[2] * e1[0] - e3[0] * e1[2], e3[0] * e1[1] - e3[1] * e1[0]];
+  const mt = m.reduce((a, b) => a + b, 0), com = [0, 1, 2].map((k) => m.reduce((a, mm, i) => a + mm * p[i][k], 0) / mt);
+  return {e1, e2, com};
+}
+function drawOrbits() {
+  const s = $("orb"), W = s.clientWidth, H = s.clientHeight;
+  s.replaceChildren();
+  const X0 = -720, X1 = 470, Y0 = -470, Y1 = 470, k = Math.min(W / (X1 - X0), H / (Y1 - Y0));
+  const ox = (W - k * (X1 - X0)) / 2 - k * X0, oy = H / 2;
+  const g = el("g", {}); s.appendChild(g);
+  const dots = [];
+  for (const r of runs) {
+    const f = r.frame || (r.frame = frameOf(r)), nb_ = r.bodies.length;
+    for (const [b, cls] of [[0, "mw"], [1, "m31"]]) {
+      let d = "", pen = false;
+      for (let i = 0; i < r.nf; i++) {
+        const o = (i * nb_ + b) * 3, px = r.traj[o] - f.com[0], py = r.traj[o + 1] - f.com[1], pz = r.traj[o + 2] - f.com[2];
+        if (!isFinite(px)) { pen = false; continue; }
+        const u = px * f.e1[0] + py * f.e1[1] + pz * f.e1[2], w = px * f.e2[0] + py * f.e2[1] + pz * f.e2[2];
+        d += (pen ? "L" : "M") + (ox + k * u).toFixed(1) + " " + (oy - k * w).toFixed(1);
+        pen = true;
+      }
+      if (d) g.appendChild(el("path", {d, class: cls}));
+    }
+    if (r.step >= 0) {
+      // the remnant: whichever of the two is still there just after the merger
+      const i = Math.min(r.nf - 1, Math.ceil((r.step + 1) / r.every));
+      for (const b of [0, 1]) {
+        const o = (i * nb_ + b) * 3, px = r.traj[o] - f.com[0], py = r.traj[o + 1] - f.com[1], pz = r.traj[o + 2] - f.com[2];
+        if (isFinite(px)) { dots.push([ox + k * (px * f.e1[0] + py * f.e1[1] + pz * f.e1[2]), oy - k * (px * f.e2[0] + py * f.e2[1] + pz * f.e2[2])]); break; }
+      }
+    }
+  }
+  for (const [x, y] of dots) s.appendChild(el("circle", {cx: x.toFixed(1), cy: y.toFixed(1), r: 2.2, class: "mrg"}));
+  s.appendChild(el("path", {d: `M${ox + k * (X0 + 20)} ${H - 6}h${100 * k}`, stroke: "var(--ink2)", "stroke-width": 1.4}));
+  s.appendChild(el("text", {x: ox + k * (X0 + 20) + 50 * k, y: H - 12, "text-anchor": "middle"}, "100 kpc"));
+  s.appendChild(el("text", {x: 4, y: 14}, "Milky Way starts left, M31 right"));
+}
+
+// fraction merged against time
+const SHORT = {"Sawala et al. inputs": "Sawala et al.", "newest inputs": "newest"};
+function drawPT() {
+  const s = $("pt"), W = s.clientWidth, H = s.clientHeight;
+  s.replaceChildren();
+  const ml = 40, mr = W < 520 ? 86 : 120, mt = 8, mb = 40;
+  const sx = (t) => ml + t / 10 * (W - ml - mr), sy = (p) => mt + (1 - p) * (H - mt - mb);
+  for (const p of [0, 0.5, 1]) { s.appendChild(el("path", {d: `M${ml} ${sy(p)}H${W - mr}`, class: "gl"})); s.appendChild(el("text", {x: ml - 6, y: sy(p) + 4, "text-anchor": "end", class: "tick"}, pc(p))); }
+  for (let t = 0; t <= 10; t += W < 520 ? 5 : 2) s.appendChild(el("text", {x: sx(t), y: H - mb + 16, "text-anchor": "middle", class: "tick"}, t));
+  s.appendChild(el("text", {x: (ml + W - mr) / 2, y: H - 4, "text-anchor": "middle"}, "billion years from now"));
+  const refs = [["sawala", "Sawala et al. inputs"], ["j7", "newest inputs"]], ends = [];
+  for (const [key, lab] of refs) {
+    const c = D.curves[key];
+    s.appendChild(el("path", {d: D.t_grid.map((t, i) => (i ? "L" : "M") + sx(t).toFixed(1) + " " + sy(c[i]).toFixed(1)).join(""), class: "ref"}));
+    ends.push([sy(c[c.length - 1]), lab]);
+  }
+  if (runs.length) {
+    const t = runs.filter((r) => r.step >= 0).map((r) => (r.step + 1) * D.physics.dt * D.physics.code_time_gyr).sort((a, b) => a - b);
+    let d = `M${sx(0)} ${sy(0)}`;
+    t.forEach((tt, i) => { d += `H${sx(tt).toFixed(1)}V${sy((i + 1) / runs.length).toFixed(1)}`; });
+    d += `H${sx(10)}`;
+    s.appendChild(el("path", {d, class: "run"}));
+    ends.push([sy(t.length / runs.length), "this run"]);
+  }
+  ends.sort((a, b) => a[0] - b[0]);
+  for (let i = 1; i < ends.length; i++) if (ends[i][0] - ends[i - 1][0] < 17) ends[i][0] = ends[i - 1][0] + 17;
+  for (const [y, lab] of ends) s.appendChild(el("text", {x: W - mr + 6, y: y + 4, class: lab === "this run" ? "lab" : ""}, W < 520 ? (SHORT[lab] || lab) : lab));
+}
+
+function readout() {
+  const n = runs.length, k = runs.filter((r) => r.step >= 0).length;
+  $("rv").innerHTML = `${sideways(st.sc, st.ra, st.dec).toFixed(0)}<i> km/s</i>`;
+  if (!n) { $("rp").textContent = "–"; $("rt").textContent = "–"; return; }
+  const p = k / n, e = Math.sqrt(Math.max(p * (1 - p), 1 / n) / n);
+  $("rp").innerHTML = `${(100 * p).toFixed(0)}%<i> ±${(100 * e).toFixed(0)}</i>`;
+  const t = runs.filter((r) => r.step >= 0).map((r) => (r.step + 1) * D.physics.dt * D.physics.code_time_gyr).sort((a, b) => a - b);
+  $("rt").innerHTML = t.length ? `${t[Math.floor(t.length / 2)].toFixed(1)}<i> Gyr</i>` : "none";
+}
+function redraw() { drawQueued = false; drawOrbits(); drawPT(); readout(); }
+function queue() { if (!drawQueued) { drawQueued = true; requestAnimationFrame(redraw); } }
+
+// running futures
+function priors() {
+  const pr = JSON.parse(JSON.stringify(D.priors[st.sc]));
+  pr.pm_ra_cosdec_M31 = [st.ra, st.sra]; pr.pm_dec_M31 = [st.dec, st.sdec];
+  pr.m_MW = [st.mmw * 100, pr.m_MW[1]]; pr.m_M31 = [st.m31 * 100, pr.m_M31[1]];
+  return pr;
+}
+function onMsg(e) {
+  const m = e.data;
+  if (m.job !== job) return;
+  if (m.done) { $("status").textContent = `${runs.length} futures, ${runs.filter((r) => r.step >= 0).length} merged within 10 billion years.`; queue(); return; }
+  runs.push({step: m.step, traj: m.traj, nf: m.nf, ic: m.ic, every: EVERY, bodies: pending});
+  $("status").textContent = `Running: ${runs.length} of ${st.n} futures…`;
+  queue();
+}
+const EVERY = 40;
+function startWorker() {
+  try { worker = new Worker(URL.createObjectURL(new Blob([$("engine").textContent], {type: "text/javascript"}))); worker.onmessage = onMsg; }
+  catch (err) { worker = null; }
+}
+function run() {
+  job++;
+  runs.length = 0;
+  const bodies = D.bodies.filter((b) => b === "MW" || b === "M31" || st.sats[b]);
+  pending = bodies;
+  const msg = {job, frame: D.frame, sky: D.sky, bodies, priors: priors(), order: D.order, n: st.n, seed: 7, clip: D.clip, physics: D.physics, every: EVERY};
+  if (worker) { worker.terminate(); }
+  startWorker();
+  if (worker) { worker.postMessage(msg); return; }
+  // no worker: run in small slices on the page itself
+  const my = job, samples = ENGINE.sample(msg.priors, msg.order, msg.n, msg.seed, msg.clip);
+  let s = 0;
+  const slice = () => {
+    if (my !== job) return;
+    const t0 = performance.now();
+    while (s < msg.n && performance.now() - t0 < 30) {
+      const ic = ENGINE.initialConditions(D.frame, D.sky, bodies, samples[s]);
+      const out = ENGINE.integrate(ic, D.physics, EVERY);
+      onMsg({data: {job: my, step: ENGINE.mergerStep(out.rmStep, out.rmInto, 0, 1), traj: out.traj, nf: out.nf, ic: {pos: ic.pos, vel: ic.vel, mass: ic.mass}}});
+      s++;
+    }
+    if (s < msg.n) setTimeout(slice, 0); else onMsg({data: {job: my, done: true}});
+  };
+  slice();
+}
+function schedule() { clearTimeout(timer); $("status").textContent = "Starting…"; timer = setTimeout(run, 250); }
+
+function sync() {
+  for (const b of $("scen").children) b.setAttribute("aria-pressed", b.dataset.k === st.sc);
+  for (const b of $("presets").children) b.setAttribute("aria-pressed", b.dataset.k === st.preset);
+  for (const b of $("sats").children) b.setAttribute("aria-pressed", !!st.sats[b.dataset.k]);
+  for (const b of $("nrun").children) b.setAttribute("aria-pressed", +b.dataset.k === st.n);
+  $("pra").value = st.ra; $("pdec").value = st.dec; $("mmw").value = st.mmw; $("m31").value = st.m31;
+  $("opra").textContent = st.sra ? `${st.ra.toFixed(1)} ± ${st.sra.toFixed(1)}` : st.ra.toFixed(1);
+  $("opdec").textContent = st.sdec ? `${st.dec.toFixed(1)} ± ${st.sdec.toFixed(1)}` : st.dec.toFixed(1);
+  $("ommw").textContent = st.mmw.toFixed(2); $("om31").textContent = st.m31.toFixed(2);
+}
+function set(ch) { Object.assign(st, ch); sync(); drawMap(); readout(); schedule(); }
+
+// static parts
+const H_ = D.headline;
+$("keys").innerHTML = [
+  [pc(H_.sawala.p), "chance of a merger within 10 billion years with the inputs of Sawala et al. 2025"],
+  [pc(H_.j7.p), "with the newest inputs: Gaia DR4 proper motions of M31 and M33, Cepheid distance to M33"],
+  [`${H_.j7.t50.toFixed(1)} Gyr`, "median wait for the merger, with the newest inputs"]
+].map(([b, s]) => `<div><b>${esc(b)}</b><small>${esc(s)}</small></div>`).join("");
+$("presets").innerHTML = D.ladder.filter((l) => isFinite(l.ra[1])).map((l) => `<button data-k="${esc(l.key)}">${esc(l.label)}</button>`).join("");
+$("maplegend").innerHTML = `<span><svg viewBox="0 0 22 12"><ellipse cx="11" cy="6" rx="9" ry="4.5" fill="none" stroke="var(--ink)" stroke-width="1.5"/></svg>a measurement (1σ)</span><span><svg viewBox="0 0 22 12"><circle cx="11" cy="6" r="4.5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/></svg>your choice</span><span><svg viewBox="0 0 22 12"><path d="M7 2l8 8M7 10l8-8" stroke="var(--ink)" stroke-width="1.6"/></svg>no sideways motion</span>`;
+// the tornado track is zoomed to the range the rows use (printed under the rows)
+const T0 = Math.max(0, Math.floor(Math.min(...D.tornado.map((r) => Math.min(r.lo, r.hi))) * 20) / 20 - 0.05);
+const TX = (p) => 100 * (p - T0) / (1 - T0);
+$("tornado").innerHTML = D.tornado.map((r) => {
+  const a = Math.min(r.lo, r.hi), b = Math.max(r.lo, r.hi);
+  return `<div class="r"><span class="nm">${esc(PRETTY[r.name] || r.name)}</span><span class="tr"><span class="ln" style="left:${TX(a)}%;width:${TX(b) - TX(a)}%"></span><span class="lo" style="left:${TX(r.lo)}%"></span><span class="hi" style="left:${TX(r.hi)}%"></span></span><span class="v">${(100 * r.lo).toFixed(0)}→${pc(r.hi)}</span></div>`;
+}).join("") + `<div class="r"><span></span><span class="sc"><span>${pc(T0)}</span><span>100%</span></span><span></span></div>`;
+$("variants").innerHTML = D.variants.map((v) => `<div class="r"><span class="nm">${esc(v.label)}</span><span class="tr"><span class="bar" style="width:${100 * v.p}%"></span></span><span class="v">${pc(v.p)}</span></div>`).join("");
+$("t-meas").textContent = `M31's distance (${(10 ** (D.priors.j7.dmod_M31[0] / 5 + 1) / 1000).toFixed(0)} kpc), its approach speed along the line of sight and its proper motion: the drift across the sky that Hubble and Gaia measure in millionths of an arcsecond per year. The ellipses on the map are each measurement since 2012; Gaia DR4's is the smallest. The masses are much less certain and matter as much.`;
+$("t-timing").textContent = `If the Milky Way and M31 flew apart in the Big Bang and gravity turned them round, their approach today weighs the pair: ${D.timing.mass.toFixed(1)} × 10¹² solar masses on a head-on orbit (${D.timing.mass_lambda.toFixed(1)} with dark energy; ${D.timing.mass_lmc.toFixed(1)} after removing the LMC's pull), against ${D.timing.halo_sum.toFixed(1)} × 10¹² for the sum of the haloes used here.`;
+
+$("scen").onclick = (e) => { const k = e.target.closest("button")?.dataset.k; if (k && k !== st.sc) { const pr = D.priors[k]; set({sc: k, mmw: pr.m_MW[0] / 100, m31: pr.m_M31[0] / 100}); } };
+$("presets").onclick = (e) => { const k = e.target.closest("button")?.dataset.k, l = D.ladder.find((x) => x.key === k); if (l) set({preset: k, ra: l.ra[0], dec: l.dec[0], sra: l.ra[1], sdec: l.dec[1]}); };
+$("sats").onclick = (e) => { const k = e.target.closest("button")?.dataset.k; if (k) { st.sats[k] = !st.sats[k]; set({}); } };
+$("nrun").onclick = (e) => { const k = e.target.closest("button")?.dataset.k; if (k) set({n: +k}); };
+$("pra").oninput = (e) => set({ra: +e.target.value, sra: 0, preset: null});
+$("pdec").oninput = (e) => set({dec: +e.target.value, sdec: 0, preset: null});
+$("mmw").oninput = (e) => set({mmw: +e.target.value});
+$("m31").oninput = (e) => set({m31: +e.target.value});
+
+readRamp();
+sync();
+drawMap();
+drawPT();
+readout();
+const ro = new ResizeObserver(() => { drawMap(); queue(); });
+ro.observe($("mapbox")); ro.observe($("orb")); ro.observe($("pt"));
+const mo = new MutationObserver(() => { readRamp(); drawMap(); });
+mo.observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readRamp(); drawMap(); });
+run();
+}
+</script>
+</body>
+</html>

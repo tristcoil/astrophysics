@@ -1,0 +1,1343 @@
+{
+ "project": "J7 - Andromeda is coming, or is it? (labelled simulation)",
+ "note": "Probabilities are fractions of Monte Carlo realisations of a simplified model (four or five extended haloes with approximate dynamical friction), not predictions of a full simulation. Times are true Gyr unless marked 'code units'.",
+ "answer_key": {
+  "runs_replayed": 20,
+  "worst_flag_agreement": 1.0,
+  "worst_sampler_reldiff": 3.970155979079577e-12,
+  "agreement": {
+   "M31_MW": {
+    "runs": 20,
+    "futures": 145000,
+    "outcome_differs": 0,
+    "step_differs": 12,
+    "max_step_diff": 3
+   },
+   "LMC_MW": {
+    "runs": 15,
+    "futures": 132500,
+    "outcome_differs": 0,
+    "step_differs": 14,
+    "max_step_diff": 1
+   },
+   "M33_M31": {
+    "runs": 15,
+    "futures": 132500,
+    "outcome_differs": 0,
+    "step_differs": 6,
+    "max_step_diff": 1
+   }
+  },
+  "fiducial_50k": {
+   "theirs": 0.52404,
+   "ours": 0.52404,
+   "merger_step_equal": 0.99996
+  },
+  "wu_et_al": {
+   "published": {
+    "dr4_of_10000": 9431,
+    "dr3": 0.901,
+    "m33_before": 0.21,
+    "m33_after": 0.05,
+    "m33_none": 0.74,
+    "sawala_m33": 0.86
+   },
+   "ours": {
+    "dr4_first_10000": 9431,
+    "dr3": {
+     "n": 10000,
+     "merged": 9010,
+     "m33_before": 0.2067,
+     "m33_after": 0.0498,
+     "m33_none": 0.7435,
+     "m33_before_into_mw": 0.0624
+    },
+    "sawala": {
+     "n": 50000,
+     "merged": 26202,
+     "m33_before": 0.864,
+     "m33_after": 0.00626,
+     "m33_none": 0.12974,
+     "m33_before_into_mw": 0.01116
+    }
+   }
+  },
+  "runs": {
+   "gx-MW-M31-LMC_Ns-2500_fiducial_DF-proportional_clip-2.0_soft-20_merge-20": {
+    "theirs": 0.3716,
+    "ours": 0.3716
+   },
+   "gx-MW-M31-LMC_Ns-2500_vdM2019_DF-proportional_clip-2.0_soft-20_merge-20": {
+    "theirs": 0.3428,
+    "ours": 0.3428
+   },
+   "gx-MW-M31-M33-LMC-SMC_Ns-2500_fiducial_DF-proportional_clip-2.0_soft-20_merge-20": {
+    "theirs": 0.5296,
+    "ours": 0.5296
+   },
+   "gx-MW-M31-M33-LMC_Ns-2500_fiducial_DF-hierarchical_clip-2.0_soft-20_merge-20": {
+    "theirs": 0.5372,
+    "ours": 0.5372
+   },
+   "gx-MW-M31-M33-LMC_Ns-2500_fiducial_DF-none_clip-2.0_soft-20_merge-20": {
+    "theirs": 0.0348,
+    "ours": 0.0348
+   },
+   "gx-MW-M31-M33-LMC_Ns-2500_fiducial_DF-proportional_clip-1.0_soft-20_merge-20": {
+    "theirs": 0.7464,
+    "ours": 0.7464
+   },
+   "gx-MW-M31-M33-LMC_Ns-2500_fiducial_DF-proportional_clip-2.0_soft-10_merge-20": {
+    "theirs": 0.5508,
+    "ours": 0.5508
+   },
+   "gx-MW-M31-M33-LMC_Ns-2500_fiducial_DF-proportional_clip-2.0_soft-20_merge-10": {
+    "theirs": 0.4632,
+    "ours": 0.4632
+   },
+   "gx-MW-M31-M33-LMC_Ns-2500_fiducial_DF-proportional_clip-2.0_soft-20_merge-20": {
+    "theirs": 0.5356,
+    "ours": 0.5356
+   },
+   "gx-MW-M31-M33-LMC_Ns-2500_fiducial_DF-proportional_clip-2.0_soft-20_merge-30": {
+    "theirs": 0.5756,
+    "ours": 0.5756
+   },
+   "gx-MW-M31-M33-LMC_Ns-2500_fiducial_DF-proportional_clip-2.0_soft-30_merge-20": {
+    "theirs": 0.52,
+    "ours": 0.52
+   },
+   "gx-MW-M31-M33-LMC_Ns-2500_fiducial_DF-proportional_soft-20_merge-20": {
+    "theirs": 0.4908,
+    "ours": 0.4908
+   },
+   "gx-MW-M31-M33-LMC_Ns-2500_vdM2019_DF-proportional_clip-2.0_soft-20_merge-20": {
+    "theirs": 0.4828,
+    "ours": 0.4828
+   },
+   "gx-MW-M31-M33-LMC_Ns-50000_fiducial_DF-proportional_clip-2.0_soft-20_merge-10": {
+    "theirs": 0.44656,
+    "ours": 0.44656
+   },
+   "gx-MW-M31-M33-LMC_Ns-50000_fiducial_DF-proportional_clip-2.0_soft-20_merge-20": {
+    "theirs": 0.52404,
+    "ours": 0.52404
+   },
+   "gx-MW-M31-M33_Ns-2500_fiducial_DF-proportional_clip-2.0_soft-20_merge-20": {
+    "theirs": 0.6336,
+    "ours": 0.6336
+   },
+   "gx-MW-M31-M33_Ns-2500_vdM2019_DF-proportional_clip-2.0_soft-20_merge-20": {
+    "theirs": 0.5596,
+    "ours": 0.5596
+   },
+   "gx-MW-M31-SMC_Ns-2500_fiducial_DF-proportional_clip-2.0_soft-20_merge-20": {
+    "theirs": 0.4396,
+    "ours": 0.4396
+   },
+   "gx-MW-M31_Ns-2500_fiducial_DF-proportional_clip-2.0_soft-20_merge-20": {
+    "theirs": 0.4368,
+    "ours": 0.4368
+   },
+   "gx-MW-M31_Ns-2500_vdM2019_DF-proportional_clip-2.0_soft-20_merge-20": {
+    "theirs": 0.396,
+    "ours": 0.396
+   }
+  }
+ },
+ "timing_argument": {
+  "kahn_woltjer_1959": {
+   "ours": 1.816,
+   "published": "> 1.8e12"
+  },
+  "li_white_2008": {
+   "ours": 5.322,
+   "published": 5.32,
+   "apocentre_kpc": 1103.3,
+   "apocentre_published": 1103
+  },
+  "vdm2012a": {
+   "ours_radial": 4.226,
+   "published_radial": 4.23,
+   "ours_tangential": 4.274,
+   "published_tangential": 4.27
+  },
+  "partridge2013": [
+   {
+    "r": 784.0,
+    "v": -130.0,
+    "published": [
+     5.3,
+     5.95
+    ],
+    "ours": [
+     5.297987327718363,
+     5.95036805553604
+    ]
+   },
+   {
+    "r": 770.0,
+    "v": -109.3,
+    "published": [
+     4.17,
+     4.73
+    ],
+    "ours": [
+     4.170286646050587,
+     4.73284957538729
+    ]
+   }
+  ],
+  "age_gyr": {
+   "t": 13.825470725496205,
+   "err": 0.033224877666605084
+  },
+  "today": {
+   "hst2012": {
+    "label": "HST (2012)",
+    "r": [
+     753.767844156673,
+     764.5706885540964,
+     776.0900879542809
+    ],
+    "v_rad": [
+     -115.65951466849168,
+     -114.55448892442723,
+     -113.47135315006929
+    ],
+    "v_tan": [
+     34.45665317880811,
+     65.97523659387502,
+     104.27696216890179
+    ],
+    "mass_radial": [
+     4228219891167.6455,
+     4346334450641.45,
+     4474771611599.976
+    ],
+    "mass_tangential": [
+     4535109772803.471,
+     5051064080994.166,
+     6070052398811.767
+    ],
+    "mass_lmc_barycentre": [
+     2644214560114.2983,
+     3063154712554.218,
+     3479856088761.6523
+    ],
+    "v_rad_barycentre": [
+     -93.52934267602933,
+     -83.2771805455414,
+     -71.87874912739063
+    ],
+    "mass_lambda": [
+     4772152733652.593,
+     4903771367996.87,
+     5040130439770.542
+    ],
+    "lambda_ratio": 1.131672237323812
+   },
+   "edr3": {
+    "label": "Gaia EDR3 (2021)",
+    "r": [
+     753.9359450000121,
+     765.3795798104854,
+     776.3000825764614
+    ],
+    "v_rad": [
+     -115.52491286752792,
+     -114.48464730325921,
+     -113.39841851074362
+    ],
+    "v_tan": [
+     46.69774340825755,
+     76.02533663383666,
+     106.83859619019478
+    ],
+    "mass_radial": [
+     4223243860314.2715,
+     4347006758723.666,
+     4475442246187.352
+    ],
+    "mass_tangential": [
+     4690480228393.993,
+     5267592984213.494,
+     6165356343986.781
+    ],
+    "mass_lmc_barycentre": [
+     2653732395283.8,
+     3075517519157.1396,
+     3471882484026.6255
+    ],
+    "v_rad_barycentre": [
+     -93.5322141852752,
+     -83.35750037652318,
+     -72.0723652232488
+    ],
+    "mass_lambda": [
+     4775560475819.365,
+     4910973593103.881,
+     5050321796188.58
+    ],
+    "lambda_ratio": 1.1317860401159137
+   },
+   "dr3_5p": {
+    "label": "Gaia DR3 5p (2025)",
+    "r": [
+     753.6554344266342,
+     764.7308290727547,
+     775.8922062290676
+    ],
+    "v_rad": [
+     -115.40259018836623,
+     -114.42983067231421,
+     -113.38375346483136
+    ],
+    "v_tan": [
+     18.693244961398882,
+     37.498277095583276,
+     60.9861575668493
+    ],
+    "mass_radial": [
+     4218119391813.7397,
+     4342639765071.995,
+     4466292566542.378
+    ],
+    "mass_tangential": [
+     4369842146035.7446,
+     4585722753923.742,
+     4966148721115.287
+    ],
+    "mass_lmc_barycentre": [
+     2626570907521.836,
+     3044423767191.461,
+     3449701859096.657
+    ],
+    "v_rad_barycentre": [
+     -92.98990897011245,
+     -82.65997080820301,
+     -71.21912018423953
+    ],
+    "mass_lambda": [
+     4766371630678.651,
+     4912007684965.399,
+     5052727805090.849
+    ],
+    "lambda_ratio": 1.1318217145258327
+   },
+   "dr4_wu": {
+    "label": "Gaia DR4 (2026)",
+    "r": [
+     754.0768666132295,
+     764.9963706940968,
+     776.4083530922248
+    ],
+    "v_rad": [
+     -115.76694865651885,
+     -114.79295446859561,
+     -113.75761216427045
+    ],
+    "v_tan": [
+     10.069235968761717,
+     17.062930180910882,
+     25.11264717548336
+    ],
+    "mass_radial": [
+     4238656272218.7324,
+     4359361147455.1816,
+     4486089088463.535
+    ],
+    "mass_tangential": [
+     4287141449327.5054,
+     4416497590451.414,
+     4556548462025.537
+    ],
+    "mass_lmc_barycentre": [
+     2634951205016.1177,
+     3059471619553.0615,
+     3452544373575.498
+    ],
+    "v_rad_barycentre": [
+     -92.8082102880004,
+     -82.82891748264947,
+     -71.54638024986345
+    ],
+    "mass_lambda": [
+     4795958084720.736,
+     4930926528481.088,
+     5083345200044.2295
+    ],
+    "lambda_ratio": 1.1316927191899873
+   }
+  },
+  "central_orbit": {
+   "r": 764.9697841792978,
+   "v_rad": -114.7661142659127,
+   "v_tan": 15.019546238191381,
+   "mass": 4358938137592.6265,
+   "a": 523.0347409209256,
+   "eta": 4.231508273643074,
+   "r_apo": 1046.0694818418513,
+   "t_apo": 8.486358189068882,
+   "t_collision": 16.972716378137765,
+   "t_until_collision": 3.14724565264156
+  },
+  "halo_sum_1e12": [
+   2.3,
+   0.45
+  ]
+ },
+ "sawala2025": {
+  "published": {
+   "abstract": "a probability of close to 50\\% that there is no Milky Way - Andromeda merger during the next 10 billion years.",
+   "stored_50k_run": 0.52404
+  },
+  "ours_code_units": {
+   "p": 0.52404,
+   "p_lo": 0.52181,
+   "p_hi": 0.52627,
+   "n": 50000,
+   "t50_gyr": 7.38,
+   "t16_gyr": 6.33,
+   "t84_gyr": 8.7,
+   "first_passage_t50_gyr": 6.25,
+   "first_passage_d50_kpc": 73.3,
+   "lmc_merges": 0.9981,
+   "lmc_t50_gyr": 1.25,
+   "m33": {
+    "into_m31_first": 0.85284,
+    "into_remnant_after": 0.01054,
+    "into_mw_first": 0.01116,
+    "other": 0.0,
+    "free": 0.12546,
+    "median_t_any": 3.1895582271227347
+   }
+  },
+  "ours_true_10_gyr": {
+   "p": 0.53538,
+   "p_lo": 0.53315,
+   "p_hi": 0.53761,
+   "n": 50000,
+   "t50_gyr": 7.42,
+   "t16_gyr": 6.34,
+   "t84_gyr": 8.78,
+   "first_passage_t50_gyr": 6.26,
+   "first_passage_d50_kpc": 73.7,
+   "lmc_merges": 0.9981,
+   "lmc_t50_gyr": 1.25,
+   "m33": {
+    "into_m31_first": 0.85368,
+    "into_remnant_after": 0.01112,
+    "into_mw_first": 0.01124,
+    "other": 0.0,
+    "free": 0.12396,
+    "median_t_any": 3.191513811566096
+   }
+  },
+  "by_galaxy_set_code_units": {
+   "MW-M31": {
+    "p": 0.4335,
+    "p_lo": 0.42855,
+    "p_hi": 0.43846,
+    "n": 10000,
+    "t50_gyr": 6.53,
+    "t16_gyr": 5.63,
+    "t84_gyr": 7.81,
+    "first_passage_t50_gyr": 4.49,
+    "first_passage_d50_kpc": 166.8,
+    "lmc_merges": null,
+    "lmc_t50_gyr": null,
+    "m33": null
+   },
+   "MW-M31-M33": {
+    "p": 0.6213,
+    "p_lo": 0.61644,
+    "p_hi": 0.62614,
+    "n": 10000,
+    "t50_gyr": 6.62,
+    "t16_gyr": 5.67,
+    "t84_gyr": 7.9,
+    "first_passage_t50_gyr": 4.84,
+    "first_passage_d50_kpc": 77.1,
+    "lmc_merges": null,
+    "lmc_t50_gyr": null,
+    "m33": {
+     "into_m31_first": 0.8289,
+     "into_remnant_after": 0.0254,
+     "into_mw_first": 0.0184,
+     "other": 0.0,
+     "free": 0.1273,
+     "median_t_any": 3.2042251104479464
+    }
+   },
+   "MW-M31-LMC": {
+    "p": 0.3588,
+    "p_lo": 0.35402,
+    "p_hi": 0.36361,
+    "n": 10000,
+    "t50_gyr": 7.2,
+    "t16_gyr": 6.18,
+    "t84_gyr": 8.5,
+    "first_passage_t50_gyr": 5.45,
+    "first_passage_d50_kpc": 240.5,
+    "lmc_merges": 0.9972,
+    "lmc_t50_gyr": 1.25,
+    "m33": null
+   },
+   "MW-M31-M33-LMC": {
+    "p": 0.52404,
+    "p_lo": 0.52181,
+    "p_hi": 0.52627,
+    "n": 50000,
+    "t50_gyr": 7.38,
+    "t16_gyr": 6.33,
+    "t84_gyr": 8.7,
+    "first_passage_t50_gyr": 6.25,
+    "first_passage_d50_kpc": 73.3,
+    "lmc_merges": 0.9981,
+    "lmc_t50_gyr": 1.25,
+    "m33": {
+     "into_m31_first": 0.85284,
+     "into_remnant_after": 0.01054,
+     "into_mw_first": 0.01116,
+     "other": 0.0,
+     "free": 0.12546,
+     "median_t_any": 3.1895582271227347
+    }
+   }
+  },
+  "by_galaxy_set_true_10_gyr": {
+   "MW-M31": {
+    "p": 0.4436,
+    "p_lo": 0.43864,
+    "p_hi": 0.44857,
+    "n": 10000,
+    "t50_gyr": 6.57,
+    "t16_gyr": 5.64,
+    "t84_gyr": 7.98,
+    "first_passage_t50_gyr": 4.49,
+    "first_passage_d50_kpc": 166.8,
+    "lmc_merges": null,
+    "lmc_t50_gyr": null,
+    "m33": null
+   },
+   "MW-M31-M33": {
+    "p": 0.6336,
+    "p_lo": 0.62877,
+    "p_hi": 0.6384,
+    "n": 10000,
+    "t50_gyr": 6.64,
+    "t16_gyr": 5.68,
+    "t84_gyr": 8.01,
+    "first_passage_t50_gyr": 4.85,
+    "first_passage_d50_kpc": 77.0,
+    "lmc_merges": null,
+    "lmc_t50_gyr": null,
+    "m33": {
+     "into_m31_first": 0.8293,
+     "into_remnant_after": 0.0258,
+     "into_mw_first": 0.0183,
+     "other": 0.0,
+     "free": 0.1266,
+     "median_t_any": 3.205691798780468
+    }
+   },
+   "MW-M31-LMC": {
+    "p": 0.3654,
+    "p_lo": 0.3606,
+    "p_hi": 0.37023,
+    "n": 10000,
+    "t50_gyr": 7.23,
+    "t16_gyr": 6.18,
+    "t84_gyr": 8.59,
+    "first_passage_t50_gyr": 5.45,
+    "first_passage_d50_kpc": 240.3,
+    "lmc_merges": 0.9972,
+    "lmc_t50_gyr": 1.24,
+    "m33": null
+   },
+   "MW-M31-M33-LMC": {
+    "p": 0.53538,
+    "p_lo": 0.53315,
+    "p_hi": 0.53761,
+    "n": 50000,
+    "t50_gyr": 7.42,
+    "t16_gyr": 6.34,
+    "t84_gyr": 8.78,
+    "first_passage_t50_gyr": 6.26,
+    "first_passage_d50_kpc": 73.7,
+    "lmc_merges": 0.9981,
+    "lmc_t50_gyr": 1.25,
+    "m33": {
+     "into_m31_first": 0.85368,
+     "into_remnant_after": 0.01112,
+     "into_mw_first": 0.01124,
+     "other": 0.0,
+     "free": 0.12396,
+     "median_t_any": 3.191513811566096
+    }
+   }
+  }
+ },
+ "wu2026": {
+  "published_p": 0.901,
+  "ours_code_units": {
+   "p": 0.901,
+   "p_lo": 0.89797,
+   "p_hi": 0.90395,
+   "n": 10000,
+   "t50_gyr": 6.38,
+   "t16_gyr": 4.89,
+   "t84_gyr": 7.63,
+   "first_passage_t50_gyr": 5.24,
+   "first_passage_d50_kpc": 22.1,
+   "lmc_merges": 0.9975,
+   "lmc_t50_gyr": 1.24,
+   "m33": {
+    "into_m31_first": 0.1443,
+    "into_remnant_after": 0.0561,
+    "into_mw_first": 0.0624,
+    "other": 0.0,
+    "free": 0.7372,
+    "median_t_any": 4.643046364651228
+   }
+  }
+ },
+ "wu_dr4": {
+  "published_p": 0.943,
+  "ours_code_units": {
+   "p": 0.94308,
+   "p_lo": 0.94203,
+   "p_hi": 0.94411,
+   "n": 50000,
+   "t50_gyr": 5.0,
+   "t16_gyr": 4.37,
+   "t84_gyr": 6.75,
+   "first_passage_t50_gyr": 4.79,
+   "first_passage_d50_kpc": 20.4,
+   "lmc_merges": 0.9978,
+   "lmc_t50_gyr": 1.25,
+   "m33": {
+    "into_m31_first": 0.10734,
+    "into_remnant_after": 0.20812,
+    "into_mw_first": 0.03472,
+    "other": 0.0,
+    "free": 0.64982,
+    "median_t_any": 5.57439345580218
+   }
+  },
+  "ours_true_10_gyr": {
+   "p": 0.9445,
+   "p_lo": 0.94347,
+   "p_hi": 0.94552,
+   "n": 50000,
+   "t50_gyr": 5.0,
+   "t16_gyr": 4.37,
+   "t84_gyr": 6.76,
+   "first_passage_t50_gyr": 4.79,
+   "first_passage_d50_kpc": 20.4,
+   "lmc_merges": 0.9979,
+   "lmc_t50_gyr": 1.25,
+   "m33": {
+    "into_m31_first": 0.10766,
+    "into_remnant_after": 0.2128,
+    "into_mw_first": 0.03478,
+    "other": 0.0,
+    "free": 0.64476,
+    "median_t_any": 5.603727222452603
+   }
+  }
+ },
+ "dr4_pm_sawala_rest": {
+  "ours_true_10_gyr": {
+   "p": 0.9182,
+   "p_lo": 0.91542,
+   "p_hi": 0.9209,
+   "n": 10000,
+   "t50_gyr": 4.98,
+   "t16_gyr": 4.36,
+   "t84_gyr": 7.22,
+   "first_passage_t50_gyr": 4.78,
+   "first_passage_d50_kpc": 20.5,
+   "lmc_merges": 0.9972,
+   "lmc_t50_gyr": 1.24,
+   "m33": {
+    "into_m31_first": 0.1379,
+    "into_remnant_after": 0.2174,
+    "into_mw_first": 0.0324,
+    "other": 0.0,
+    "free": 0.6123,
+    "median_t_any": 5.367101504805852
+   }
+  }
+ },
+ "j7": {
+  "ours_true_10_gyr": {
+   "p": 0.95254,
+   "p_lo": 0.95158,
+   "p_hi": 0.95348,
+   "n": 50000,
+   "t50_gyr": 4.94,
+   "t16_gyr": 4.36,
+   "t84_gyr": 6.63,
+   "first_passage_t50_gyr": 4.77,
+   "first_passage_d50_kpc": 20.4,
+   "lmc_merges": 0.9979,
+   "lmc_t50_gyr": 1.25,
+   "m33": {
+    "into_m31_first": 0.16804,
+    "into_remnant_after": 0.28784,
+    "into_mw_first": 0.05212,
+    "other": 0.0,
+    "free": 0.492,
+    "median_t_any": 5.443369298096954
+   }
+  },
+  "by_galaxy_set_true_10_gyr": {
+   "MW-M31": {
+    "p": 0.9353,
+    "p_lo": 0.9328,
+    "p_hi": 0.93772,
+    "n": 10000,
+    "t50_gyr": 3.81,
+    "t16_gyr": 3.62,
+    "t84_gyr": 4.18,
+    "first_passage_t50_gyr": 3.8,
+    "first_passage_d50_kpc": 20.3,
+    "lmc_merges": null,
+    "lmc_t50_gyr": null,
+    "m33": null
+   },
+   "MW-M31-M33": {
+    "p": 0.9236,
+    "p_lo": 0.9209,
+    "p_hi": 0.92621,
+    "n": 10000,
+    "t50_gyr": 4.18,
+    "t16_gyr": 3.82,
+    "t84_gyr": 6.29,
+    "first_passage_t50_gyr": 4.09,
+    "first_passage_d50_kpc": 20.5,
+    "lmc_merges": null,
+    "lmc_t50_gyr": null,
+    "m33": {
+     "into_m31_first": 0.131,
+     "into_remnant_after": 0.2742,
+     "into_mw_first": 0.0722,
+     "other": 0.0,
+     "free": 0.5226,
+     "median_t_any": 5.2238549443296165
+    }
+   },
+   "MW-M31-LMC": {
+    "p": 0.887,
+    "p_lo": 0.8838,
+    "p_hi": 0.89013,
+    "n": 10000,
+    "t50_gyr": 6.27,
+    "t16_gyr": 5.51,
+    "t84_gyr": 7.29,
+    "first_passage_t50_gyr": 4.75,
+    "first_passage_d50_kpc": 35.9,
+    "lmc_merges": 0.9961,
+    "lmc_t50_gyr": 1.24,
+    "m33": null
+   },
+   "MW-M31-M33-LMC": {
+    "p": 0.95254,
+    "p_lo": 0.95158,
+    "p_hi": 0.95348,
+    "n": 50000,
+    "t50_gyr": 4.94,
+    "t16_gyr": 4.36,
+    "t84_gyr": 6.63,
+    "first_passage_t50_gyr": 4.77,
+    "first_passage_d50_kpc": 20.4,
+    "lmc_merges": 0.9979,
+    "lmc_t50_gyr": 1.25,
+    "m33": {
+     "into_m31_first": 0.16804,
+     "into_remnant_after": 0.28784,
+     "into_mw_first": 0.05212,
+     "other": 0.0,
+     "free": 0.492,
+     "median_t_any": 5.443369298096954
+    }
+   }
+  }
+ },
+ "physics_variants": {
+  "sawala|true_time": {
+   "label": "Sawala et al. model, true 10 Gyr",
+   "p": 0.5352,
+   "t50_gyr": 7.38
+  },
+  "sawala|dt_half": {
+   "label": "half the time step",
+   "p": 0.5357,
+   "t50_gyr": 7.38
+  },
+  "sawala|no_df": {
+   "label": "no dynamical friction",
+   "p": 0.0348,
+   "t50_gyr": 5.17
+  },
+  "sawala|df_half": {
+   "label": "friction \u00d7 0.5",
+   "p": 0.14,
+   "t50_gyr": 8.45
+  },
+  "sawala|df_double": {
+   "label": "friction \u00d7 2",
+   "p": 0.6402,
+   "t50_gyr": 6.59
+  },
+  "sawala|df_hier": {
+   "label": "friction on the satellite only",
+   "p": 0.5413,
+   "t50_gyr": 7.45
+  },
+  "sawala|lnl_floor": {
+   "label": "no anti-friction (ln \u039b \u2265 0)",
+   "p": 0.5578,
+   "t50_gyr": 7.42
+  },
+  "sawala|nfw_gravity": {
+   "label": "extended NFW gravity",
+   "p": 0.5039,
+   "t50_gyr": 7.41
+  },
+  "sawala|lambda": {
+   "label": "with the cosmological constant",
+   "p": 0.5286,
+   "t50_gyr": 7.51
+  },
+  "sawala|merge10": {
+   "label": "merger radius 10 kpc",
+   "p": 0.4649,
+   "t50_gyr": 7.93
+  },
+  "sawala|merge30": {
+   "label": "merger radius 30 kpc",
+   "p": 0.5688,
+   "t50_gyr": 7.15
+  },
+  "sawala|soft10": {
+   "label": "softening 10 kpc",
+   "p": 0.5466,
+   "t50_gyr": 7.3
+  },
+  "sawala|soft30": {
+   "label": "softening 30 kpc",
+   "p": 0.5229,
+   "t50_gyr": 7.47
+  },
+  "sawala|refresh": {
+   "label": "forces recomputed after each merger",
+   "p": 0.5356,
+   "t50_gyr": 7.38
+  },
+  "j7|true_time": {
+   "label": "Sawala et al. model, true 10 Gyr",
+   "p": 0.9526,
+   "t50_gyr": 4.94
+  },
+  "j7|dt_half": {
+   "label": "half the time step",
+   "p": 0.9521,
+   "t50_gyr": 4.94
+  },
+  "j7|no_df": {
+   "label": "no dynamical friction",
+   "p": 0.6023,
+   "t50_gyr": 4.67
+  },
+  "j7|df_half": {
+   "label": "friction \u00d7 0.5",
+   "p": 0.8207,
+   "t50_gyr": 4.88
+  },
+  "j7|df_double": {
+   "label": "friction \u00d7 2",
+   "p": 0.9688,
+   "t50_gyr": 4.82
+  },
+  "j7|df_hier": {
+   "label": "friction on the satellite only",
+   "p": 0.9587,
+   "t50_gyr": 4.9
+  },
+  "j7|lnl_floor": {
+   "label": "no anti-friction (ln \u039b \u2265 0)",
+   "p": 0.9796,
+   "t50_gyr": 4.97
+  },
+  "j7|nfw_gravity": {
+   "label": "extended NFW gravity",
+   "p": 0.9141,
+   "t50_gyr": 5.65
+  },
+  "j7|lambda": {
+   "label": "with the cosmological constant",
+   "p": 0.9554,
+   "t50_gyr": 5.06
+  },
+  "j7|merge10": {
+   "label": "merger radius 10 kpc",
+   "p": 0.7173,
+   "t50_gyr": 6.05
+  },
+  "j7|merge30": {
+   "label": "merger radius 30 kpc",
+   "p": 0.9935,
+   "t50_gyr": 4.77
+  },
+  "j7|soft10": {
+   "label": "softening 10 kpc",
+   "p": 0.973,
+   "t50_gyr": 4.83
+  },
+  "j7|soft30": {
+   "label": "softening 30 kpc",
+   "p": 0.932,
+   "t50_gyr": 5.15
+  },
+  "j7|refresh": {
+   "label": "forces recomputed after each merger",
+   "p": 0.9519,
+   "t50_gyr": 4.93
+  }
+ },
+ "proper_motion_ladder": {
+  "hst_sats2012": {
+   "label": "HST + satellites (2012)",
+   "pm": [
+    [
+     34.29984509938478,
+     8.43798106278795
+    ],
+    [
+     -20.218279299797096,
+     7.780476044908368
+    ]
+   ],
+   "p": 0.8068,
+   "t50_gyr": 6.71
+  },
+  "hst2012": {
+   "label": "HST (2012)",
+   "pm": [
+    [
+     45.0,
+     13.0
+    ],
+    [
+     -32.0,
+     12.0
+    ]
+   ],
+   "p": 0.6005,
+   "t50_gyr": 7.04
+  },
+  "dr2": {
+   "label": "Gaia DR2 (2019)",
+   "pm": [
+    [
+     65.0,
+     24.08318915758459
+    ],
+    [
+     -57.0,
+     21.93171219946131
+    ]
+   ],
+   "p": 0.0994,
+   "t50_gyr": 7.52
+  },
+  "dr2hst": {
+   "label": "DR2 + HST (2019)",
+   "pm": [
+    [
+     49.0,
+     11.0
+    ],
+    [
+     -38.0,
+     11.0
+    ]
+   ],
+   "p": 0.4776,
+   "t50_gyr": 7.28
+  },
+  "edr3": {
+   "label": "Gaia EDR3 (2021)",
+   "pm": [
+    [
+     48.9,
+     10.5
+    ],
+    [
+     -36.9,
+     8.1
+    ]
+   ],
+   "p": 0.5352,
+   "t50_gyr": 7.38
+  },
+  "dr3": {
+   "label": "Gaia DR3 (2024)",
+   "pm": [
+    [
+     46.9,
+     51.93505559831432
+    ],
+    [
+     -29.1,
+     36.82010320463537
+    ]
+   ],
+   "p": 0.1498,
+   "t50_gyr": 7.25
+  },
+  "dr3_5p": {
+   "label": "Gaia DR3 5p (2025)",
+   "pm": [
+    [
+     45.9,
+     8.1
+    ],
+    [
+     -20.5,
+     6.6
+    ]
+   ],
+   "p": 0.8814,
+   "t50_gyr": 6.4
+  },
+  "dr4_wu": {
+   "label": "Gaia DR4 (2026)",
+   "pm": [
+    [
+     36.57,
+     2.15
+    ],
+    [
+     -24.93,
+     2.29
+    ]
+   ],
+   "p": 0.852,
+   "t50_gyr": 6.75
+  }
+ },
+ "newest_pms_by_galaxy_set": {
+  "dr3_5p": {
+   "MW-M31": 0.8123,
+   "MW-M31-M33": 0.8667,
+   "MW-M31-LMC": 0.8756,
+   "MW-M31-M33-LMC": 0.8814
+  },
+  "dr4_wu": {
+   "MW-M31": 0.9204,
+   "MW-M31-M33": 0.9064,
+   "MW-M31-LMC": 0.8577,
+   "MW-M31-M33-LMC": 0.852
+  }
+ },
+ "what_decides": {
+  "sawala": {
+   "pm_dec_M31": [
+    0.2,
+    0.8112
+   ],
+   "pm_dec_M33": [
+    0.3934,
+    0.6501
+   ],
+   "m_M31": [
+    0.4046,
+    0.6584
+   ],
+   "m_MW": [
+    0.4483,
+    0.6161
+   ],
+   "c_MW": [
+    0.4399,
+    0.5975
+   ],
+   "m_LMC": [
+    0.59,
+    0.4754
+   ],
+   "m_M33": [
+    0.486,
+    0.5813
+   ],
+   "pm_ra_cosdec_M31": [
+    0.5439,
+    0.4599
+   ],
+   "dmod_M31": [
+    0.5737,
+    0.4979
+   ],
+   "dmod_M33": [
+    0.561,
+    0.5033
+   ],
+   "pm_ra_cosdec_M33": [
+    0.4945,
+    0.5462
+   ],
+   "vr_LMC": [
+    0.5292,
+    0.5435
+   ],
+   "dmod_LMC": [
+    0.5398,
+    0.5274
+   ],
+   "vr_M31": [
+    0.5301,
+    0.5393
+   ],
+   "vr_M33": [
+    0.539,
+    0.5303
+   ],
+   "c_M33": [
+    0.533,
+    0.5403
+   ],
+   "pm_ra_cosdec_LMC": [
+    0.5394,
+    0.5324
+   ],
+   "pm_dec_LMC": [
+    0.5333,
+    0.5378
+   ],
+   "c_M31": [
+    0.5322,
+    0.5301
+   ],
+   "c_LMC": [
+    0.5362,
+    0.5365
+   ]
+  },
+  "j7": {
+   "c_MW": [
+    0.8777,
+    0.9989
+   ],
+   "m_M31": [
+    0.9816,
+    0.9333
+   ],
+   "m_MW": [
+    0.9323,
+    0.9717
+   ],
+   "pm_ra_cosdec_M31": [
+    0.9312,
+    0.9693
+   ],
+   "m_LMC": [
+    0.9687,
+    0.9338
+   ],
+   "m_M33": [
+    0.9357,
+    0.9569
+   ],
+   "pm_dec_LMC": [
+    0.9579,
+    0.9475
+   ],
+   "c_M31": [
+    0.9574,
+    0.9473
+   ],
+   "pm_ra_cosdec_M33": [
+    0.9483,
+    0.9556
+   ],
+   "dmod_M31": [
+    0.9498,
+    0.9553
+   ],
+   "dmod_M33": [
+    0.9497,
+    0.954
+   ],
+   "dmod_LMC": [
+    0.954,
+    0.9498
+   ],
+   "pm_dec_M31": [
+    0.9477,
+    0.9516
+   ],
+   "vr_LMC": [
+    0.9516,
+    0.9537
+   ],
+   "c_M33": [
+    0.9512,
+    0.9531
+   ],
+   "vr_M31": [
+    0.9523,
+    0.9512
+   ],
+   "pm_dec_M33": [
+    0.9533,
+    0.9522
+   ],
+   "vr_M33": [
+    0.9525,
+    0.9517
+   ],
+   "pm_ra_cosdec_LMC": [
+    0.9531,
+    0.9527
+   ],
+   "c_LMC": [
+    0.9524,
+    0.952
+   ]
+  }
+ },
+ "merging_disc": {
+  "sawala": {
+   "head_on": [
+    38.81,
+    -21.42
+   ],
+   "sets": {
+    "MW-M31": {
+     "centre": [
+      38.8,
+      -21.5
+     ],
+     "head_on": [
+      38.8,
+      -21.4
+     ],
+     "area": 1183.0,
+     "n": 60000
+    },
+    "MW-M31-M33": {
+     "centre": [
+      39.3,
+      -21.1
+     ],
+     "head_on": [
+      39.9,
+      -20.9
+     ],
+     "area": 1899.0,
+     "n": 60000
+    },
+    "MW-M31-LMC": {
+     "centre": [
+      44.4,
+      -15.9
+     ],
+     "head_on": [
+      44.2,
+      -16.0
+     ],
+     "area": 1321.0,
+     "n": 60000
+    },
+    "MW-M31-M33-LMC": {
+     "centre": [
+      45.6,
+      -15.1
+     ],
+     "head_on": [
+      47.0,
+      -14.6
+     ],
+     "area": 2017.0,
+     "n": 120000
+    }
+   }
+  },
+  "j7": {
+   "head_on": [
+    38.81,
+    -21.42
+   ],
+   "sets": {
+    "MW-M31": {
+     "centre": [
+      38.8,
+      -21.4
+     ],
+     "head_on": [
+      38.8,
+      -21.4
+     ],
+     "area": 1138.0,
+     "n": 60000
+    },
+    "MW-M31-M33": {
+     "centre": [
+      35.4,
+      -24.6
+     ],
+     "head_on": [
+      35.5,
+      -31.7
+     ],
+     "area": 1426.0,
+     "n": 60000
+    },
+    "MW-M31-LMC": {
+     "centre": [
+      44.2,
+      -15.9
+     ],
+     "head_on": [
+      44.2,
+      -16.0
+     ],
+     "area": 1342.0,
+     "n": 60000
+    },
+    "MW-M31-M33-LMC": {
+     "centre": [
+      41.9,
+      -20.5
+     ],
+     "head_on": [
+      42.5,
+      -25.4
+     ],
+     "area": 1752.0,
+     "n": 120000
+    }
+   }
+  }
+ },
+ "explorer_engine_check": {
+  "n": 240,
+  "max_ic_reldiff": 4.736951571734001e-16,
+  "merger_flag_agree": 1.0,
+  "merger_step_equal": 1.0,
+  "p_python": 0.9041666666666667,
+  "p_js": 0.9041666666666667,
+  "central_steps": [
+   7306,
+   8236
+  ],
+  "central_expected": [
+   7306,
+   8236
+  ]
+ }
+}
