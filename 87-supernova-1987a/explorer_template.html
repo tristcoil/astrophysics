@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Supernova 1987A explorer</title>
+<meta name="claude:search" content="Interactive time machine for Supernova 1987A. Drag a slider through Hubble's pictures from 1994 to 2025, watch 26 hot spots light up around the ring, and read the light curves alongside. A second dial steps through the speed of glowing argon and oxygen, so debris flying toward us or away appears at its own speed. Dark page with one large picture; also called an image time slider or data-cube viewer.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#17121a;--panel:#231b27;--line:#45374b;--ink:#f5f0f1;--soft:#c6b9c4;--ring:#e76624;--xray:#9887ef;--oxy:#00a888;--debris:#338ced;--argon:#d28e05}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Avenir Next","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1180px;margin:0 auto}
+main{padding:clamp(16px,2.6vw,32px) max(16px,3vw) 36px}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 8px;font-weight:650;letter-spacing:-.01em}
+h2{font-size:clamp(23px,2.8vw,32px);line-height:1.12;margin:0 0 10px;font-weight:650}
+h3{font-size:16px;margin:0;font-weight:650}
+p{margin:0 0 12px;max-width:68ch}
+.lede{color:var(--soft);margin-bottom:16px}
+.work{display:grid;grid-template-columns:minmax(0,min(620px,74vh)) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.stage{position:relative;aspect-ratio:1;width:100%;background:#000;overflow:hidden}
+.stage canvas,.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage svg{touch-action:pan-y}
+.when{position:absolute;left:14px;top:10px;pointer-events:none;text-shadow:0 0 4px #000,0 0 4px #000,0 0 8px #000}
+.when b{display:block;font-size:clamp(20px,2.6vw,27px);line-height:1.2}
+.when span{font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;align-items:center}
+input[type=range]{flex:1 1 180px;width:100%;height:44px;margin:0;accent-color:var(--ring);background:transparent}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);min-height:44px;min-width:44px;padding:8px 13px;cursor:pointer;border-radius:3px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.story{font-size:18px;line-height:1.4;min-height:2.8em;margin:0 0 12px}
+.chart{margin:0 0 14px}
+.chart svg{display:block;width:100%;touch-action:pan-y;cursor:crosshair}
+.key{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;color:var(--soft);align-items:baseline;margin-bottom:2px}
+.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
+.key b{color:var(--ink);font-variant-numeric:tabular-nums}
+.tip{position:absolute;display:none;background:#0d090f;border:1px solid var(--line);padding:6px 9px;font-size:14px;line-height:1.35;pointer-events:none;max-width:240px;z-index:3}
+.band{background:var(--panel);padding:clamp(26px,3.8vw,46px) max(16px,3vw)}
+.band button{background:var(--bg)}
+.band button[aria-pressed=true]{background:var(--ink)}
+.hold{position:relative}
+.big{font-size:clamp(26px,3.4vw,38px);line-height:1.1;font-weight:650;margin:12px 0 4px;font-variant-numeric:tabular-nums}
+.last{padding:clamp(24px,3.4vw,40px) max(16px,3vw) 44px}
+summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:650}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+th{font-weight:500;color:var(--soft);text-align:right;vertical-align:bottom}
+td,th{padding:5px 18px 5px 0;border-bottom:1px solid var(--line);text-align:right}
+td:first-child,th:first-child{text-align:left;white-space:nowrap}
+footer{color:var(--soft);font-size:14px;margin-top:22px}
+footer p{max-width:92ch}
+@media(max-width:900px){.work{grid-template-columns:minmax(0,1fr)}.story{min-height:0}}
+@media(max-width:480px){table{font-size:13px}td,th{padding-right:10px}button{padding:8px 10px}}
+</style>
+</head>
+<body>
+<main><div class="in">
+<h1>Watch a supernova run into its ring</h1>
+<p class="lede">On 23 February 1987 a star exploded in the Large Magellanic Cloud. Around it lay a ring of gas that it had shed long before. These are Hubble’s pictures from 1994 to 2025, rebuilt from the original exposures and shown on one brightness scale.</p>
+<div class="work">
+<div>
+<div class="stage" id="stage"><canvas id="view" role="img" aria-label="Picture of the ring on the chosen date"></canvas><svg id="over" aria-hidden="true"></svg><div class="when"><b id="date">Loading the pictures</b><span id="day"></span></div><div class="tip" id="tip" role="status"></div></div>
+<div class="row"><button id="prev" aria-label="Previous Hubble visit">◀</button><button id="play" aria-pressed="false">Play</button><button id="next" aria-label="Next Hubble visit">▶</button><input type="range" id="time" min="2770" max="14069" step="1" aria-label="Date"></div>
+<div class="row" id="lights" role="group" aria-label="Which light"></div>
+</div>
+<div>
+<p class="story" id="story" aria-live="polite"></p>
+<div class="chart hold"><div class="key" id="kRing"></div><svg id="cRing" height="150" role="img" aria-label="Brightness of the ring from 1994 to 2025"></svg><div class="tip"></div></div>
+<div class="chart hold"><div class="key" id="kDebris"></div><svg id="cDebris" height="116" role="img" aria-label="Brightness of the debris from 1994 to 2025"></svg><div class="tip"></div></div>
+<div class="chart hold"><div class="key" id="kSpots"></div><svg id="cSpots" height="142" role="img" aria-label="Brightness of 26 hot spots from 1994 to 2025"></svg><div class="tip"></div></div>
+</div>
+</div>
+</div></main>
+<section class="band"><div class="in">
+<h2>Now turn the dial for speed</h2>
+<p>Gas that flies towards us shines a little bluer, gas that flies away a little redder. A spectrograph with a camera’s eye takes a picture at every such shift. So each cloud shows up at its own speed.</p>
+<div class="work">
+<div class="stage" id="stage2"><canvas id="view2" role="img" aria-label="Glowing gas at the chosen speed, over a grey picture of the ring"></canvas><svg id="over2" aria-hidden="true"></svg></div>
+<div>
+<div class="row" id="gases" role="group" aria-label="Which gas" style="margin-top:0"></div>
+<p class="big" id="speed"></p>
+<p class="story" id="what" aria-live="polite"></p>
+<div class="chart hold"><div class="key" id="kDial"></div><svg id="cDial" height="170" role="img" aria-label="Light at every speed"></svg></div>
+<input type="range" id="dial" min="0" max="10" step="1" aria-label="Speed" style="width:100%">
+<div class="row" id="jumps" role="group" aria-label="Go to"></div>
+</div>
+</div>
+</div></section>
+<div class="last"><div class="in">
+<details><summary>All 40 visits in numbers</summary>
+<p>Red light of the ring and of the debris, freed of dust dimming and brought to one camera’s scale. Units: 10⁻¹⁴ and 10⁻¹⁵ erg per second, square centimetre and ångström.</p>
+<div class="scroll"><table><thead><tr><th>Date</th><th>Day</th><th>Camera</th><th>Ring</th><th>Debris</th></tr></thead><tbody id="rows"></tbody></table></div>
+</details>
+<footer>
+<p>Between two visits the slider blends the neighbouring pictures. The three cameras see slightly different reds and blues; one factor per camera removes the jumps. X-rays: published Chandra values until 2022, our own measurements from 2023 on. Places of the hot spots: from the sharpest pictures, 2004 to 2006.</p>
+<p>Made from public archive data: Hubble (NASA, ESA, STScI), Webb program 7806 (NASA, ESA, CSA, STScI), Chandra (NASA, CXC), MUSE program 110.25AR (ESO), Gaia (ESA). This page is project Q13 of a hobby astrophysics atlas and was made with AI help; its README lists methods, checks and caveats.</p>
+</footer>
+</div></div>
+<script>
+{
+const D = /*DATA*/null;
+const $ = i => document.getElementById(i);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const T0 = 2770, T1 = 14069, DAY0 = Date.UTC(1987, 1, 23, 7, 35);
+const month = d => new Date(DAY0 + d * 864e5).toLocaleDateString('en-GB', {month: 'long', year: 'numeric', timeZone: 'UTC'});
+const dayOf = y => (Date.UTC(y, 0, 1) - DAY0) / 864e5;
+const STORY = [[0, 'The ring still glows from the ultraviolet flash of 1987. The debris in the middle fades.'], [3900, 'The first hot spot, at the upper left: the blast wave has arrived.'], [5000, 'One spot after the other lights up, the eastern half first.'],
+  [6700, 'A full necklace. X-rays from the ring heat the debris, which grows brighter.'], [7800, 'The ring is at its brightest.'], [8900, 'The blast wave moves on, and the ring begins to fade.'], [11300, 'New lights appear outside the ring.'],
+  [12900, 'In the southwest, knots of oxygen from inside the star reach the ring.']];
+const LIGHTS = {C: 'Colour', R: 'Red light', B: 'Blue light', O: 'Oxygen'};
+const TINT = {R: rgb(css('--ring')), B: rgb(css('--debris')), O: rgb(css('--oxy'))};
+const GAS = {argon: {name: 'Argon, Webb 2025', tint: rgb(css('--argon')), colour: '--argon', jumps: [[-2250, 'Debris coming at us'], [-265, 'The spot in the middle'], [0, 'The ring'], [2250, 'Debris flying away']],
+    say: v => v < -2950 ? 'Next to nothing shines at this speed.' : v < -1250 ? 'In the northeast, debris that flies towards us reaches the near side of the ring.' : v < -420 ? 'Faint light only.' : v < -140 ? 'A small glow just off the centre, moving towards us. Something ionises gas there: most likely the neutron star that the explosion left behind.'
+      : v < 200 ? 'The ring itself, at rest.' : v < 750 ? 'Faint light only.' : v < 3300 ? 'In the southwest, debris that flies away from us reaches the far side of the ring.' : 'Next to nothing shines at this speed.'},
+  oxygen: {name: 'Oxygen, MUSE 2023', tint: rgb(css('--oxy')), colour: '--oxy', jumps: [[1850, 'Knot 1'], [3450, 'Knot 2']],
+    say: v => v < 1250 ? 'The ring glimmers faintly: here other lines of its own get in the way.' : v < 2450 ? 'Knot 1: oxygen from inside the star, where Hubble saw new light from 2022 on.' : v < 3150 ? 'No knot at this speed in spring 2023.' : v < 3950 ? 'Knot 2: faster, and further south. Hubble’s oxygen filter hardly sees it.' : 'Next to nothing shines at this speed.'}};
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const angle = q => Math.atan2(q.e, q.n) * 180 / Math.PI, first = D.spots.rows.reduce((a, q, i, r) => Math.abs(angle(q) - 29) < Math.abs(angle(r[a]) - 29) ? i : a, 0);   // the first spot of 1997
+const S = {day: 7226, light: 'C', names: true, spot: first, gas: 'argon', v: {argon: 0, oxygen: 0}};
+let hover = -1, tiles = null, playing = 0;
+
+// --- pictures
+const load = s => new Promise((ok, no) => {
+  const im = new Image();
+  im.onload = () => {
+    const c = document.createElement('canvas'), n = s.size; c.width = im.width; c.height = im.height;
+    const x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(im, 0, 0);
+    ok(Array.from({length: s.count}, (_, i) => { const d = x.getImageData(i % s.columns * n, Math.floor(i / s.columns) * n, n, n).data, o = new Uint8ClampedArray(n * n); for (let k = 0; k < o.length; k++) o[k] = d[4 * k]; return o; }));
+  };
+  im.onerror = no; im.src = s.src;
+});
+const small = document.createElement('canvas');
+function show(canvas, n, fill) {
+  small.width = small.height = n;
+  const x = small.getContext('2d'), d = x.createImageData(n, n); fill(d.data); x.putImageData(d, 0, 0);
+  const w = Math.round(canvas.clientWidth * Math.min(2, devicePixelRatio || 1));
+  if (canvas.width !== w) canvas.width = canvas.height = w;
+  const y = canvas.getContext('2d'); y.imageSmoothingEnabled = true; y.imageSmoothingQuality = 'high'; y.drawImage(small, 0, 0, w, w);
+}
+function blend(band) {                                        // the picture of any day: a mix of the visits on either side
+  const q = D.visits[band].day, t = tiles[band]; let j = q.findIndex(d => d >= S.day); if (j < 0) j = q.length - 1; if (j === 0) j = 1;
+  const w = Math.max(0, Math.min(1, (S.day - q[j - 1]) / (q[j] - q[j - 1]))), a = t[j - 1], b = t[j];
+  return k => a[k] + w * (b[k] - a[k]);
+}
+const tone = (l, c, i) => l < 158 ? c[i] * l / 158 : c[i] + (255 - c[i]) * (l - 158) / 97;
+function picture() {
+  if (!tiles) return;
+  const n = D.visits.R.sheet.size;
+  if (S.light === 'C') { const r = blend('R'), b = blend('B'); show($('view'), n, o => { for (let k = 0, i = 0; k < n * n; k++, i += 4) { const p = r(k), q = b(k); o[i] = p; o[i + 1] = .55 * Math.min(p, q) + .225 * (p + q); o[i + 2] = q; o[i + 3] = 255; } }); }
+  else { const f = blend(S.light), c = TINT[S.light]; show($('view'), n, o => { for (let k = 0, i = 0; k < n * n; k++, i += 4) { const l = f(k); o[i] = tone(l, c, 0); o[i + 1] = tone(l, c, 1); o[i + 2] = tone(l, c, 2); o[i + 3] = 255; } }); }
+}
+const place = (svg, e, n) => { const w = svg.clientWidth; return [(D.half - e) / (2 * D.half) * w, (D.half - n) / (2 * D.half) * w]; };
+const word = (x, y, t, a = 'middle', s = 14) => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="${s}" fill="#fff" stroke="#000" stroke-width="3.5" paint-order="stroke">${t}</text>`;
+function scale(svg, up) { const w = svg.clientWidth, l = .5 / (2 * D.half) * w, y = up ? 22 : w - 16; return `<path d="M${w - 14 - l} ${y}h${l}" stroke="#fff" stroke-width="2.5"/>${word(w - 14, y - 7, (.5 * D.lightyears).toFixed(2) + ' light-years', 'end', 13)}`; }
+function over() {
+  const s = $('over'), w = s.clientWidth; s.setAttribute('viewBox', `0 0 ${w} ${w}`);
+  let h = scale(s);
+  const pick = hover >= 0 ? hover : S.spot;
+  D.spots.rows.forEach((q, i) => { const [x, y] = place(s, q.e, q.n); if (i === pick) h += `<circle cx="${x}" cy="${y}" r="${w * .033}" fill="none" stroke="#000" stroke-width="5"/><circle cx="${x}" cy="${y}" r="${w * .033}" fill="none" stroke="#fff" stroke-width="2"/>`; });
+  if (S.names) {
+    const put = (e, n, t, dx, dy, a) => { const [x, y] = place(s, e, n); h += `<path d="M${x} ${y}L${x + dx * w} ${y + dy * w}" stroke="#fff" stroke-width="1"/>${word(x + dx * w + (a === 'start' ? 4 : a === 'end' ? -4 : 0), y + dy * w + (dy > .02 ? 14 : dy < -.02 ? -5 : 5), t, a)}`; };
+    put(.06, .16, 'debris', .05, -.075, 'start');
+    if (S.day > 12600) D.knots.forEach((q, i) => { if (S.day >= q.day - 30 && i !== 1) put(q.e, q.n, `knot ${i + 1}`, ...(i ? [.02, .12, 'middle'] : [.10, .10, 'start'])); });
+    const lit = D.outside.filter(q => S.day >= q.day);
+    lit.forEach(q => { const [x, y] = place(s, q.e, q.n); h += `<circle cx="${x}" cy="${y}" r="${w * .024}" fill="none" stroke="#fff" stroke-width="1.3" stroke-dasharray="3 3"/>`; });
+    if (lit.length) h += word(12, w - 12, 'dashed: new lights outside the ring', 'start', 13);
+  }
+  s.innerHTML = h;
+}
+
+// --- charts
+const SERIES = {cRing: [['red', 'red light', '--ring'], ['oxygen', 'oxygen', '--oxy'], ['soft', 'soft X-rays', '--xray']], cDebris: [['debris', 'red light', '--debris']]};
+const along = (t, y, x) => { if (x < t[0] || x > t[t.length - 1]) return null; let j = t.findIndex(v => v >= x); if (j <= 0) return y[0]; const f = (x - t[j - 1]) / (t[j] - t[j - 1]); return y[j - 1] + f * (y[j] - y[j - 1]); };
+const M = {l: 40, r: 10, t: 8, b: 22};
+function frame(svg, top = 108) {
+  const w = svg.clientWidth, h = +svg.getAttribute('height'), X = d => M.l + (d - 2500) / 11800 * (w - M.l - M.r), Y = v => h - M.b - v / top * (h - M.t - M.b);
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  let g = '';
+  for (const v of [0, 50, 100]) g += `<path d="M${M.l} ${Y(v)}H${w - M.r}" stroke="var(--line)" stroke-width="1"/><text x="${M.l - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="13" fill="var(--soft)">${v}${v === 100 ? '%' : ''}</text>`;
+  for (let y = 1995; y <= 2025; y += 5) if (w > 420 || y % 10 === 5) g += `<text x="${X(dayOf(y))}" y="${h - 5}" text-anchor="middle" font-size="13" fill="var(--soft)">${y}</text>`;
+  return {w, h, X, Y, g, day: x => Math.max(T0, Math.min(T1, 2500 + (x - M.l) / (w - M.l - M.r) * 11800))};
+}
+const cursor = (f, d, c = 'var(--ink)') => `<path d="M${f.X(d)} ${M.t}V${f.h - M.b}" stroke="${c}" stroke-width="1.5"/>`;
+function charts() {
+  for (const id in SERIES) {
+    const f = frame($(id)); let h = f.g + cursor(f, S.day);
+    for (const [k, , c] of SERIES[id]) { const q = D.curves[k]; h += `<path d="M${q.t.map((t, i) => f.X(t).toFixed(1) + ' ' + f.Y(q.y[i]).toFixed(1)).join('L')}" fill="none" stroke="var(${c})" stroke-width="2"/>` + q.day.map((t, i) => t > 2500 && t < 14300 ? `<circle cx="${f.X(t).toFixed(1)}" cy="${f.Y(Math.min(q.v[i], 107)).toFixed(1)}" r="2.6" fill="var(${c})" stroke="var(--bg)" stroke-width=".8"/>` : '').join(''); }
+    for (const [k, , c] of SERIES[id]) { const q = D.curves[k], v = along(q.t, q.y, S.day); if (v !== null) h += `<circle cx="${f.X(S.day)}" cy="${f.Y(v)}" r="5.5" fill="var(${c})" stroke="var(--ink)" stroke-width="2"/>`; }
+    $(id).innerHTML = h;
+    $(id === 'cRing' ? 'kRing' : 'kDebris').innerHTML = `<h3>${id === 'cRing' ? 'The ring' : 'The debris'}</h3>` + SERIES[id].map(([k, n, c]) => { const v = along(D.curves[k].t, D.curves[k].y, S.day); return `<span><i style="background:var(${c})"></i>${n} <b>${v === null ? 'no data yet' : Math.round(v) + '%'}</b></span>`; }).join('') + (id === 'cRing' ? '<span>of each one’s own peak</span>' : '');
+  }
+  spots();
+}
+function spots() {
+  const f = frame($('cSpots')), t = D.spots.day, pick = hover >= 0 ? hover : S.spot, line = q => 'M' + q.y.map((v, i) => f.X(t[i]).toFixed(1) + ' ' + f.Y(v).toFixed(1)).join('L');
+  let h = f.g + cursor(f, S.day) + D.spots.rows.map((q, i) => i === pick ? '' : `<path d="${line(q)}" fill="none" stroke="var(--soft)" stroke-opacity=".38" stroke-width="1"/>`).join('');
+  const q = D.spots.rows[pick], v = along(t, q.y, S.day);
+  h += `<path d="${line(q)}" fill="none" stroke="var(--ring)" stroke-width="2.5"/>` + (v === null ? '' : `<circle cx="${f.X(S.day)}" cy="${f.Y(v)}" r="5.5" fill="var(--ring)" stroke="var(--ink)" stroke-width="2"/>`);
+  $('cSpots').innerHTML = h;
+  $('kSpots').innerHTML = `<h3>26 hot spots</h3><span><i style="background:var(--ring)"></i>number ${pick + 1}: brightest in ${new Date(DAY0 + q.peak * 864e5).getUTCFullYear()}, <b>${q.last}%</b> of that left in 2025</span>`;
+}
+
+// --- the dial
+const G = () => D.dial[S.gas];
+function dial() {
+  const g = G(), i = S.v[S.gas], v = g.speed[i], c = GAS[S.gas];
+  $('dial').max = g.speed.length - 1; $('dial').value = i;
+  const about = Math.round(v / 50) * 50;
+  $('dial').setAttribute('aria-valuetext', about + ' kilometres per second');
+  $('speed').textContent = Math.abs(v) < 40 ? 'at rest with the ring' : `${fmt(Math.abs(about))} km/s ${v < 0 ? 'towards us' : 'away from us'}`;
+  $('what').textContent = c.say(v);
+  for (const b of $('gases').children) b.setAttribute('aria-pressed', b.dataset.k === S.gas);
+  $('jumps').innerHTML = c.jumps.map(([q, n]) => `<button data-v="${q}">${n}</button>`).join('');
+  $('kDial').innerHTML = `<span><i style="background:var(${c.colour})"></i>light at each speed, km/s (minus: towards us)</span>`;
+  const s = $('cDial'), w = s.clientWidth, h = +s.getAttribute('height'), a = g.speed[0], b = g.speed[g.speed.length - 1], X = q => 10 + (q - a) / (b - a) * (w - 20), Y = y => h - 26 - Math.sqrt(Math.max(0, y)) * (h - 40);
+  s.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  let o = `<path d="M10 ${Y(0)}H${w - 10}" stroke="var(--line)"/>`;
+  for (let q = Math.ceil(a / 1000) * 1000; q <= b; q += (w < 420 && b - a > 5000 ? 2000 : 1000)) o += `<text x="${X(q)}" y="${h - 7}" text-anchor="middle" font-size="13" fill="var(--soft)">${fmt(q).replace('-', '−')}</text>`;
+  o += `<path d="M${g.speed.map((q, k) => X(q).toFixed(1) + ' ' + Y(g.light[k]).toFixed(1)).join('L')}L${X(b)} ${Y(0)}L${X(a)} ${Y(0)}Z" fill="var(${c.colour})" fill-opacity=".25" stroke="var(${c.colour})" stroke-width="2"/><path d="M${X(v)} 8V${h - 26}" stroke="var(--ink)" stroke-width="2"/><circle cx="${X(v)}" cy="${Y(g.light[i])}" r="6" fill="var(${c.colour})" stroke="var(--ink)" stroke-width="2"/>`;
+  s.innerHTML = o; s.dataset.a = a; s.dataset.b = b;
+  const p = $('over2'); p.setAttribute('viewBox', `0 0 ${p.clientWidth} ${p.clientWidth}`);
+  p.innerHTML = scale(p) + (S.gas === 'argon' && v > -420 && v < -140 ? (() => { const [x, y] = place(p, D.star.e, D.star.n), r = p.clientWidth * .07; return `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="1.6"/>`; })() : '') + word(12, p.clientWidth - 12, 'grey: the ring in 2023', 'start', 13);
+  if (tiles) { const n = D.dial.ring.size, r = tiles.ring[0], t = tiles[S.gas][i], k0 = c.tint; show($('view2'), n, o => { for (let k = 0, j = 0; k < n * n; k++, j += 4) { const l = t[k] / 255, e = Math.min(1, l * 1.25), u = r[k] * .62 * (1 - e); for (let m = 0; m < 3; m++) o[j + m] = u + e * (l < .75 ? k0[m] * (.45 + .73 * l) : k0[m] + (255 - k0[m]) * (l - .75) * 2.4); o[j + 3] = 255; } }); }
+}
+const nearest = (g, v) => g.speed.reduce((a, q, i) => Math.abs(q - v) < Math.abs(g.speed[a] - v) ? i : a, 0);
+
+// --- everything that follows the date
+function paint() {
+  $('time').value = S.day;
+  $('time').setAttribute('aria-valuetext', month(S.day));
+  $('date').textContent = month(S.day);
+  const band = S.light === 'C' ? 'R' : S.light, q = D.visits[band].day, near = S.day <= q[0] || S.day >= q[q.length - 1] || q.some(d => Math.abs(d - S.day) < 1);
+  $('day').textContent = `day ${fmt(S.day)}` + (near ? ', Hubble visit' : ', between two visits: blended');
+  $('story').textContent = STORY.filter(q => q[0] <= S.day).pop()[1];
+  for (const b of $('lights').children) b.setAttribute('aria-pressed', b.dataset.k ? b.dataset.k === S.light : S.names);
+  picture(); over(); charts();
+}
+const go = d => { S.day = Math.round(Math.max(T0, Math.min(T1, d))); paint(); };
+const step = k => { stop(); const q = D.visits[S.light === 'C' ? 'R' : S.light].day, j = k > 0 ? q.findIndex(d => d > S.day + 1) : q.findLastIndex(d => d < S.day - 1); if (j >= 0) go(q[j]); };
+function stop() { cancelAnimationFrame(playing); playing = 0; $('play').setAttribute('aria-pressed', false); $('play').textContent = 'Play'; }
+function play() {
+  if (playing) return stop();
+  if (S.day > T1 - 20) S.day = T0;
+  $('play').setAttribute('aria-pressed', true); $('play').textContent = 'Pause';
+  if (still) { const q = D.visits.R.day; const tick = () => { const j = q.findIndex(d => d > S.day + 1); if (j < 0 || !playing) return stop(); go(q[j]); playing = setTimeout(tick, 900); }; playing = 1; return tick(); }
+  let t = performance.now();
+  const run = now => { const d = S.day + Math.min(80, now - t) * .42; t = now; if (d >= T1) { go(T1); return stop(); } S.day = d; go(d); playing = requestAnimationFrame(run); };
+  playing = requestAnimationFrame(run);
+}
+
+// --- hands on
+$('lights').innerHTML = Object.entries(LIGHTS).map(([k, n]) => `<button data-k="${k}">${n}</button>`).join('') + '<button id="names">Names</button>';
+$('lights').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.k) S.light = b.dataset.k; else S.names = !S.names; paint(); });
+$('gases').innerHTML = Object.entries(GAS).map(([k, g]) => `<button data-k="${k}">${g.name}</button>`).join('');
+$('gases').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.gas = b.dataset.k; dial(); } });
+$('jumps').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { S.v[S.gas] = nearest(G(), +b.dataset.v); dial(); $('jumps').querySelector(`[data-v="${b.dataset.v}"]`)?.focus(); } });
+$('dial').addEventListener('input', e => { S.v[S.gas] = +e.target.value; dial(); });
+$('time').addEventListener('input', e => { stop(); go(+e.target.value); });
+$('time').addEventListener('keydown', e => { const k = {ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1}[e.key]; if (k) { e.preventDefault(); step(k); } });
+$('prev').addEventListener('click', () => step(-1)); $('next').addEventListener('click', () => step(1)); $('play').addEventListener('click', play);
+const at = (svg, e) => { const r = svg.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top, r.width]; };
+const tell = (t, box, x, y, text) => { t.textContent = text; t.style.display = 'block'; t.style.left = Math.max(0, Math.min(x + 14, box.clientWidth - t.offsetWidth - 4)) + 'px'; t.style.top = Math.max(0, Math.min(y + 14, box.clientHeight - t.offsetHeight - 4)) + 'px'; };
+const year = d => new Date(DAY0 + d * 864e5).getUTCFullYear();
+$('over').addEventListener('pointermove', e => {
+  const [x, y, w] = at($('over'), e); let best = -1, m = w * .05;
+  D.spots.rows.forEach((q, i) => { const p = place($('over'), q.e, q.n), d = Math.hypot(p[0] - x, p[1] - y); if (d < m) { m = d; best = i; } });
+  $('over').style.cursor = best < 0 ? '' : 'pointer';
+  if (best !== hover) { hover = best; over(); spots(); }
+  if (best < 0) { $('tip').style.display = 'none'; return; }
+  const q = D.spots.rows[best]; tell($('tip'), $('stage'), x, y, `Hot spot ${best + 1}: half lit in ${year(q.half)}, brightest in ${year(q.peak)}, ${q.last}% of that in 2025`);
+});
+$('over').addEventListener('pointerleave', () => { $('tip').style.display = 'none'; if (hover >= 0) { hover = -1; over(); spots(); } });
+$('over').addEventListener('click', () => { if (hover >= 0) { S.spot = hover; over(); spots(); } });
+for (const id of ['cRing', 'cDebris', 'cSpots']) {
+  const s = $(id), t = s.parentElement.querySelector('.tip'), box = s.parentElement; let down = false;
+  const say = e => {
+    const [x, y] = at(s, e), f = frame(s), d = f.day(x), top = y + s.offsetTop;
+    if (id === 'cSpots') { let b = 0, m = 1e9; D.spots.rows.forEach((q, i) => { const v = along(D.spots.day, q.y, d), k = v === null ? 1e9 : Math.abs(f.Y(v) - y); if (k < m) { m = k; b = i; } }); if (b !== hover) { hover = b; over(); spots(); } tell(t, box, x, top, `Hot spot ${b + 1}, ${month(d)}: ${Math.round(along(D.spots.day, D.spots.rows[b].y, d))}% of its peak`); }
+    else tell(t, box, x, top, month(d) + ': ' + SERIES[id].map(([k, n]) => [n, along(D.curves[k].t, D.curves[k].y, d)]).filter(q => q[1] !== null).map(q => `${q[0]} ${Math.round(q[1])}%`).join(', '));
+    return d;
+  };
+  s.addEventListener('pointermove', e => { const d = say(e); if (down) go(d); });
+  s.addEventListener('pointerdown', e => { stop(); down = true; const d = say(e); if (id === 'cSpots' && hover >= 0) S.spot = hover; go(d); });
+  for (const n of ['pointerup', 'pointercancel']) s.addEventListener(n, () => { down = false; });
+  s.addEventListener('pointerleave', () => { down = false; t.style.display = 'none'; if (hover >= 0) { hover = -1; over(); spots(); } });
+}
+{ const s = $('cDial'); let down = false; const set = e => { const [x, , w] = at(s, e), a = +s.dataset.a, b = +s.dataset.b; S.v[S.gas] = nearest(G(), a + (x - 10) / (w - 20) * (b - a)); dial(); };
+  s.addEventListener('pointerdown', e => { down = true; set(e); }); s.addEventListener('pointermove', e => { if (down) set(e); }); for (const n of ['pointerup', 'pointercancel', 'pointerleave']) s.addEventListener(n, () => { down = false; }); }
+$('rows').innerHTML = D.table.map(r => `<tr><td>${r[0]}</td><td>${fmt(r[1])}</td><td>${r[2]}</td><td>${r[3].toFixed(2)}</td><td>${r[4].toFixed(2)}</td></tr>`).join('');
+
+// --- start; a new version of the page keeps the reader's settings
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({day: S.day, light: S.light, names: S.names, spot: S.spot, gas: S.gas, argon: G().speed ? D.dial.argon.speed[S.v.argon] : 0, oxygen: D.dial.oxygen.speed[S.v.oxygen]}));
+const start = d => {
+  S.v.argon = nearest(D.dial.argon, 2250); S.v.oxygen = nearest(D.dial.oxygen, 1850);
+  if (d && typeof d === 'object') {
+    if (Number.isFinite(d.day) && d.day >= T0 && d.day <= T1) S.day = Math.round(d.day);
+    if (Object.hasOwn(LIGHTS, d.light)) S.light = d.light;
+    if (typeof d.names === 'boolean') S.names = d.names;
+    if (Number.isInteger(d.spot) && D.spots.rows[d.spot]) S.spot = d.spot;
+    if (Object.hasOwn(GAS, d.gas)) S.gas = d.gas;
+    for (const k in GAS) if (Number.isFinite(d[k])) S.v[k] = nearest(D.dial[k], d[k]);
+  }
+  paint(); dial();
+};
+hot?.ready ? hot.ready(start) : start(hot?.data);
+(async () => {
+  const [R, B, O, ring, argon, oxygen] = await Promise.all([D.visits.R.sheet, D.visits.B.sheet, D.visits.O.sheet, D.dial.ring, D.dial.argon.sheet, D.dial.oxygen.sheet].map(load));
+  tiles = {R, B, O, ring, argon, oxygen}; paint(); dial();
+})().catch(() => { $('date').textContent = 'The pictures could not be read'; });
+const ro = new ResizeObserver(() => { paint(); dial(); }); ro.observe($('stage')); ro.observe($('cRing')); ro.observe($('cDial'));
+}
+</script>
+</body>
+</html>

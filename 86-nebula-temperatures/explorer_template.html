@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A nebula's temperature</title>
+<meta name="claude:search" content="An interactive explainer on how astronomers take the temperature of glowing gas clouds. The reader moves over the Orion Nebula and sees temperature, density, dust and real spectral lines at each spot, matches an evaporating disc with sliders, removes a false hot core from the Saturn Nebula, tries two explanations of thermometers that disagree, and peels the Ring Nebula into layers. Dark page with a large colour nebula. Also: emission-line diagnostics, electron temperature, plasma diagnostics.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Spectral:wght@500;600&display=swap">
+<!-- Written by explorer.py from explorer_template.html. Works without a network: the fonts then fall back. -->
+<style>
+/* A night subject: one dark palette whatever the viewer's theme. */
+:root{color-scheme:dark;--bg:#0d0d0c;--panel:#1a1a18;--ink:#f3f2ee;--ink2:#c0beb4;--muted:#9a988d;--grid:#2a2a27;--axis:#5a5850;--blue:#3987e5;--orange:#d95926;--aqua:#199e70;--grey:#c3c2b7;--serif:Spectral,Georgia,"Times New Roman",serif;--sans:"Source Sans 3","Segoe UI",system-ui,sans-serif;--pad:max(5vw,16px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.2vw,52px)}
+h2{font-size:clamp(28px,3.2vw,40px)}
+h3{font:600 20px/1.25 var(--serif);margin:0 0 6px}
+p{margin:0 0 12px;max-width:66ch}
+a{color:var(--ink);text-underline-offset:3px}
+sup{font-size:.72em;line-height:0}
+.band{padding:clamp(36px,5vw,72px) var(--pad);border-top:1px solid var(--grid)}
+.wide{max-width:1240px;margin-inline:auto}
+.lead{color:var(--ink2)}
+.side{color:var(--ink2);font-size:15px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px 40px;align-items:start}
+.top .lead{margin:4px 0 0}
+
+/* first screen: the nebula from edge to edge, its readings beside it */
+.first{display:grid;grid-template-columns:min(60vw,calc((100vh - 96px)*1.196)) minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"sky say" "sky panel" "under panel";column-gap:clamp(20px,3vw,48px);align-items:start}
+.say{grid-area:say;padding:clamp(18px,2.6vw,36px) var(--pad) 12px 0}
+.say .lead{margin:10px 0 0}
+.panel{grid-area:panel;padding:0 var(--pad) 18px 0;max-width:760px}
+.under{grid-area:under;padding:12px 0 18px clamp(16px,2vw,32px)}
+.under .row{margin:0 0 4px}
+.sky{grid-area:sky;position:relative;aspect-ratio:353.2/295.2;touch-action:pan-y;cursor:crosshair}
+.sky canvas,.sky svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sky svg{pointer-events:none}
+.sky text,.shot text{font:600 15px var(--sans);fill:var(--ink);paint-order:stroke;stroke:rgba(13,13,12,.8);stroke-width:4px;stroke-linejoin:round}
+.sky text.s{font-weight:400;font-size:14px}
+.layers{display:grid;gap:6px}
+.layers button{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:7px 14px 7px 10px;width:100%;line-height:1.25}
+.layers i{display:block;height:12px;border-radius:6px}
+.layers b{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.pairs{margin-top:12px}
+
+/* controls */
+button,input,summary{font:inherit;color:inherit}
+button{min-height:44px;min-width:44px;padding:8px 16px;border:1px solid var(--axis);border-radius:8px;background:transparent;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+button.go{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.slide{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:baseline;margin-top:8px}
+.slide output{font-weight:600;font-variant-numeric:tabular-nums}
+.slide input{grid-column:1/-1}
+input[type=range]{appearance:none;width:100%;height:44px;margin:0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--axis)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--axis)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);box-shadow:0 0 0 2px var(--ink)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);box-shadow:0 0 0 2px var(--ink)}
+
+/* charts */
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 40px;margin-top:24px;align-items:start}
+.two.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.fig{position:relative}
+.fig svg{display:block;width:100%}
+svg text{font:14px var(--sans);fill:var(--ink2)}
+svg text.b{fill:var(--ink);font-weight:600}
+svg .h{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.shot{position:relative;margin:0}
+.shot img,.shot canvas{display:block;width:100%}
+.shot svg{position:absolute;inset:0;width:100%;height:100%}
+.big{font:600 clamp(28px,3.2vw,40px)/1.1 var(--serif);font-variant-numeric:tabular-nums;margin:0 0 6px}
+#ratio{height:340px;cursor:crosshair;touch-action:pan-y}
+#core{height:300px}
+#onion{height:250px}
+#cloud{image-rendering:pixelated;aspect-ratio:2/1;border-radius:6px}
+#saturn{aspect-ratio:145/90}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pair canvas{width:100%;aspect-ratio:1;image-rendering:pixelated;display:block}
+.pair figure{margin:0}
+.pair figcaption{margin-top:6px}
+.end{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 48px;margin-top:22px}
+.end p{color:var(--ink2);margin:0}
+@media(max-width:900px){.two,.two.flip,.end,.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:740px){
+  .first{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"say" "sky" "under" "panel"}
+  .say{padding:18px var(--pad) 14px}
+  .under{padding:12px var(--pad) 0}
+  .panel{padding:14px var(--pad) 26px}
+  button{padding-inline:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="first">
+  <div class="say">
+    <h1>A nebula's temperature</h1>
+    <p class="lead">No thermometer has ever touched the Orion Nebula. Its light carries one: hot gas makes certain faint lines much stronger, compared with a bright line of the same atom. Move over the nebula to take its temperature.</p>
+  </div>
+  <div class="sky" id="sky" tabindex="0" role="group" aria-label="Map of the Orion Nebula. The arrow keys move the pointer.">
+    <canvas id="map" aria-hidden="true"></canvas>
+    <svg id="over" aria-hidden="true"></svg>
+  </div>
+  <div class="under">
+    <div class="row" id="places" role="group" aria-label="Go to a place"></div>
+    <p class="side" id="note" aria-live="polite" style="margin:8px 0 0"></p>
+  </div>
+  <div class="panel">
+    <div class="layers" id="layers" role="group" aria-label="What the map shows"></div>
+    <div class="fig pairs"><svg id="pairs" height="164" role="img" aria-label="Pairs of spectral lines measured around the pointer"></svg></div>
+    <p class="side" style="margin:4px 0 0">The light around the pointer. A faint line (colour) is read against its bright partner (grey).</p>
+  </div>
+</header>
+
+<section class="band" id="dense">
+ <div class="wide">
+  <div class="top"><h2>Hot, or only dense?</h2>
+   <p class="lead">In the map from N<sup>+</sup>, the hottest dots near the brightest stars are young stars whose discs evaporate. The same telescope, with its sight corrected and nine times sharper, looked at one of them. Mix your own gas and try to send the same light.</p></div>
+  <div class="two flip">
+   <div>
+    <figure class="shot"><img id="disc" alt="The evaporating disc 177-341 in the light of ionized nitrogen: a bright round head with a tail pointing away from the hot stars"><svg id="discover" aria-hidden="true"></svg></figure>
+    <p class="side" style="margin-top:10px">Disc 177-341 in the light of N<sup>+</sup>, with a young star inside. The tail points away from the hot star that boils the disc off.</p>
+    <p style="margin-top:14px">Read as heat, its light makes no sense. Read as density, it asks for [[own]] electrons per cm³ in gas of ordinary temperature. Others found 400,000.</p>
+    <p>It is no exception. We could measure [[discs]] such discs. The closer to the brightest star, the denser their gas: [[near]] per cm³ in the nearest, [[far]] in the farthest. That fits discs boiled off by the star's ultraviolet light.</p>
+   </div>
+   <div>
+    <div class="row" id="goal" role="group" aria-label="Which light to match"></div>
+    <div class="fig"><svg id="ratio" role="img" aria-label="Strength of the faint nitrogen line against density, for the chosen temperature"></svg></div>
+    <label class="slide"><span>Temperature of your gas</span><output id="t1"></output><input type="range" id="temp" min="6000" max="20000" step="50"></label>
+    <label class="slide"><span>Its electrons per cm³</span><output id="n1"></output><input type="range" id="elec" min="2" max="6.5" step="0.01"></label>
+    <div aria-live="polite" style="margin-top:10px"><h3 id="vhead"></h3><p id="vtext"></p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="hotcore">
+ <div class="wide">
+  <div class="top"><h2>The hot core that isn't there</h2>
+   <p class="lead">In the Saturn Nebula, NGC 7009, the N<sup>+</sup> thermometer climbs to [[core_raw]] K near the star. But the faint line has a second source: N<sup>++</sup> ions that catch an electron also glow in it. Other nitrogen lines tell how much. Slide that light out.</p></div>
+  <div class="two">
+   <div>
+    <figure class="shot"><canvas id="saturn" role="img" aria-label="Temperature map of NGC 7009 from ionized nitrogen"></canvas><svg id="saturnover" aria-hidden="true"></svg></figure>
+    <label class="slide" style="margin-top:12px"><span>Light of recombining nitrogen taken out</span><output id="f1"></output><input type="range" id="feed" min="0" max="150" step="1"></label>
+    <div class="row" id="feeds" role="group" aria-label="Amounts to try"></div>
+   </div>
+   <div>
+    <p class="big" id="corebig"></p>
+    <p id="corewords" aria-live="polite"></p>
+    <div class="fig"><svg id="core" role="img" aria-label="Temperature against distance from the central star"></svg></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="quarrel">
+ <div class="wide">
+  <div class="top"><h2>Thermometers that disagree</h2>
+   <p class="lead">Even without that false core, the gas of NGC 7009 reads [[sulphur]] K from sulphur, [[jump]] K from hydrogen and [[helium]] K from helium. Oxygen counted in two ways differs by a factor of [[adf]]. Two explanations compete. Build each one and see what the thermometers would say.</p></div>
+  <div class="two flip">
+   <div>
+    <div class="row" id="which" role="group" aria-label="Explanation"></div>
+    <figure class="shot"><canvas id="cloud" width="80" height="40" role="img" aria-label="Your gas, cut into parcels of equal mass and coloured by temperature"></canvas></figure>
+    <p class="side" id="cloudnote" style="margin:6px 0 4px"></p>
+    <div id="knobs"></div>
+    <div class="row" style="margin-top:8px"><button id="best" class="go">Show the best fit</button><button id="even">Start again</button></div>
+   </div>
+   <div>
+    <div class="fig"><svg id="read" role="img" aria-label="What each thermometer reads in the model, against the measured values"></svg></div>
+    <div aria-live="polite" style="margin-top:14px"><h3 id="mhead"></h3><p id="mtext"></p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="ring">
+ <div class="wide">
+  <div class="top"><h2>The Ring, layer by layer</h2>
+   <p class="lead">The farther out in the Ring Nebula, the less of the star's hard light is left. Atoms have lost fewer electrons there, and in the end molecules survive. Webb finds hydrogen molecules of [[h2]] K beside gas of [[beside]] to [[beside2]] K. Switch the layers on and off.</p></div>
+  <div class="two">
+   <figure class="shot"><canvas id="onionmap" role="img" aria-label="The Ring Nebula in four kinds of light, seen by the James Webb Space Telescope"></canvas><svg id="onionover" aria-hidden="true"></svg></figure>
+   <div>
+    <div class="layers" id="shells" role="group" aria-label="Layers of the Ring"></div>
+    <p class="side" style="margin:16px 0 4px">Brightness against distance from the star, towards the top of the picture</p>
+    <div class="fig"><svg id="onion" role="img" aria-label="Brightness of the four layers against distance from the star"></svg></div>
+   </div>
+  </div>
+
+  <div class="two" style="margin-top:clamp(36px,4vw,56px)">
+   <div>
+    <div class="pair">
+     <figure><canvas id="look1" role="img" aria-label="Temperature differences in a patch of the Ring, first look"></canvas><figcaption class="side">First look</figcaption></figure>
+     <figure><canvas id="look2" role="img" aria-label="The same patch of sky, second look"></canvas><figcaption class="side">Second look, another part of the detector</figcaption></figure>
+    </div>
+    <div class="fig" style="margin-top:8px"><svg id="lookbar" height="44" aria-hidden="true"></svg></div>
+    <label class="slide"><span>Size of the patches that are averaged</span><output id="p1"></output><input type="range" id="patch" min="0" max="5" step="1"></label>
+   </div>
+   <div>
+    <h2 style="font-size:clamp(24px,2.6vw,32px)">Real, or noise?</h2>
+    <p style="margin-top:10px">Published work found the Ring's temperature changing from pixel to pixel. These are two looks at one patch of its sky. A real warm spot must show in both.</p>
+    <p class="big" id="agree" style="margin-top:14px"></p>
+    <p class="side">100% would be two equal pictures, 0% two unrelated ones.</p>
+    <p id="agreewords" aria-live="polite"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="notes">
+ <div class="wide">
+  <h2>What is measured, what is modelled</h2>
+  <div class="end">
+   <div><h3>Orion</h3><p>[[spectra]] spectra of the MUSE instrument at the Very Large Telescope (<a href="https://arxiv.org/abs/1507.00006">Weilbacher et al. 2015</a>). Its range ends before the faint O<sup>++</sup> line, so that map comes from an older fibre survey (<a href="https://arxiv.org/abs/astro-ph/0611363">Sánchez et al. 2007</a>) and is three times blurrier. At the spot where <a href="https://arxiv.org/abs/astro-ph/0408249">Esteban et al. (2004)</a> found 10,150 K from N<sup>+</sup> and 8,300 K from O<sup>++</sup>, we find [[slit_n2]] K and [[slit_o3]] K. Colours are computed from the spectra. Grey areas are too close to bright stars or too faint.</p></div>
+   <div><h3>The evaporating discs</h3><p>The close-up is from MUSE with adaptive optics. The [[discs]] densities come from the big map and assume gas of 9,000 K. For the discs 167-317, 177-341 and 182-413 they agree with published ones (<a href="https://arxiv.org/abs/1310.5631">Mesa-Delgado 2014</a>). <a href="https://arxiv.org/abs/2503.02979">Boyden et al. (2025)</a> saw the same fall with distance in radio waves. Their radio lines, which high density does not fool, gave 6,000 to 11,000 K for 17 discs, so the heat is ordinary.</p></div>
+   <div><h3>The Saturn Nebula</h3><p>MUSE spectra of 2016, checked with those of 2014. The two explanations are sums over model gas with the same atomic data as our measurements. Cold, metal-rich gas is the only one that reaches all readings. Others found more signs of it here: its faintest lines ask for about 1,000 K (<a href="https://arxiv.org/abs/1212.0005">Fang &amp; Liu 2013</a>) and move differently from the bright ones (<a href="https://arxiv.org/abs/1306.6110">Richer et al. 2013</a>). Where it would come from is an open question. A temperature uneven by [[asked]] is asked for; on the sky we see [[seen]].</p></div>
+   <div><h3>The Ring</h3><p>Webb images and spectra of 2022 and Hubble images of 2011. No filter is perfectly pure: farther out, the S³⁺ picture shows some warm dust as well. In our comparison the finest differences drop from [[rise_published]] to [[rise_ours]] (thousandths, as mean squares) once both looks must agree. The published value is from <a href="https://arxiv.org/abs/1301.6642">O'Dell et al. (2013)</a>, who took the camera's read-out noise to be negligible.</p></div>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const D = /*DATA*/;
+const $ = id => document.getElementById(id);
+const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const num = n => Math.round(n).toLocaleString('en-US');
+const near = (v, to) => num(Math.round(v / to) * to);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const mix = (a, b, f) => a + (b - a) * f;
+const two = v => num(+v.toPrecision(2));
+const pen = document.createElement('canvas').getContext('2d');
+const wide = (t, f = '14px "Source Sans 3","Segoe UI",system-ui,sans-serif') => { pen.font = f; return pen.measureText(t).width; };
+const path = (xs, ys) => { let d = ''; for (let i = 0; i < xs.length; i++) d += (i ? 'L' : 'M') + xs[i].toFixed(1) + ' ' + ys[i].toFixed(1); return d; };
+const press = (box, v) => { for (const b of $(box).children) if (b.dataset.v !== undefined) b.setAttribute('aria-pressed', b.dataset.v === String(v)); };
+const buttons = list => list.map(([v, t]) => `<button data-v="${v}" aria-pressed="false">${t}</button>`).join('');
+const onpick = (box, f) => $(box).addEventListener('click', e => { const b = e.target.closest('button'); if (b) f(b.dataset.v); });
+const unpack = q => { const b = bytes(q.b), f = new Float32Array(b.length), g = q.log ? Math.log : v => v, lo = g(q.lo), hi = g(q.hi); for (let i = 0; i < b.length; i++) { const v = lo + (b[i] - 1) / 254 * (hi - lo); f[i] = b[i] ? (q.log ? Math.exp(v) : v) : NaN; } return f; };
+const rgbOf = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const ramps = Object.fromEntries(Object.entries(D.ramps).map(([k, c]) => { const s = c.map(rgbOf); return [k, Array.from({length: 256}, (_, i) => { const u = i / 255 * (s.length - 1), j = Math.min(s.length - 2, u | 0); return s[j].map((v, b) => mix(v, s[j + 1][b], u - j)); })]; }));
+const css = k => `linear-gradient(90deg,${D.ramps[k].join(',')})`;
+const S = {e: -10, n: -25, layer: 'rgb', discs: false, goal: 'nebula', T: 12000, N: 4, feed: 0, model: 'flat', flat: [9000, .08], two: [9000, 1000, .008, 60, 10], shells: ['F1000W', 'F212N'], patch: 0};
+const stops = (id, k) => `<linearGradient id="${id}">${D.ramps[k].map((c, i, a) => `<stop offset="${i / (a.length - 1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+function paint(values, nx, ny, name, lo, hi, log, flip) {              // an array of numbers as a small bitmap
+  const c = document.createElement('canvas'); c.width = nx; c.height = ny;
+  const g = c.getContext('2d'), im = g.createImageData(nx, ny), R = ramps[name], a = log ? Math.log(lo) : lo, b = log ? Math.log(hi) : hi;
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    const v = values[(flip ? ny - 1 - j : j) * nx + i], k = 4 * (j * nx + i);
+    if (isFinite(v)) { const q = R[Math.round(255 * clamp(((log ? Math.log(v) : v) - a) / (b - a), 0, 1))]; for (let u = 0; u < 3; u++) im.data[k + u] = q[u]; im.data[k + 3] = 255; }
+  }
+  g.putImageData(im, 0, 0); return c;
+}
+function fit(canvas) { const w = canvas.clientWidth, h = canvas.clientHeight, r = devicePixelRatio || 1; if (canvas.width !== Math.round(w * r)) { canvas.width = Math.round(w * r); canvas.height = Math.round(h * r); } const g = canvas.getContext('2d'); g.setTransform(r, 0, 0, r, 0, 0); return [g, w, h]; }
+const scaleBar = (id, x, y, w, lo, hi, log, ticks, unit) => { // a colour scale with its numbers below
+  const at = v => x + (log ? Math.log(v / lo) / Math.log(hi / lo) : (v - lo) / (hi - lo)) * w;
+  return `<rect x="${x}" y="${y}" width="${w}" height="8" rx="4" fill="url(#${id})"/>` + ticks.map((t, i) => { const X = at(t), end = X - x < 20 ? 'start' : x + w - X < 20 ? 'end' : 'middle'; return `<text class="s" x="${end === 'start' ? x : end === 'end' ? x + w : X}" y="${y + 24}" text-anchor="${end}">${num(t)}${i === ticks.length - 1 && unit ? unit : ''}</text>`; }).join(''); };
+
+/* ---------- line ratios of gas with a given temperature and density ---------- */
+const G = D.gas, NT = G.t.length, NN = G.logn.length;
+function ratio(key, T, lgn) {
+  const u = clamp((T - G.t[0]) / (G.t[NT - 1] - G.t[0]), 0, 1) * (NT - 1), v = clamp((lgn - G.logn[0]) / (G.logn[NN - 1] - G.logn[0]), 0, 1) * (NN - 1);
+  const i = Math.min(NT - 2, u | 0), j = Math.min(NN - 2, v | 0), q = G[key];
+  return Math.exp(mix(mix(q[i][j], q[i][j + 1], v - j), mix(q[i + 1][j], q[i + 1][j + 1], v - j), u - i));
+}
+function heat(key, r, lgn) {                          // the temperature that gives a ratio (they all rise with it)
+  let a = G.t[0], b = G.t[NT - 1];
+  for (let k = 0; k < 26; k++) { const m = (a + b) / 2; if (ratio(key, m, lgn) < r) a = m; else b = m; }
+  return (a + b) / 2;
+}
+
+/* ---------- 1. Orion ---------- */
+const O = D.orion, [E0, W0, S0, N0] = O.field;
+const LAYERS = [
+  {k: 'rgb', t: 'True colour'},
+  {k: 'T2', t: 'Temperature from N⁺', ramp: 'temperature', lo: 7500, hi: 12500, ticks: [8000, 10000, 12000], unit: ' K', say: v => near(v, 50) + ' K'},
+  {k: 'T3', t: 'Temperature from O⁺⁺', ramp: 'temperature', lo: 7500, hi: 12500, ticks: [8000, 10000, 12000], unit: ' K', say: v => near(v, 50) + ' K'},
+  {k: 'n', t: 'Electrons per cm³', ramp: 'density', lo: 500, hi: 12000, log: true, ticks: [1000, 3000, 10000], unit: '', say: v => two(v)},
+  {k: 'c', t: 'Blue light lost in dust', ramp: 'dust', lo: 0, hi: 1.2, ticks: [], unit: '', say: v => `${Math.round(100 * (1 - 10 ** -Math.max(v, 0)))}%`},
+  {k: 'ion', t: 'Oxygen light over hydrogen light', ramp: 'ionization', lo: 1, hi: 4.2, ticks: [1, 2, 3, 4], unit: ' ×', say: v => v.toFixed(1) + ' ×'}];
+for (const l of LAYERS) if (O.layers[l.k]) l.v = unpack(O.layers[l.k]);
+const layerOf = k => LAYERS.find(l => l.k === k);
+const nebula = new Image(); nebula.src = O.image; nebula.onload = () => drawSky();
+const valueAt = (l, e, n) => { const i = Math.floor((E0 - e) / O.pixel), j = Math.floor((n - S0) / O.pixel); return i < 0 || j < 0 || i >= O.nx || j >= O.ny ? NaN : l.v[j * O.nx + i]; };
+$('layers').innerHTML = LAYERS.map(l => `<button data-v="${l.k}" aria-pressed="false"><i style="background:${l.ramp ? css(l.ramp) : 'linear-gradient(90deg,#51302a,#b8576d,#7fa3a0,#f3f2ee)'}"></i><span>${l.t}</span><b id="v_${l.k}"></b></button>`).join('');
+onpick('layers', v => { S.layer = v; drawSky(); });
+const PLACES = {gas: ['Brightest gas', -10, -25], bar: ['The Bright Bar', 53, -98], spot: ['A hot spot', 17.6, -18.6], far: ['Outskirts', 96, 96]};
+$('places').innerHTML = buttons(Object.entries(PLACES).map(([k, p]) => [k, p[0]])) + '<button id="discs" aria-pressed="false">Evaporating discs</button>';
+$('places').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'discs') S.discs = !S.discs;
+  else { const p = PLACES[b.dataset.v]; S.e = p[1]; S.n = p[2]; if (b.dataset.v === 'spot') { S.discs = true; if (S.layer === 'rgb') S.layer = 'T2'; } }
+  drawSky();
+});
+const spectra = bytes(O.spectra), NC = Object.values(O.pieces).reduce((a, p) => a + p[1], 0);
+const STARTS = (() => { let k = 0; const q = {}; for (const [n, p] of Object.entries(O.pieces)) { q[n] = k; k += p[1]; } return q; })();
+function spectrumAt(e, n) {                            // the four nearest cells, mixed
+  const x = (E0 - e) / O.cell - .5, y = (n - S0) / O.cell - .5, i = Math.floor(x), j = Math.floor(y), out = new Float32Array(NC);
+  let sum = 0;
+  for (const [a, b] of [[0, 0], [1, 0], [0, 1], [1, 1]]) {
+    const u = i + a, v = j + b, w = (a ? x - i : 1 - x + i) * (b ? y - j : 1 - y + j), c = v * O.cx + u;
+    if (u < 0 || v < 0 || u >= O.cx || v >= O.cy || !O.count[c] || w <= 0) continue;
+    sum += w;
+    for (let k = 0; k < NC; k++) out[k] += w * (-.1 + (spectra[c * NC + k] - 1) / 254 * 1.25);
+  }
+  if (sum < .3) return null;
+  for (let k = 0; k < NC; k++) out[k] /= sum;
+  return {v: out};
+}
+function drawPairs(T2, T3, n) {
+  const svg = $('pairs'), W = svg.clientWidth, H = 164; if (!W) return;
+  const q = spectrumAt(S.e, S.n), gap = W < 420 ? 10 : 22, w = (W - 2 * gap) / 3, y0 = H - 22, y1 = 46, lg = Math.log10(isFinite(n) ? n : 2500);
+  const y = f => y0 - clamp(f, -.05, 1.12) * (y0 - y1);
+  const draw = (name, x, w, scale, fill, stroke) => {
+    const [, m] = O.pieces[name], a = STARTS[name], xs = [], ys = [];
+    for (let k = 0; k < m; k++) { xs.push(x + k / (m - 1) * w); ys.push(y(q.v[a + k] * scale)); }
+    return `<path d="${path(xs, ys)}L${x + w} ${y0}L${x} ${y0}Z" fill="${fill}" opacity=".55"/><path d="${path(xs, ys)}" fill="none" stroke="${stroke}" stroke-width="1.8"/>`; };
+  let s = '';
+  const head = (x, t, u) => `<text class="b" x="${x}" y="14">${t}</text><text x="${x}" y="32">${u}</text>`;
+  const thermo = (x, key, T, a, b, colour, name) => {  // a faint line on a scale of temperature, beside its bright partner
+    const full = ratio(key, 14000, lg), lw = w * .56, rw = w * .38, rx = x + w - rw;
+    s += head(x, name, isFinite(T) ? near(T, 50) + ' K' : 'no reading');
+    s += `<line x1="${x}" x2="${x + lw}" y1="${y0}" y2="${y0}" stroke="var(--axis)"/><line x1="${rx}" x2="${x + w}" y1="${y0}" y2="${y0}" stroke="var(--axis)"/>`;
+    for (const t of [8000, 10000, 12000]) { const Y = y(ratio(key, t, lg) / full); s += `<line x1="${x}" x2="${x + lw}" y1="${Y}" y2="${Y}" stroke="var(--grid)"/><text x="${x + lw}" y="${Y - 3}" text-anchor="end" class="h" style="font-size:13px;stroke-width:3px">${t === 12000 && w > 120 ? '12,000 K' : num(t)}</text>`; }
+    if (q && isFinite(T)) s += draw(a, x, lw, ratio(key, T, lg) / full, colour, colour) + draw(b, rx, rw, 1, 'var(--grey)', 'var(--grey)');
+    s += `<text x="${x + lw / 2}" y="${H - 5}" text-anchor="middle">${a}</text><text x="${rx + rw / 2}" y="${H - 5}" text-anchor="middle">${b}</text>`;
+  };
+  thermo(0, 'nii', T2, '5755', '6584', 'var(--orange)', 'N⁺');
+  thermo(w + gap, 'oiii', T3, '4363', '5007', 'var(--aqua)', 'O⁺⁺');
+  const x = 2 * (w + gap);
+  s += head(x, 'S⁺', isFinite(n) ? two(n) + (w > 120 ? ' per cm³' : '') : 'no reading') + `<line x1="${x}" x2="${x + w}" y1="${y0}" y2="${y0}" stroke="var(--axis)"/>`;
+  if (q && isFinite(n)) s += draw('sii', x, w, 1, 'var(--blue)', 'var(--blue)');
+  const [l0, m, step] = O.pieces.sii, at = l => x + (l - l0) / ((m - 1) * step) * w;
+  s += `<text x="${at(6717)}" y="${H - 5}" text-anchor="middle">6716</text><text x="${at(6731.4)}" y="${H - 5}" text-anchor="middle">6731</text>`;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;
+}
+const NOTES = [
+  [q => q.near && isFinite(q.T2) && q.T2 > 10200, q => `An evaporating disc, ${q.near}, sits here. Its gas is dense, and dense gas can pass for hot gas: see below.`],
+  [q => Math.hypot(S.e, S.n) < 13 && !isFinite(q.T2), () => 'The Trapezium: its brightest star lights the whole nebula. Starlight drowns the faint lines here.'],
+  [q => q.bar > -8 && q.bar < 8 && q.along < 45, () => 'The Bright Bar: a wall of gas seen edge-on. Light that can make O⁺⁺ ends here, and N⁺ takes over.'],
+  [q => q.bar >= 8 && q.bar < 30 && q.along < 45, () => 'Behind the Bar the gas is thinner and a few hundred degrees cooler.'],
+  [q => q.n > 6500, () => 'Dense gas on the face of the big cold cloud that the hot stars are eating into.'],
+  [q => q.T2 - q.T3 > 700, () => 'N⁺ reads hotter than O⁺⁺. Both are right: they live in different layers of the gas.'],
+  [q => isFinite(q.T2), () => 'Here the two thermometers nearly agree.'],
+  [() => true, () => 'No reading: a bright star, too little light, or outside the survey.']];
+function drawSky() {
+  const c = $('map'); if (!c.clientWidth) return;
+  const [g, W, H] = fit(c), X = e => (E0 - e) / (E0 - W0) * W, Y = n => (N0 - n) / (N0 - S0) * H, l = layerOf(S.layer);
+  press('layers', S.layer); $('discs').setAttribute('aria-pressed', S.discs);
+  for (const b of $('places').children) if (b.dataset.v) { const p = PLACES[b.dataset.v]; b.setAttribute('aria-pressed', p[1] === S.e && p[2] === S.n); }
+  g.fillStyle = '#0d0d0c'; g.fillRect(0, 0, W, H); g.imageSmoothingQuality = 'high';
+  if (S.layer === 'rgb') { if (nebula.complete && nebula.naturalWidth) g.drawImage(nebula, 0, 0, W, H); }
+  else {
+    g.globalAlpha = .28; if (nebula.complete && nebula.naturalWidth) { g.filter = 'grayscale(1)'; g.drawImage(nebula, 0, 0, W, H); g.filter = 'none'; } g.globalAlpha = 1;
+    l.map = l.map || paint(l.v, O.nx, O.ny, l.ramp, l.lo, l.hi, l.log, true);
+    g.drawImage(l.map, 0, 0, O.nx * O.pixel / (E0 - W0) * W, O.ny * O.pixel / (N0 - S0) * H * 1);
+  }
+  let s = `<defs>${l.ramp ? stops('sg', l.ramp) : ''}</defs>`;
+  const label = (e, n, t, dx, dy, anchor = 'start') => `<text x="${X(e) + dx}" y="${Y(n) + dy}" text-anchor="${anchor}">${t}</text>`;
+  const here = Math.hypot(S.e, S.n) < 26;
+  if (!here) s += label(0, 0, 'Trapezium', 14, -12);
+  if (Math.hypot(S.e - 53, S.n + 98) > 40) s += label(53, -98, 'Bright Bar', 0, 34, 'middle');
+  if (S.discs) for (const [k, p] of Object.entries(O.discs)) if (p[1] > S0 && p[1] < N0 && p[0] < E0 && p[0] > W0) s += `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${Math.max(4.5, W / 130)}" fill="none" stroke="#0d0d0c" stroke-width="3.5"/><circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${Math.max(4.5, W / 130)}" fill="none" stroke="#fff" stroke-width="1.4"/>`;
+  const ly = 154 / (E0 - W0) * W;                       // one light-year at 1,340 light-years
+  if (S.layer === 'rgb') s += `<path d="M16 ${H - 34}h${ly}" stroke="#0d0d0c" stroke-width="5"/><path d="M16 ${H - 34}h${ly}" stroke="#fff" stroke-width="2"/><text class="s" x="16" y="${H - 13}">1 light-year</text>`;
+  else if (l.k === 'c') s += `<rect x="16" y="${H - 42}" width="${Math.min(W * .5, 260)}" height="8" rx="4" fill="url(#sg)"/><text class="s" x="16" y="${H - 16}">none</text><text class="s" x="${16 + Math.min(W * .5, 260)}" y="${H - 16}" text-anchor="end">94%</text>`;
+  else s += scaleBar('sg', 16, H - 42, Math.min(W * .5, 260), l.lo, l.hi, l.log, l.ticks, l.unit);
+  const x = X(S.e), y = Y(S.n), r = O.cell / (E0 - W0) * W;
+  s += `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#0d0d0c" stroke-width="5" opacity=".75"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="2"/><circle cx="${x}" cy="${y}" r="1.8" fill="#fff"/>`;
+  const o = $('over'); o.setAttribute('viewBox', `0 0 ${W} ${H}`); o.innerHTML = s;
+  const v = {}; for (const q of LAYERS) if (q.v) { v[q.k] = valueAt(q, S.e, S.n); $('v_' + q.k).textContent = isFinite(v[q.k]) ? q.say(v[q.k]) : 'no reading'; }
+  drawPairs(v.T2, v.T3, v.n);
+  const a = 150 * Math.PI / 180, de = S.e - 53, dn = S.n + 98;
+  const q = {...v, bar: de * Math.sin(a) + dn * Math.cos(a), along: Math.abs(de * Math.cos(a) - dn * Math.sin(a)), near: (Object.entries(O.discs).find(([, p]) => Math.hypot(p[0] - S.e, p[1] - S.n) < 3) || [])[0]};
+  if (q.near) q.near = q.near.replace(/[EW]$/, '');
+  $('note').textContent = NOTES.find(t => t[0](q))[1](q);
+}
+{ const box = $('sky'); let down = false;
+  const go = e => { const b = box.getBoundingClientRect(); S.e = clamp(E0 - (e.clientX - b.left) / b.width * (E0 - W0), W0 + .5, E0 - .5); S.n = clamp(N0 - (e.clientY - b.top) / b.height * (N0 - S0), S0 + .5, N0 - .5); drawSky(); };
+  box.addEventListener('pointerdown', e => { down = true; go(e); });
+  box.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' || down) go(e); });
+  for (const t of ['pointerup', 'pointercancel', 'pointerleave']) box.addEventListener(t, () => { down = false; });
+  box.addEventListener('keydown', e => { const d = {ArrowLeft: [3, 0], ArrowRight: [-3, 0], ArrowUp: [0, 3], ArrowDown: [0, -3]}[e.key]; if (!d) return; e.preventDefault(); const k = e.shiftKey ? 4 : 1; S.e = clamp(S.e + k * d[0], W0 + 1, E0 - 1); S.n = clamp(S.n + k * d[1], S0 + 1, N0 - 1); drawSky(); }); }
+
+/* ---------- 2. hot or dense ---------- */
+const P = D.dense;
+$('disc').src = P.image;
+$('goal').innerHTML = buttons([['nebula', 'Match the nebula'], ['proplyd', 'Match the disc']]);
+onpick('goal', v => { S.goal = v; drawRatio(); });
+$('temp').addEventListener('input', e => { S.T = +e.target.value; drawRatio(); });
+$('elec').addEventListener('input', e => { S.N = +e.target.value; drawRatio(); });
+const BAND = {nebula: [Math.log10(P.nebula.n) - .09, Math.log10(P.nebula.n) + .09], proplyd: [5.18, 6.5]};
+let plot = null;
+function drawDisc() {
+  const svg = $('discover'), W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+  const r = P.blur / 2 / P.width * W, x = P.at[0] * W, y = P.at[1] * H, one = W / P.width;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="2"/><text x="${x + r * .72 + 6}" y="${y - r * .72 - 4}">sharpness of the map</text><path d="M${W - 16 - one} ${H - 34}h${one}" stroke="#fff" stroke-width="2"/><text x="${W - 16}" y="${H - 13}" text-anchor="end">410 × Earth–Sun</text>`;
+}
+function drawRatio() {
+  const svg = $('ratio'), W = svg.clientWidth, H = 340; if (!W) return;
+  const L = 46, R = 8, T = 26, B = 44, lo = Math.log(.006), hi = Math.log(.7), x = v => L + (v - 2) / 4.5 * (W - L - R), y = v => H - B - (v - lo) / (hi - lo) * (H - B - T);
+  plot = {x, y, L, R, W, H, lo, hi, T, B};
+  press('goal', S.goal); $('temp').value = S.T; $('elec').value = S.N;
+  $('t1').textContent = `${num(S.T)} K`; $('n1').textContent = two(10 ** S.N); $('temp').setAttribute('aria-valuetext', $('t1').textContent); $('elec').setAttribute('aria-valuetext', `${$('n1').textContent} electrons per cubic centimetre`);
+  const n = 10 ** S.N, now = ratio('nii', S.T, S.N), goal = P[S.goal].nii, band = BAND[S.goal];
+  let s = `<clipPath id="ratiobox"><rect x="${L}" y="${T}" width="${W - R - L}" height="${H - B - T}"/></clipPath><rect x="${x(band[0])}" y="${T}" width="${x(band[1]) - x(band[0])}" height="${H - B - T}" fill="var(--blue)" opacity=".28"/>`;
+  for (const v of [.01, .03, .1, .3]) s += `<line x1="${L}" x2="${W - R}" y1="${y(Math.log(v))}" y2="${y(Math.log(v))}" stroke="var(--grid)"/><text x="${L - 8}" y="${y(Math.log(v)) + 5}" text-anchor="end">${v * 100}%</text>`;
+  for (const [v, t] of [[2, '100'], [3, '1,000'], [4, '10,000'], [5, '100,000'], [6, W < 480 ? '1 mln' : '1 million']]) s += `<line x1="${x(v)}" x2="${x(v)}" y1="${H - B}" y2="${H - B + 5}" stroke="var(--axis)"/><text x="${x(v)}" y="${H - B + 20}" text-anchor="${v === 2 ? 'start' : 'middle'}">${t}</text>`;
+  s += `<line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="var(--axis)"/><text x="${(L + W - R) / 2}" y="${H - 4}" text-anchor="middle">electrons per cm³</text><text x="0" y="14">faint nitrogen line, as a share of the bright one</text>`;
+  const xs = [], ys = []; for (let v = 2; v <= 6.501; v += .05) { xs.push(x(v)); ys.push(y(Math.log(ratio('nii', S.T, v)))); }
+  s += `<path d="${path(xs, ys)}" clip-path="url(#ratiobox)" fill="none" stroke="var(--orange)" stroke-width="3"/>`;
+  s += `<line x1="${L}" x2="${W - R}" y1="${y(Math.log(goal))}" y2="${y(Math.log(goal))}" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="6 5"/>`;
+  const gt = `measured: ${(100 * goal).toFixed(goal > .05 ? 0 : 1)}%`;
+  s += S.goal === 'nebula' ? `<text class="b h" x="${W - R - 4}" y="${y(Math.log(goal)) + 20}" text-anchor="end">${gt}</text>` : `<text class="b h" x="${L + 6}" y="${y(Math.log(goal)) - 9}">${gt}</text>`;
+  const bt = S.goal === 'nebula' ? 'density from S⁺' : 'density from Cl⁺⁺';
+  s += S.goal === 'nebula' ? `<text class="b h" x="${x(band[1]) + 8}" y="${T + 16}">${bt}</text>` : `<text class="b h" x="${x(band[0]) - 8}" y="${T + 16}" text-anchor="end">${bt}</text>`;
+  s += `<circle cx="${x(S.N)}" cy="${clamp(y(Math.log(now)), T, H - B)}" r="9" fill="var(--ink)" stroke="var(--bg)" stroke-width="3"/>`;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;
+  const okT = Math.abs(Math.log(now / goal)) < .08, okN = S.N >= band[0] - .005 && S.N <= band[1] + .005, pair = S.goal === 'nebula' ? 'sulphur' : 'chlorine', pct = v => (100 * v).toFixed(v > .095 ? 0 : 1) + '%';
+  let h, t;
+  if (okT && okN) { h = S.goal === 'nebula' ? 'That is the gas of the nebula' : 'That works, but so do others';
+    t = S.goal === 'nebula' ? `Both pairs of lines fit: about ${near(P.nebula.T, 100)} K and ${two(P.nebula.n)} electrons per cm³. In gas this thin the nitrogen lines are an honest thermometer.` : `${num(S.T)} K with ${two(n)} electrons fits. So does cooler gas that is denser. Collisions put out the bright line before it can shine, so in gas this dense the pair no longer tells the temperature. Ordinary gas of 9,000 K needs ${two(P.proplyd.n9)}.`; }
+  else if (okT) { h = 'The nitrogen lines fit, the density does not'; t = `The ${pair} lines ask for ${S.N < band[0] ? 'more' : 'fewer'} electrons. Move along the dashed line into the blue band.`; }
+  else if (S.goal === 'proplyd' && ratio('nii', 20000, S.N) < goal) { h = 'No heat is enough'; t = `Your gas gives ${pct(now)}, the disc ${pct(goal)}. At this density even 20,000 K gives only ${pct(ratio('nii', 20000, S.N))}. Try more electrons.`; }
+  else { h = now < goal ? 'Too weak' : 'Too strong'; t = `Your gas gives ${pct(now)}, measured is ${pct(goal)}. ${okN ? `The density fits the ${pair} lines, so ${now < goal ? 'raise' : 'lower'} the temperature.` : `The ${pair} lines ask for ${S.N < band[0] ? 'more' : 'fewer'} electrons.`}`; }
+  $('vhead').textContent = h; $('vtext').textContent = t;
+}
+{ const v = $('ratio'); let on = false;
+  const go = e => { const b = v.getBoundingClientRect(), q = plot; if (!q) return; S.N = clamp(Math.round((2 + (e.clientX - b.left - q.L) / (q.W - q.L - q.R) * 4.5) * 100) / 100, 2, 6.5); const r = Math.exp(q.lo + (q.H - q.B - (e.clientY - b.top)) / (q.H - q.B - q.T) * (q.hi - q.lo)); S.T = clamp(Math.round(heat('nii', r, S.N) / 50) * 50, 6000, 20000); drawRatio(); };
+  v.addEventListener('pointerdown', e => { on = true; v.setPointerCapture(e.pointerId); go(e); });
+  v.addEventListener('pointermove', e => { if (on) go(e); });
+  v.addEventListener('pointerup', () => on = false); v.addEventListener('pointercancel', () => on = false); }
+
+/* ---------- 3. the hot core ---------- */
+const Q = D.saturn, raw = unpack(Q.raw), clean = unpack(Q.clean), lgS = Math.log10(4000);
+const [e0, e1, n0, n1] = Q.extent, cellE = i => e0 - (i + .5) * (e0 - e1) / Q.nx, cellN = j => n0 + (j + .5) * (n1 - n0) / Q.ny;
+const rRaw = raw.map(t => isFinite(t) ? ratio('nii', t, lgS) : NaN), rClean = clean.map(t => isFinite(t) ? ratio('nii', t, lgS) : NaN);
+const heatLUT = (() => { const a = Math.log(ratio('nii', 5000, lgS)), b = Math.log(ratio('nii', 20000, lgS)); const t = Array.from({length: 400}, (_, i) => heat('nii', Math.exp(a + i / 399 * (b - a)), lgS)); return r => r > 0 ? t[Math.round(clamp((Math.log(r) - a) / (b - a), 0, 1) * 399)] : 5000; })();
+const EDGES = [1.2, 2.4, 3.6, 5, 6.5, 8, 9.5, 11, 13, 16, 20, 25];
+const ringOf = new Int8Array(raw.length).map((_, k) => { const r = Math.hypot(cellE(k % Q.nx), cellN(Math.floor(k / Q.nx))); return EDGES.findIndex((a, i) => i < EDGES.length - 1 && r >= a && r < EDGES[i + 1]); });
+const median = a => { a.sort((p, q) => p - q); return a.length ? a[a.length >> 1] : NaN; };
+const profile = f => { const v = EDGES.slice(1).map(() => []); for (let k = 0; k < f.length; k++) if (ringOf[k] >= 0 && isFinite(f[k])) v[ringOf[k]].push(f[k]); return v.map(median); };
+const mids = EDGES.slice(1).map((b, i) => (b + EDGES[i]) / 2), asMeasured = profile(raw);
+const ASKED = Math.round(100 * Q.slope / Q.theory[4000]);
+$('feeds').innerHTML = buttons([[0, 'None'], [100, 'What theory predicts'], [ASKED, 'Best fit to the whole map']]);
+onpick('feeds', v => { S.feed = +v; drawCore(); });
+$('feed').addEventListener('input', e => { S.feed = +e.target.value; drawCore(); });
+function drawCore() {
+  const f = S.feed / 100, t = rRaw.map((r, k) => isFinite(rClean[k]) && isFinite(r) ? heatLUT(r - f * (r - rClean[k])) : NaN);
+  $('feed').value = S.feed; $('f1').textContent = `${S.feed}% of the prediction`; $('feed').setAttribute('aria-valuetext', $('f1').textContent); press('feeds', S.feed);
+  const c = $('saturn'); if (!c.clientWidth) return;
+  const [g, W, H] = fit(c); g.fillStyle = '#1a1a18'; g.fillRect(0, 0, W, H); g.imageSmoothingQuality = 'high';
+  g.drawImage(paint(t, Q.nx, Q.ny, 'temperature', 8000, 18000, true, true), 0, 0, W, H);
+  const o = $('saturnover'), one = W / (e0 - e1), sx = (e0) * one, sy = n1 / (n1 - n0) * H, bw = Math.min(230, W * .5);
+  o.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  o.innerHTML = `<defs>${stops('cg', 'temperature')}</defs><circle cx="${sx}" cy="${sy}" r="3" fill="#fff" stroke="#0d0d0c" stroke-width="2"/><text x="${sx + 9}" y="${sy - 7}">star</text>` + scaleBar('cg', 16, H - 40, bw, 8000, 18000, true, [8000, 11000, 16000], ' K');
+  const p = profile(t), core = median(Array.from(t).filter((v, k) => ringOf[k] >= 0 && ringOf[k] < 2 && isFinite(v))), shell = median(Array.from(t).filter((v, k) => ringOf[k] >= 4 && ringOf[k] < 7 && isFinite(v))), d = core - shell;
+  $('corebig').textContent = Math.abs(d) < 350 ? 'Core as warm as the shell' : `Core ${near(Math.abs(d), 100)} K ${d > 0 ? 'hotter' : 'cooler'}`;
+  $('corewords').textContent = `Near the star ${near(core, 100)} K, in the bright shell ${near(shell, 100)} K. ` + (S.feed < 15 ? 'O⁺⁺ sits even closer to the star and shows no such rise. So the heat is suspicious.' :
+    S.feed < 80 ? 'The false heat fades as its light is taken out.' : S.feed <= 118 ? `Now N⁺ agrees with O⁺⁺. The prediction is for recombining gas of 4,000 K and was not tuned to do this. Asked by itself, the map wants ${ASKED}% of it.` : 'Too much: now the core looks too cold, and nothing explains that either.');
+  const svg = $('core'), w = svg.clientWidth, h = 300, L = 54, R = 10, T = 12, B = 42, x = v => L + v / 25 * (w - L - R), y = v => h - B - (clamp(v, 6000, 18000) - 6000) / 12000 * (h - B - T); if (!w) return;
+  let s = `<rect x="${L}" y="${y(Q.oxygen[0] + Q.oxygen[1])}" width="${w - L - R}" height="${y(Q.oxygen[0] - Q.oxygen[1]) - y(Q.oxygen[0] + Q.oxygen[1])}" fill="var(--aqua)" opacity=".5"/>`;
+  for (const v of [6000, 9000, 12000, 15000, 18000]) s += `<line x1="${L}" x2="${w - R}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 6000 ? 'var(--axis)' : 'var(--grid)'}"/><text x="${L - 8}" y="${y(v) + 5}" text-anchor="end">${num(v)}</text>`;
+  for (const v of [0, 5, 10, 15, 20, 25]) s += `<text x="${x(v)}" y="${h - B + 20}" text-anchor="middle">${v}</text>`;
+  s += `<text x="${(L + w - R) / 2}" y="${h - 4}" text-anchor="middle">arcseconds from the star</text>`;
+  s += `<path d="${path(mids.map(x), asMeasured.map(y))}" fill="none" stroke="var(--grey)" stroke-width="2" stroke-dasharray="3 5"/><path d="${path(mids.map(x), p.map(y))}" fill="none" stroke="var(--orange)" stroke-width="3"/>`;
+  s += `<text class="h" x="${x(4.4)}" y="${y(15600)}">N⁺ as measured</text><text class="b h" x="${w - R - 4}" y="${y(Q.oxygen[0] + Q.oxygen[1]) - 26 - (p[10] > 10600 ? 12 : 0)}" text-anchor="end">N⁺ now</text><text class="h" x="${w - R - 4}" y="${y(Q.oxygen[0] - Q.oxygen[1]) + 34}" text-anchor="end">green band: O⁺⁺ (published)</text>`;
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.innerHTML = s;
+}
+
+/* ---------- 4. the two explanations: the sums of mixture.py ---------- */
+const M = D.mix, LT = M.t.map(Math.log), tab = M.tab;
+const at = (a, t) => { const u = clamp((Math.log(t) - LT[0]) / (LT[LT.length - 1] - LT[0]), 0, 1) * (LT.length - 1), i = Math.min(LT.length - 2, u | 0); return mix(a[i], a[i + 1], u - i); };
+const inverse = (a, b) => { const x = [], t = []; let top = -1e9; a.forEach((v, i) => { const q = v - b[i]; if (q > top) { top = q; x.push(q); t.push(LT[i]); } }); return v => { let i = 1; while (i < x.length - 1 && x[i] < v) i++; return Math.exp(mix(t[i - 1], t[i], clamp((v - x[i - 1]) / (x[i] - x[i - 1]), 0, 1))); }; };
+const TO3 = inverse(tab['[O III] 4363'], tab['[O III]']), TS3 = inverse(tab['[S III] 6312'], tab['[S III] 9069']), THE = inverse(tab['7281'], tab['6678']), TPJ = inverse(tab.P11, tab['jump all']);
+function readings(parts) {                             // parts: temperature, hydrogen, metals, helium
+  const sum = (k, c) => parts.reduce((a, p) => a + p[1] * (c ? p[c] : 1) * Math.exp(at(tab[k], p[0])), 0);
+  const step = sum('jump') + M.helium * parts.reduce((a, p) => a + p[1] * p[3] * Math.exp(at(tab['jump helium'], p[0])), 0);
+  const o = TO3(Math.log(sum('[O III] 4363', 2) / sum('[O III]', 2))), one = k => Math.exp(at(tab[k], o));
+  return {'T[O III]': o, 'T[S III]': TS3(Math.log(sum('[S III] 6312', 2) / sum('[S III] 9069', 2))), 'T(He I)': THE(Math.log(sum('7281', 3) / sum('6678', 3))),
+    'T(Paschen jump)': TPJ(Math.log(sum('P11') / step)), ADF: sum('O II V1', 2) / one('O II V1') / (sum('[O III]', 2) / one('[O III]'))};
+}
+const uneven = (t0, t2) => { const q = []; let w = 0; for (let i = 0; i < 71; i++) { const x = -3.5 + .1 * i, t = t0 * (1 + Math.sqrt(t2) * x); if (t <= M.t[0]) continue; const g = Math.exp(-.5 * x * x); w += g; q.push([Math.min(t, M.t[M.t.length - 1]), g, 1, 1]); } return q.map(p => [p[0], p[1] / w, 1, 1]); };
+const pairOf = ([hot, cold, share, metals, helium]) => [[hot, (1 - share) / Math.exp(at(tab.Hb, hot)), 1, 1], [cold, share / Math.exp(at(tab.Hb, cold)), metals, helium]];
+const KNOBS = {
+  flat: [['Average temperature', v => near(v, 50) + ' K', 6000, 12000, 50, v => v, v => v], ['Unevenness (typical difference from it)', v => `${Math.round(100 * Math.sqrt(v))}%`, 0, 36, 1, v => (v / 100) ** 2, v => 100 * Math.sqrt(v)]],
+  two: [['Ordinary gas', v => near(v, 50) + ' K', 7000, 12000, 50, v => v, v => v], ['Cold gas', v => near(v, v < 2000 ? 50 : 100) + ' K', 2.7, 3.95, .01, v => 10 ** v, v => Math.log10(v)],
+    ['Hydrogen light from the cold gas', v => `${(100 * v).toFixed(v < .1 ? 1 : 0)}%`, -3, -.5, .02, v => 10 ** v, v => Math.log10(v)],
+    ['Oxygen in the cold gas', v => `${two(v)} × normal`, 0, 2.8, .02, v => 10 ** v, v => Math.log10(v)], ['Helium in the cold gas', v => `${v < 9.95 ? v.toFixed(1) : Math.round(v)} × normal`, 0, 1.5, .02, v => 10 ** v, v => Math.log10(v)]]};
+$('which').innerHTML = buttons([['flat', 'Uneven temperature'], ['two', 'Two kinds of gas']]);
+onpick('which', v => { S.model = v; knobs(); drawModel(); });
+$('best').onclick = () => { if (S.model === 'flat') S.flat = [M.flat.T0, M.flat.t2]; else S.two = [M.two.T_hot, M.two.T_cold, M.two.share, M.two.metals, M.two.helium]; knobs(); drawModel(); };
+$('even').onclick = () => { if (S.model === 'flat') S.flat = [9000, 0]; else S.two = [9000, 1000, .001, 1, 1]; knobs(); drawModel(); };
+function knobs() {
+  $('knobs').innerHTML = KNOBS[S.model].map((k, i) => `<label class="slide"><span>${k[0]}</span><output id="k${i}"></output><input type="range" id="r${i}" min="${k[2]}" max="${k[3]}" step="${k[4]}" value="${k[6](S[S.model][i])}"></label>`).join('');
+  KNOBS[S.model].forEach((k, i) => $('r' + i).addEventListener('input', e => { S[S.model][i] = k[5](+e.target.value); drawModel(); }));
+}
+const NOISE = (() => { let s = 7; const u = () => (s = (s * 16807) % 2147483647) / 2147483647; const z = Array.from({length: 3200}, () => Math.sqrt(-2 * Math.log(u() + 1e-9)) * Math.cos(2 * Math.PI * u())); const rank = z.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0]); const o = new Float32Array(3200); rank.forEach((q, i) => o[q[1]] = (i + .5) / 3200); return {z, o}; })();
+const ROWS = [['T[S III]', 'Sulphur, S⁺⁺'], ['T(Paschen jump)', 'Hydrogen, a step in its glow'], ['T(He I)', 'Helium']];
+function drawModel() {
+  press('which', S.model);
+  const v = S[S.model], parts = S.model === 'flat' ? uneven(...v) : pairOf(v), r = readings(parts);
+  KNOBS[S.model].forEach((k, i) => { $('k' + i).textContent = k[1](v[i]); $('r' + i).setAttribute('aria-valuetext', k[1](v[i])); });
+  const g = $('cloud').getContext('2d'), im = g.createImageData(80, 40), R = ramps.temperature;
+  const mass = S.model === 'two' ? parts[1][1] / (parts[0][1] + parts[1][1]) : 0;
+  for (let i = 0; i < 3200; i++) { const t = S.model === 'flat' ? v[0] * (1 + Math.sqrt(v[1]) * NOISE.z[i]) : NOISE.o[i] < mass ? v[1] : v[0], q = R[Math.round(255 * clamp((t - 500) / 14500, 0, 1))]; for (let b = 0; b < 3; b++) im.data[4 * i + b] = q[b]; im.data[4 * i + 3] = 255; }
+  g.putImageData(im, 0, 0);
+  $('cloudnote').textContent = S.model === 'flat' ? 'Your gas, cut into 3,200 parcels. Bright is hot, dark is cool.' : `Your gas, cut into 3,200 parcels. The cold ones are ${100 * mass < .095 ? 'under 0.1' : (100 * mass).toFixed(mass < .1 ? 1 : 0)}% of its mass.`;
+  const svg = $('read'), W = svg.clientWidth, row = 58, H = 4 * row + 92; if (!W) return;
+  const L = 8, x = t => L + (clamp(t, 3000, 13000) - 3000) / 1e4 * (W - 2 * L), xa = a => L + (clamp(a, .5, 6.5) - .5) / 6 * (W - 2 * L);
+  svg.setAttribute('height', H);
+  let s = '';
+  const line = (y, name, a, b, X, m, say, off) => `<text class="b" x="${L}" y="${y}">${name}</text><text x="${W - L}" y="${y}" text-anchor="end">${say}</text><line x1="${L}" x2="${W - L}" y1="${y + 20}" y2="${y + 20}" stroke="var(--grid)" stroke-width="2"/><rect x="${X(a)}" y="${y + 11}" width="${X(b) - X(a)}" height="18" rx="4" fill="var(--grey)" opacity=".45"/><circle cx="${X(m)}" cy="${y + 20}" r="8" fill="${off ? 'var(--orange)' : 'var(--ink)'}" stroke="var(--bg)" stroke-width="3"/>`;
+  ROWS.forEach(([k, name], i) => { const t = M.target[k], e = M.err[k]; s += line(18 + i * row, name, t * (1 - e), t * (1 + e), x, r[k], `${near(r[k], 50)} K`, Math.abs(Math.log(r[k] / t)) > 1.5 * e); });
+  const y = 18 + 3 * row; for (const t of [4000, 6000, 8000, 10000, 12000]) s += `<text x="${x(t)}" y="${y + 2}" text-anchor="middle" style="fill:var(--muted)">${num(t)}${t === 12000 ? ' K' : ''}</text>`;
+  const a = M.target.ADF; s += line(y + 36, 'Oxygen, second count over first', a * (1 - M.err.ADF), a * (1 + M.err.ADF), xa, r.ADF, `${r.ADF.toFixed(1)} ×`, Math.abs(Math.log(r.ADF / a)) > 1.5 * M.err.ADF);
+  for (const t of [1, 2, 3, 4, 5, 6]) s += `<text x="${xa(t)}" y="${y + 38 + row - 4}" text-anchor="middle" style="fill:var(--muted)">${t}${t === 6 ? ' ×' : ''}</text>`;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = s;
+  const bad = [...ROWS, ['ADF', 'the oxygen count']].filter(([k]) => Math.abs(Math.log(r[k] / M.target[k])) > 1.5 * M.err[k]).map(q => q[1].split(',')[0].toLowerCase());
+  $('mhead').textContent = bad.length ? `${bad.length} of 4 readings off: ${bad.join(', ')}` : 'All four readings fit';
+  const isBest = S.model === 'flat' && Math.abs(v[0] - M.flat.T0) < 60 && Math.abs(v[1] - M.flat.t2) < .004;
+  $('mtext').textContent = S.model === 'flat'
+    ? (v[1] < 1e-4 ? 'In gas of one temperature every thermometer reads the same, and both counts of oxygen agree. Now make it uneven.' : isBest ? `The best that uneven temperature can do. It spreads the thermometers, but never enough for helium and the oxygen count. On the sky we see the temperature vary by ${Math.round(100 * M.seen)}%, not ${Math.round(100 * Math.sqrt(M.flat.t2))}%.` : `O⁺⁺ would read ${near(r['T[O III]'], 50)} K (published: ${near(M.o3[0], 10)} K). Hot parts shine brightest in the faint lines, so sulphur and oxygen read high, hydrogen low.`)
+    : (!bad.length ? `Very little cold gas is enough: ${(100 * mass).toFixed(1)}% of the mass. It hardly shows in the lines that collisions light, but it glows in the light of recombining oxygen and helium. To do so it must be very rich in both. The fit is good; that alone does not prove such gas exists.` : v[3] < 1.5 && v[4] < 1.5 && v[2] < .003 ? 'So far the cold gas is too little to notice. Give it more light, oxygen and helium.' : 'Grey bars are the measurements, circles your gas.') + ` O⁺⁺ would read ${near(r['T[O III]'], 50)} K (published: ${near(M.o3[0], 10)} K).`;
+}
+
+/* ---------- 5. the Ring ---------- */
+const Rg = D.ring, SHELL = [['F1000W', 'S³⁺, three electrons lost', '#3987e5'], ['F1500W', 'Ne⁺⁺, two electrons lost', '#199e70'], ['F212N', 'H₂ molecules', '#d95926'], ['F1130W', 'Warm dust and soot (PAH)', '#c3c2b7']];
+$('shells').innerHTML = SHELL.map(([k, t, c]) => `<button data-v="${k}" aria-pressed="true"><i style="background:${c}"></i><span>${t}</span><b>${Math.round(Rg.peak[k])}″ from the star</b></button>`).join('');
+onpick('shells', v => { S.shells = S.shells.includes(v) ? S.shells.filter(q => q !== v) : [...S.shells, v]; drawRing(); });
+const greys = {};
+for (const [k] of SHELL) { const im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; const g = c.getContext('2d', {willReadFrequently: true}); g.drawImage(im, 0, 0); greys[k] = {n: c.width, v: g.getImageData(0, 0, c.width, c.height).data}; if (Object.keys(greys).length === SHELL.length) drawRing(); }; im.src = Rg.images[k]; }
+function drawRing() {
+  for (const b of $('shells').children) b.setAttribute('aria-pressed', S.shells.includes(b.dataset.v));
+  const c = $('onionmap');
+  if (Object.keys(greys).length === SHELL.length) {
+    const n = greys.F212N.n; c.width = c.height = n;
+    const g = c.getContext('2d'), im = g.createImageData(n, n);
+    for (let i = 0; i < n * n; i++) { const p = [13, 13, 12]; for (const [k, , col] of SHELL) if (S.shells.includes(k)) { const v = (greys[k].v[4 * i] / 255) ** 1.7 * [1.25, 1.25, 1, .8, .7][S.shells.length], q = rgbOf(col); for (let b = 0; b < 3; b++) p[b] += v * q[b]; } for (let b = 0; b < 3; b++) im.data[4 * i + b] = Math.min(255, p[b]); im.data[4 * i + 3] = 255; }
+    g.putImageData(im, 0, 0);
+  }
+  const o = $('onionover'), W = o.clientWidth; if (!W) return;
+  const X = e => (Rg.half - e) / (2 * Rg.half) * W;
+  let s = '';
+  for (const q of Object.values(Rg.spots)) { const x = X(q.at[0]), y = X(q.at[1]); s += `<circle cx="${x}" cy="${y}" r="7" fill="none" stroke="#0d0d0c" stroke-width="5"/><circle cx="${x}" cy="${y}" r="7" fill="none" stroke="#fff" stroke-width="2"/>`; const left = x + 100 > W, tx = left ? x - 14 : x + 14, an = left ? 'end' : 'start'; s += `<text x="${tx}" y="${y - 2}" text-anchor="${an}">gas ${near(q.gas, 100)} K</text><text x="${tx}" y="${y + 17}" text-anchor="${an}">H₂ ${near(q.h2, 10)} K</text>`; }
+  o.setAttribute('viewBox', `0 0 ${W} ${W}`); o.innerHTML = s;
+  const svg = $('onion'), w = svg.clientWidth, h = 250, L = 8, B = 40, T = 40, r = Rg.r, x = v => L + v / 40 * (w - 2 * L), y = v => h - B - v * (h - B - T); if (!w) return;
+  s = `<line x1="${L}" x2="${w - L}" y1="${h - B}" y2="${h - B}" stroke="var(--axis)"/>`;
+  for (const v of [0, 10, 20, 30, 40]) s += `<text x="${clamp(x(v), 10, w - 12)}" y="${h - B + 20}" text-anchor="middle">${v}</text>`;
+  s += `<text x="${w / 2}" y="${h - 2}" text-anchor="middle">arcseconds from the star</text>`;
+  const use = r.map((v, i) => i).filter(i => r[i] <= 40), on = k => S.shells.includes(k);
+  for (const [k, , col] of [...SHELL].sort((a, b) => on(a[0]) - on(b[0]))) s += `<path d="${path(use.map(i => x(r[i])), use.map(i => y(Rg.profile[k][i])))}" fill="none" stroke="${col}" stroke-width="${on(k) ? 2.8 : 1.6}" opacity="${on(k) ? 1 : .4}"/>`;
+  const tags = {F1000W: ['S³⁺', x(Rg.peak.F1000W), T - 10, 'middle'], F1500W: ['Ne⁺⁺', x(Rg.peak.F1500W) - 8, T - 26, 'end'], F212N: ['H₂', x(Rg.peak.F212N), T - 10, 'middle'], F1130W: ['dust', x(Rg.peak.F1130W) + 14, T - 10, 'start']};
+  for (const [k] of SHELL) { const [t, X_, Y_, a] = tags[k]; s += `<text class="${on(k) ? 'b ' : ''}h" x="${X_}" y="${Y_}" text-anchor="${a}">${t}</text>`; }
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.innerHTML = s;
+}
+const looks = Rg.looks.map(unpack), weight = unpack(Rg.light), SIDE = Rg.n;
+const DIFF = [[24, 79, 149], [57, 135, 229], [26, 26, 24], [217, 89, 38], [245, 181, 156]];
+const tone = u => { const q = clamp(u, 0, 1) * 4, i = Math.min(3, q | 0); return DIFF[i].map((v, b) => mix(v, DIFF[i + 1][b], q - i)); };
+$('patch').addEventListener('input', e => { S.patch = +e.target.value; drawLooks(); });
+function drawLooks() {
+  const f = 2 ** S.patch, n = SIDE / f, size = Rg.agree.scale[S.patch], full = [36, 24, 16, 12, 9, 8][S.patch];
+  $('patch').value = S.patch; $('p1').textContent = `${size}″`; $('patch').setAttribute('aria-valuetext', `${size} arcseconds`);
+  looks.forEach((v, q) => {
+    const c = $('look' + (q + 1)); c.width = c.height = n; const g = c.getContext('2d'), im = g.createImageData(n, n), out = [];
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { let a = 0, w = 0, m = 0; for (let y = j * f; y < j * f + f; y++) for (let x = i * f; x < i * f + f; x++) { const k = y * SIDE + x, d = v[k], u = weight[k]; if (isFinite(d) && isFinite(u)) { a += d * u; w += u; m++; } } out.push(m > f * f / 2 ? a / w : NaN); }
+    const ok = out.filter(isFinite), mean = ok.reduce((a, b) => a + b, 0) / ok.length;
+    out.forEach((d, k) => { const p = isFinite(d) ? tone(.5 + (d - mean) / full / 2) : [70, 69, 64]; for (let b = 0; b < 3; b++) im.data[4 * k + b] = p[b]; im.data[4 * k + 3] = 255; });
+    g.putImageData(im, 0, 0);
+  });
+  const svg = $('lookbar'), W = svg.clientWidth, w = Math.min(W, 300);
+  svg.setAttribute('viewBox', `0 0 ${W} 44`);
+  svg.innerHTML = `<defs><linearGradient id="dg">${DIFF.map((c, i) => `<stop offset="${i / 4}" stop-color="rgb(${c})"/>`).join('')}</linearGradient></defs><rect x="0" y="6" width="${w}" height="8" rx="4" fill="url(#dg)"/><text x="0" y="34">${full}% cooler</text><text x="${w}" y="34" text-anchor="end">${full}% warmer</text>`;
+  const a = Rg.agree.correlation[S.patch];
+  $('agree').textContent = `The two looks agree ${Math.round(100 * a)}%`;
+  $('agreewords').textContent = a < .3 ? 'Almost nothing in one picture is in the other. What looks like a mottled nebula is the noise of the camera and of too few photons.' : a < .8 ? 'Some blobs now appear in both pictures. Larger patches collect more light, so the noise averages out.' : 'The same warm and cool areas appear in both. This part of the pattern belongs to the sky.';
+}
+
+function drawAll() { drawSky(); drawDisc(); drawRatio(); drawCore(); drawModel(); drawRing(); drawLooks(); }
+function start(old) {
+  try {
+    if (old && typeof old === 'object') {
+      const num_ = (v, a, b, d) => typeof v === 'number' && isFinite(v) ? clamp(v, a, b) : d, has = (v, list, d) => list.includes(v) ? v : d;
+      S.e = num_(old.e, W0 + 1, E0 - 1, S.e); S.n = num_(old.n, S0 + 1, N0 - 1, S.n); S.layer = has(old.layer, LAYERS.map(l => l.k), S.layer); S.discs = !!old.discs;
+      S.goal = has(old.goal, ['nebula', 'proplyd'], S.goal); S.T = num_(old.T, 6000, 20000, S.T); S.N = num_(old.N, 2, 6.5, S.N); S.feed = Math.round(num_(old.feed, 0, 150, S.feed));
+      S.model = has(old.model, ['flat', 'two'], S.model); S.patch = Math.round(num_(old.patch, 0, 5, S.patch));
+      for (const k of ['flat', 'two']) if (Array.isArray(old[k]) && old[k].length === S[k].length) S[k] = S[k].map((d, i) => num_(old[k][i], 0, 2e4, d));
+      if (Array.isArray(old.shells)) S.shells = SHELL.map(q => q[0]).filter(k => old.shells.includes(k));
+    }
+  } catch (e) { /* a page of an older version: start afresh */ }
+  knobs(); drawAll();
+  const watch = new ResizeObserver(() => drawAll()); watch.observe(document.body);
+  document.fonts?.ready.then(drawAll);
+}
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => S);
+if (hot?.ready) hot.ready(start); else start(hot?.data);
+}
+</script>
+</body>
+</html>

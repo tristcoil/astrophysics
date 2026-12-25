@@ -1,0 +1,554 @@
+<!-- Template for explorer.py: everything after the FRAGMENT marker is the page's head
+     and body. explorer.py inserts the data and writes the complete, self-contained
+     document figures/merger_explorer.html. -->
+<!--FRAGMENT-->
+<title>GW170817: One Merger, Two Messengers</title>
+<meta name="claude:search" content="An interactive explainer of the neutron-star merger GW170817 and its gamma-ray burst, recomputed from public LIGO, Virgo and Fermi data. Readers pick distance samples and velocity models to see the Hubble constant from one standard siren, compare each detector's expected and measured signal, and drag sliders that bound how far the speed of gravity can differ from the speed of light. Result tiles, line charts and a table, in light or dark; also called a multi-messenger astronomy or standard-siren demo.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a reading column with five result tiles, then three instruments (H0, Virgo, speed of
+   gravity), each a panel with its controls above the chart; one column on phones. */
+:root {
+  --bg: #f6f6f3; --panel: #fcfcfb; --fg: #0b0b0b; --fg2: #52514e; --muted: #6f6e69;
+  --grid: #e1e0d9; --axis: #c3c2b7; --band: #e6e5de; --band-label: #52514e;
+  --h1: #2a78d6; --l1: #eb6834; --v1: #1baf7a; --paper: #4a3aa7; --jet: #008300; --ink: #0b0b0b;
+  --range: #b9b8b0; --accent: #2a78d6;
+  --body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111318; --panel: #191c23; --fg: #e9ebf1; --fg2: #b5bac7; --muted: #8d93a3;
+    --grid: #262a34; --axis: #3b404d; --band: #262a33; --band-label: #b5bac7;
+    --h1: #3987e5; --l1: #d95926; --v1: #199e70; --paper: #9887ef; --jet: #0aac23; --ink: #e9ebf1;
+    --range: #4a4f5c; --accent: #3987e5; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111318; --panel: #191c23; --fg: #e9ebf1; --fg2: #b5bac7; --muted: #8d93a3;
+  --grid: #262a34; --axis: #3b404d; --band: #262a33; --band-label: #b5bac7;
+  --h1: #3987e5; --l1: #d95926; --v1: #199e70; --paper: #9887ef; --jet: #0aac23; --ink: #e9ebf1;
+  --range: #4a4f5c; --accent: #3987e5; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px;
+  line-height: 1.5; margin: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 28px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 22px; }
+.eyebrow { font: 500 12px/1.4 var(--mono); letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--muted); margin: 0; }
+h1 { font: 650 clamp(28px, 4.6vw, 42px)/1.1 var(--body); margin: 6px 0 10px; text-wrap: balance;
+  letter-spacing: -0.01em; }
+.lede { max-width: 70ch; margin: 0; color: var(--fg2); font-size: 17px; }
+.lede b { color: var(--fg); font-weight: 600; }
+.tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.tile { background: var(--panel); border: 1px solid var(--grid); border-radius: 10px; padding: 12px 14px;
+  min-width: 0; display: grid; gap: 2px; align-content: start; }
+.tile dt { font-size: 13px; color: var(--fg2); }
+.tile dd { margin: 0; }
+.tile .v { font: 600 22px/1.2 var(--mono); font-variant-numeric: tabular-nums; }
+.tile .v small { font-size: 13px; font-weight: 500; color: var(--fg2); }
+.tile .ref { font-size: 12.5px; color: var(--muted); }
+.panel { background: var(--panel); border: 1px solid var(--grid); border-radius: 10px;
+  padding: 16px 16px 12px; margin: 0; min-width: 0; display: grid; gap: 10px;
+  grid-template-columns: minmax(0, 1fr); }
+.panel h2 { font: 650 19px/1.3 var(--body); margin: 0; }
+.panel .sub { font-size: 14.5px; color: var(--fg2); margin: 0; max-width: 78ch; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: end; }
+.filters label { display: grid; grid-template-columns: minmax(0, auto); gap: 3px; font-size: 13px;
+  color: var(--fg2); min-width: 0; max-width: 100%; }
+select { font: 500 14px var(--body); color: var(--fg); background: var(--bg); border: 1px solid var(--axis);
+  border-radius: 6px; padding: 5px 8px; max-width: 100%; }
+.check { display: flex !important; grid-auto-flow: column; align-items: center; gap: 6px !important;
+  font-size: 14px !important; color: var(--fg) !important; cursor: pointer; }
+.check input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
+select:focus-visible, input:focus-visible, button:focus-visible { outline: 2px solid var(--accent);
+  outline-offset: 2px; }
+.split { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--fg2); margin: 0;
+  padding: 0; list-style: none; }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.legend svg.chip { width: 22px; height: 10px; flex: none; }
+.chart { position: relative; min-width: 0; }
+.chart svg.plot { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+.chart svg.plot text { font-family: var(--body); fill: var(--fg2); font-size: 12px; }
+.chart svg.plot text.tick { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+.chart svg.plot text.lab { fill: var(--fg); font-size: 12.5px; }
+.chart svg.plot text.band-lab { fill: var(--band-label); font-size: 11.5px; }
+.tip { position: absolute; pointer-events: none; background: var(--panel); color: var(--fg);
+  border: 1px solid var(--axis); border-radius: 6px; padding: 6px 9px; font: 500 12.5px/1.45 var(--mono);
+  font-variant-numeric: tabular-nums; box-shadow: 0 2px 10px rgba(0,0,0,0.12); white-space: nowrap;
+  opacity: 0; transition: opacity 80ms; z-index: 2; }
+.tip.on { opacity: 1; }
+.tip .k { color: var(--fg2); }
+.card { display: grid; gap: 10px; min-width: 0; }
+.facts { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 6px 12px; margin: 0;
+  font-size: 14px; align-items: baseline; }
+.facts dt { color: var(--fg2); min-width: 0; }
+.facts dt .sw { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle;
+  margin-right: 6px; }
+.facts dd { margin: 0; font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right;
+  white-space: nowrap; }
+.facts .head { grid-column: 1 / -1; font-weight: 650; color: var(--fg); font-size: 14px; margin-top: 4px; }
+.note { font-size: 13.5px; color: var(--fg2); margin: 0; }
+.ctl { display: grid; gap: 4px; min-width: 180px; flex: 1 1 220px; }
+.ctl label { font-weight: 600; font-size: 14px; display: flex; justify-content: space-between; gap: 8px;
+  align-items: baseline; color: var(--fg); }
+.ctl output { font: 500 14px var(--mono); font-variant-numeric: tabular-nums; }
+.ctl .meas { font: 400 12px var(--mono); color: var(--muted); }
+input[type=range] { width: 100%; accent-color: var(--accent); margin: 0; }
+.bounds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.bound { border: 1px solid var(--grid); border-radius: 8px; padding: 10px 12px; display: grid; gap: 2px; }
+.bound .t { font-size: 13px; color: var(--fg2); }
+.bound .v { font: 600 18px/1.3 var(--mono); font-variant-numeric: tabular-nums; }
+.bound .ref { font-size: 12.5px; color: var(--muted); }
+.notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.notes section { min-width: 0; }
+.notes h3 { font: 650 14.5px var(--body); margin: 0 0 4px; }
+.notes p { margin: 0 0 6px; color: var(--fg2); font-size: 14px; }
+details { font-size: 14px; }
+details summary { cursor: pointer; color: var(--fg2); }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; font-family: var(--mono); font-size: 12.5px; font-variant-numeric: tabular-nums;
+  margin-top: 8px; }
+th, td { padding: 3px 10px; border-bottom: 1px solid var(--grid); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--muted); font-weight: 500; }
+@media (max-width: 980px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 860px) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .notes { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bounds { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+<!--BODY-->
+<main class="wrap">
+  <header>
+    <p class="eyebrow">Atlas project C4 · LIGO/Virgo strain + Fermi GBM photons</p>
+    <h1>GW170817: one merger, two messengers</h1>
+    <p class="lede">On 17 August 2017 two neutron stars merged 40 million parsecs away. LIGO and Virgo
+      recorded the last 100 seconds of their spiral; Fermi recorded a burst of gamma rays
+      <b>1.7 seconds</b> after the merger signal. This page lets you explore what that pairing measures:
+      the <b>expansion rate of the Universe</b> with no distance ladder, and how closely
+      <b>gravity keeps pace with light</b>. Every number below was recomputed in this project from the
+      public data.</p>
+  </header>
+
+  <dl class="tiles" id="tiles"></dl>
+
+  <section class="panel" aria-labelledby="h0-title">
+    <h2 id="h0-title">The Hubble constant from one event</h2>
+    <p class="sub">The waveform's amplitude gives the distance; the host galaxy NGC 4993's redshift gives the
+      velocity. Their ratio is H<sub>0</sub>. The width comes from the tilt of the orbit: a face-on binary
+      far away looks like a tilted one nearby. Radio images of the jet fix the tilt and narrow the answer.</p>
+    <div class="filters">
+      <label>Distance samples from
+        <select id="set"></select></label>
+      <label>Velocity model
+        <select id="variant"></select></label>
+      <label class="check"><input type="checkbox" id="jet" checked> add the jet's viewing angle</label>
+      <label class="check"><input type="checkbox" id="paper" checked> Abbott et al. 2017 curve</label>
+    </div>
+    <div class="split">
+      <div class="card">
+        <ul class="legend" id="h0-legend"></ul>
+        <div class="chart" id="h0-chart"><div class="tip" id="h0-tip" role="status" aria-live="polite"></div></div>
+      </div>
+      <div class="card">
+        <dl class="facts" id="h0-facts"></dl>
+        <p class="note" id="h0-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="v-title">
+    <h2 id="v-title">Virgo's blind spot</h2>
+    <p class="sub">A detector's sensitivity depends on where the source sits relative to its arms
+      (|F| = 1 is overhead and ideal). At the merger, NGC 4993 sat close to Virgo's blind spot. The fitted signal
+      predicts how loud the chirp should have been in each detector (grey bars, 90% range); the dots are what the
+      matched filter found. Virgo's near-silence was expected, and it was information: it cut LIGO's long arc of
+      possible positions down to the small patch where Virgo was blind.</p>
+    <div class="split">
+      <div class="chart" id="v-chart"><div class="tip" id="v-tip" role="status" aria-live="polite"></div></div>
+      <div class="card"><dl class="facts" id="v-facts"></dl></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="c-title">
+    <h2 id="c-title">How closely does gravity keep pace with light?</h2>
+    <p class="sub">Both signals crossed the same 40 Mpc. If gravity were faster or slower than light by a
+      fraction Δv/v, the gap would grow by Δv/v × D/c, about 4 seconds per 10<sup>−15</sup>. The gamma rays
+      arrived 1.7 s late, and some of that is time the jet took to break out. Choose how late they could have
+      been emitted, and how near the source could be. The narrower your assumptions, the tighter the bound.</p>
+    <div class="filters">
+      <div class="ctl"><label for="emit"><span>Gamma rays left within</span> <output id="emit-out"></output></label>
+        <input type="range" id="emit" min="0" max="30" step="0.5">
+        <span class="meas">after the merger (the papers assume 0–10 s)</span></div>
+      <div class="ctl"><label for="dist"><span>Distance at least</span> <output id="dist-out"></output></label>
+        <input type="range" id="dist" min="20" max="45" step="0.5">
+        <span class="meas" id="dist-meas"></span></div>
+      <label>Measured delay
+        <select id="delay-src"></select></label>
+    </div>
+    <div class="split">
+      <div class="chart" id="c-chart"></div>
+      <div class="card">
+        <div class="bounds" id="c-bounds"></div>
+        <p class="note" id="c-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="notes">
+    <section>
+      <h3>What was measured</h3>
+      <p>Strain from GWOSC and the LIGO DCC, Livingston with BayesWave's glitch model subtracted; our own
+        TaylorF2 templates (checked term by term against LALSuite), matched filtering and nested sampling
+        (dynesty) with relative binning. Fermi GBM time-tagged photons from HEASARC; Fermi's orbit puts it
+        3.2 ms ahead of the Earth's centre.</p>
+    </section>
+    <section>
+      <h3>Where this differs from the papers</h3>
+      <p>TaylorF2's leading-order amplitude is 2.8% larger than the PhenomPNRT waveforms' where the SNR
+        builds up, so our raw distances run 2.8% far; "distances ÷ 1.028" corrects that. Our tidal
+        deformability (flat-prior median 251) sits ~25% below the papers' TaylorF2 value (340). With LIGO alone,
+        one nested-sampling run over the whole sky lost the main arc and settled on a minor mode near
+        Dec +40° that holds 3% of the probability, so the two hemispheres were sampled separately and
+        combined by their evidence.</p>
+    </section>
+    <section>
+      <h3>Sources</h3>
+      <p>Abbott et al. 2017: PRL 119, 161101; Nature 551, 85; ApJL 848, L13. Abbott et al. 2019, PRX 9,
+        011001 and GWTC-1. Goldstein et al. 2017, ApJL 848, L14. Hotokezaka et al. 2019, Nat. Astron. 3, 940.
+        D1 and D3 are this atlas's own supernova and CMB results.</p>
+    </section>
+  </section>
+
+  <details>
+    <summary>All H<sub>0</sub> estimates as a table (peak with the minimal 68% interval; median with the
+      equal-tail 68% interval)</summary>
+    <div class="tbl"><table id="h0-table"></table></div>
+  </details>
+</main>
+<script>
+/*__DATA__*/
+(() => {
+"use strict";
+const $ = (id) => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs = {}, parent = null) => {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+};
+const fmt = (x, d = 1) => Number(x).toFixed(d);
+const sup = (n) => String(n).replace(/-/g, "⁻").replace(/[0-9]/g, (c) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[c]);
+const sci = (x, d = 1) => {
+  if (x === 0) return "0";
+  const e = Math.floor(Math.log10(Math.abs(x)));
+  const m = x / 10 ** e;
+  return `${x < 0 ? "−" : "+"}${Math.abs(m).toFixed(d)} × 10${sup(e)}`;
+};
+const pm = (s, d = 1) => `${fmt(s.v, d)} +${fmt(s.p, d)} / −${fmt(s.m, d)}`;
+
+// ------------------------------------------------------------------ tiles
+const T = DATA.tiles;
+$("tiles").innerHTML = T.map((t) => `<div class="tile"><dt>${t.label}</dt><dd><div class="v">${t.value}` +
+  `${t.unit ? ` <small>${t.unit}</small>` : ""}</div><div class="ref">${t.ref}</div></dd></div>`).join("");
+
+// ------------------------------------------------------------------ H0 explorer
+const H = DATA.h0;
+const setSel = $("set"), varSel = $("variant"), jetBox = $("jet"), paperBox = $("paper");
+for (const [k, lab] of H.sets) setSel.add(new Option(lab, k));
+for (const [k, lab] of H.variants) varSel.add(new Option(lab, k));
+
+function curvesNow() {
+  const s = setSel.value, v = varSel.value;
+  const out = [{key: `${s}_${v}`, y: H.curves[`${s}_${v}`], cls: "ink", label: H.mainLabel[v] || "GW + galaxy velocity",
+                legend: `${H.setShort[s]}: GW + galaxy velocity`}];
+  if (jetBox.checked) out.push({key: `${s}_jet`, y: H.curves[`${s}_jet`], cls: "jet", label: "adding the jet",
+                                legend: `${H.setShort[s]} + jet's viewing angle`});
+  if (paperBox.checked) {
+    const pv = H.curves[`paper_${v}`] ? v : "canonical";
+    out.push({key: `paper_${pv}`, y: H.curves[`paper_${pv}`], cls: "paper", label: "Abbott et al. 2017",
+              legend: `Abbott et al. 2017 samples${pv !== v ? " (canonical model)" : ""}`});
+  }
+  for (const c of out) c.cdf = H.cdfs[c.key];   // from the full-range curve: tails beyond the plot count
+  return out;
+}
+const STROKE = {ink: "var(--ink)", jet: "var(--jet)", paper: "var(--paper)"};
+const WIDTH = {ink: 2, jet: 2, paper: 1.5};
+
+function drawH0() {
+  const box = $("h0-chart");
+  box.querySelectorAll("svg").forEach((n) => n.remove());
+  const W = Math.max(300, box.clientWidth), Hh = Math.round(Math.min(380, Math.max(250, W * 0.56)));
+  const m = {l: 14, r: 14, t: 30, b: 40};
+  const svg = el("svg", {class: "plot", viewBox: `0 0 ${W} ${Hh}`, width: W, height: Hh,
+                         role: "img", "aria-label": "Posterior probability of the Hubble constant"});
+  box.prepend(svg);
+  const cs = curvesNow();
+  const x0 = 40, x1 = 140;
+  const X = (h) => m.l + (h - x0) / (x1 - x0) * (W - m.l - m.r);
+  let ymax = 0;
+  for (const c of cs) for (let i = 0; i < c.y.length; i++) { const h = H.x[i]; if (h >= x0 && h <= x1) ymax = Math.max(ymax, c.y[i]); }
+  ymax *= 1.08;
+  const Y = (v) => Hh - m.b - v / ymax * (Hh - m.t - m.b);
+  // comparison bands, named above the frame
+  const labs = [];
+  for (const [k, b] of Object.entries(DATA.bands)) {
+    el("rect", {x: X(b.value - b.error), y: m.t, width: X(b.value + b.error) - X(b.value - b.error),
+                height: Hh - m.t - m.b, fill: "var(--band)"}, svg);
+    labs.push([k, b]);
+  }
+  labs.sort((a, b) => a[1].value - b[1].value);
+  const bt = labs.map(([k, b], i) => {
+    const t = el("text", {x: X(b.value) + (i === 0 ? -4 : 4), y: m.t - 8, class: "band-lab",
+                          "text-anchor": i === 0 ? "end" : "start"}, svg);
+    t.textContent = `${k} ${b.short} ${fmt(b.value)} ± ${fmt(b.error)}`;
+    return t;
+  });
+  if (bt.length === 2) {                       // narrow screens: keep both names inside, 10 px apart
+    const l0 = bt[0].getComputedTextLength();
+    const e0 = Math.max(+bt[0].getAttribute("x"), l0 + 2);
+    bt[0].setAttribute("x", e0);
+    bt[1].setAttribute("x", Math.max(+bt[1].getAttribute("x"), e0 + 10));
+  }
+  // axis + ticks
+  el("line", {x1: m.l, x2: W - m.r, y1: Hh - m.b, y2: Hh - m.b, stroke: "var(--axis)"}, svg);
+  for (let h = 40; h <= 140; h += 20) {
+    el("line", {x1: X(h), x2: X(h), y1: Hh - m.b, y2: Hh - m.b + 4, stroke: "var(--axis)"}, svg);
+    const t = el("text", {x: X(h), y: Hh - m.b + 17, class: "tick", "text-anchor": "middle"}, svg);
+    t.textContent = h;
+  }
+  const xl = el("text", {x: (m.l + W - m.r) / 2, y: Hh - 4, "text-anchor": "middle"}, svg);
+  xl.textContent = "Hubble constant H₀ (km/s/Mpc)";
+  // curves
+  for (const c of cs) {
+    let d = "";
+    for (let i = 0; i < c.y.length; i++) {
+      const h = H.x[i];
+      if (h < x0 || h > x1) continue;
+      d += `${d ? "L" : "M"}${X(h).toFixed(1)},${Y(c.y[i]).toFixed(1)}`;
+    }
+    el("path", {d, fill: "none", stroke: STROKE[c.cls], "stroke-width": WIDTH[c.cls], "stroke-linejoin": "round"}, svg);
+  }
+  // direct labels: stacked in the empty upper right (no curve reaches there), each joined by a
+  // thin leader to the point on its curve's right flank where it has fallen to 55% of its peak.
+  // Ordered by that point's height, so the leaders do not cross.
+  const anchors = cs.map((c) => {
+    let k = 0; for (let i = 0; i < c.y.length; i++) if (c.y[i] > c.y[k]) k = i;
+    let j = k; while (j < c.y.length - 1 && c.y[j] > 0.55 * c.y[k]) j++;
+    return {c, ax: X(H.x[j]), ay: Y(c.y[j])};
+  }).sort((a, b) => a.ay - b.ay);
+  anchors.forEach((a, n) => {
+    const ly = m.t + 16 + n * 21;
+    const t = el("text", {x: X(96), y: ly, class: "lab", "text-anchor": "start"}, svg);
+    t.textContent = a.c.label;
+    const over = X(96) + t.getComputedTextLength() - (W - m.r);
+    if (over > 0) t.setAttribute("x", X(96) - over);        // narrow screens: keep inside the frame
+    const left = +t.getAttribute("x") - 5;
+    el("line", {x1: a.ax + 2, y1: a.ay - 1, x2: left, y2: ly - 4, stroke: "var(--fg2)", "stroke-width": 0.8,
+                opacity: 0.8}, svg);
+  });
+  // legend chips (identity is never colour alone: labels sit on the curves too)
+  $("h0-legend").innerHTML = cs.map((c) => `<li><svg class="chip" viewBox="0 0 22 10" aria-hidden="true">` +
+    `<line x1="1" x2="21" y1="5" y2="5" stroke="${STROKE[c.cls]}" stroke-width="${WIDTH[c.cls] + 0.5}"` +
+    ` stroke-linecap="round"/></svg>${c.legend}</li>`).join("");
+  // hover: crosshair + cumulative probabilities
+  const cross = el("line", {y1: m.t, y2: Hh - m.b, stroke: "var(--fg2)", "stroke-width": 1, opacity: 0}, svg);
+  const hit = el("rect", {x: m.l, y: m.t, width: W - m.l - m.r, height: Hh - m.t - m.b, fill: "transparent"}, svg);
+  const tip = $("h0-tip");
+  const show = (ev) => {
+    const r = svg.getBoundingClientRect();
+    const px = (ev.clientX - r.left) * (W / r.width);
+    const h = x0 + (px - m.l) / (W - m.l - m.r) * (x1 - x0);
+    if (h < x0 || h > x1) { hide(); return; }
+    const i = Math.round((h - H.x[0]) / H.dx);
+    cross.setAttribute("x1", X(H.x[i])); cross.setAttribute("x2", X(H.x[i])); cross.setAttribute("opacity", 0.6);
+    tip.innerHTML = `<b>H₀ = ${fmt(H.x[i])}</b><br>` + cs.map((c) =>
+      `<span class="k">${c.label}:</span> ${fmt(100 * c.cdf[i], 0)}% below`).join("<br>");
+    tip.classList.add("on");
+    const tw = tip.offsetWidth, bx = box.clientWidth;
+    const left = (ev.clientX - box.getBoundingClientRect().left) + 14;
+    tip.style.left = `${Math.min(left, bx - tw - 4)}px`;
+    tip.style.top = `${m.t}px`;
+  };
+  const hide = () => { tip.classList.remove("on"); cross.setAttribute("opacity", 0); };
+  hit.addEventListener("pointermove", show);
+  hit.addEventListener("pointerdown", show);
+  hit.addEventListener("pointerleave", hide);
+  // numbers
+  const s = setSel.value, v = varSel.value;
+  const S = H.summary[s];
+  const row = (lab, sw, q) => `<dt><span class="sw" style="background:${sw}"></span>${lab}</dt>` +
+    `<dd>${pm({v: q.map, p: q.map_plus_68, m: q.map_minus_68})}</dd>`;
+  let html = `<div class="head">Peak and minimal 68% interval (km/s/Mpc)</div>`;
+  html += row("GW + galaxy velocity", "var(--ink)", S[v]);
+  if (jetBox.checked) html += row("adding the jet", "var(--jet)", S.jet);
+  if (paperBox.checked) {
+    const pv = H.paper[v] ? v : "canonical";
+    html += row("Abbott et al. 2017 samples", "var(--paper)", H.paper[pv]);
+    html += `<dt>published (Nature 551, 85)</dt><dd>${pm({v: 70, p: 12, m: 8}, 0)}</dd>`;
+  }
+  html += `<div class="head">Which band does the event prefer?</div>`;
+  const bp = H.preference[s];
+  html += `<dt>D1 over D3, GW + velocity</dt><dd>${fmt(bp.canonical, 2)} : 1</dd>`;
+  html += `<dt>D1 over D3, with the jet</dt><dd>${fmt(bp.jet, 2)} : 1</dd>`;
+  $("h0-facts").innerHTML = html;
+  $("h0-note").textContent = H.setNote[s] + (v !== "canonical" ? " " + H.variantNote[v] : "") +
+    " Odds near 1 : 1 mean one event cannot pick between the supernova and CMB values.";
+}
+
+// ------------------------------------------------------------------ Virgo
+const V = DATA.virgo;
+function drawVirgo() {
+  const box = $("v-chart");
+  box.querySelectorAll("svg").forEach((n) => n.remove());
+  const W = Math.max(300, box.clientWidth), Hh = 200;
+  const m = {l: 0, r: 16, t: 14, b: 40};
+  const svg = el("svg", {class: "plot", viewBox: `0 0 ${W} ${Hh}`, width: W, height: Hh, role: "img",
+                         "aria-label": "Expected and observed signal-to-noise ratio in each detector"});
+  box.prepend(svg);
+  const names = V.detectors.map((d) => { const t = el("text", {x: 20, y: -99, class: "lab"}, svg); t.textContent = d.name; return t; });
+  m.l = 20 + Math.max(...names.map((t) => t.getComputedTextLength())) + 14;
+  const X = (s) => m.l + s / 32 * (W - m.l - m.r);
+  const rows = V.detectors;
+  const rh = (Hh - m.t - m.b) / rows.length;
+  el("line", {x1: m.l, x2: W - m.r, y1: Hh - m.b, y2: Hh - m.b, stroke: "var(--axis)"}, svg);
+  for (let s = 0; s <= 30; s += 5) {
+    el("line", {x1: X(s), x2: X(s), y1: m.t, y2: Hh - m.b, stroke: "var(--grid)"}, svg);
+    const t = el("text", {x: X(s), y: Hh - m.b + 16, class: "tick", "text-anchor": "middle"}, svg);
+    t.textContent = s;
+  }
+  const xl = el("text", {x: (m.l + W - m.r) / 2, y: Hh - 4, "text-anchor": "middle"}, svg);
+  xl.textContent = "Signal-to-noise ratio";
+  const tip = $("v-tip");
+  rows.forEach((d, i) => {
+    const y = m.t + rh * (i + 0.5);
+    names[i].setAttribute("y", y + 4);
+    el("rect", {x: 4, y: y - 5, width: 10, height: 10, rx: 2, fill: `var(--${d.key.toLowerCase()})`}, svg);
+    el("rect", {x: X(d.expected[0]) - 2, y: y - 7, width: Math.max(4, X(d.expected[1]) - X(d.expected[0]) + 4),
+                height: 14, rx: 4, fill: "var(--range)"}, svg);
+    el("circle", {cx: X(d.observed), cy: y, r: 4.5, fill: `var(--${d.key.toLowerCase()})`, stroke: "var(--panel)",
+                  "stroke-width": 1.5}, svg);
+    const hit = el("rect", {x: 0, y: y - rh / 2, width: W, height: rh, fill: "transparent"}, svg);
+    const show = (ev) => {
+      tip.innerHTML = `<b>${d.name}</b><br><span class="k">found:</span> SNR ${fmt(d.observed)}<br>` +
+        `<span class="k">expected:</span> ${fmt(d.expected[0])}–${fmt(d.expected[1])}<br>` +
+        `<span class="k">|F| at NGC 4993:</span> ${fmt(d.F, 2)}`;
+      tip.classList.add("on");
+      const r = box.getBoundingClientRect();
+      tip.style.left = `${Math.min(ev.clientX - r.left + 14, box.clientWidth - tip.offsetWidth - 4)}px`;
+      tip.style.top = `${Math.max(0, y - 30)}px`;
+    };
+    hit.addEventListener("pointermove", show);
+    hit.addEventListener("pointerdown", show);
+    hit.addEventListener("pointerleave", () => tip.classList.remove("on"));
+  });
+  let html = `<div class="head">Sensitivity |F| at NGC 4993 (sky average ${fmt(V.sky_rms, 2)})</div>`;
+  for (const d of rows) html += `<dt>${d.name}</dt><dd>${fmt(d.F, 2)} · ${fmt(100 * d.worse, 0)}% of sky worse</dd>`;
+  html += `<div class="head">90% sky area (this project's sampling)</div>`;
+  html += `<dt>LIGO alone (H1 + L1)</dt><dd>${V.area_hl ? fmt(V.area_hl, 0) + " deg²" : "—"}</dd>`;
+  html += `<dt>with Virgo</dt><dd>${fmt(V.area_hlv, 0)} deg²</dd>`;
+  html += `<dt>published, with Virgo</dt><dd>28 deg² (PRL)</dd>`;
+  $("v-facts").innerHTML = html;
+}
+
+// ------------------------------------------------------------------ speed of gravity
+const C = DATA.speed;
+const emit = $("emit"), dist = $("dist"), src = $("delay-src");
+for (const [k, d] of Object.entries(C.delays)) src.add(new Option(`${d.label}: ${fmt(d.value, 2)} ± ${fmt(d.error, 2)} s`, k));
+emit.value = 10; dist.value = 26;
+$("dist-meas").textContent = `the papers use 26 Mpc; our 5th percentile is ${fmt(C.d5_ours, 1)} Mpc`;
+function drawSpeed() {
+  const T = +emit.value, Dm = +dist.value, dly = C.delays[src.value];
+  $("emit-out").textContent = `${fmt(T, 1)} s`;
+  $("dist-out").textContent = `${fmt(Dm, 1)} Mpc`;
+  const Dsec = Dm * C.mpc_m / C.c;
+  const up = (dly.value + dly.error) / Dsec, lo = -(T - (dly.value - dly.error)) / Dsec;
+  const K = C.gm_s * Math.log(Dm * 1000 / C.r_min_kpc);
+  const glo = (0 - (dly.value + dly.error)) / K, ghi = (T - (dly.value - dly.error)) / K;
+  $("c-bounds").innerHTML =
+    `<div class="bound"><span class="t">Gravity faster than light by at most</span>` +
+    `<span class="v">${sci(up)}</span><span class="ref">published: +7 × 10⁻¹⁶</span></div>` +
+    (lo > 0
+      ? `<div class="bound"><span class="t">Gravity faster than light by at least</span>` +
+        `<span class="v">${sci(lo)}</span><span class="ref">equal speeds cannot explain the gap</span></div>`
+      : `<div class="bound"><span class="t">Gravity slower than light by at most</span>` +
+        `<span class="v">${sci(lo)}</span>` +
+        `<span class="ref">published: −3 × 10⁻¹⁵</span></div>`) +
+    `<div class="bound"><span class="t">Shapiro delay difference γ<sub>GW</sub> − γ<sub>EM</sub>, at least</span>` +
+    `<span class="v">${sci(glo)}</span><span class="ref">published: −2.6 × 10⁻⁷</span></div>` +
+    `<div class="bound"><span class="t">… and at most</span><span class="v">${sci(ghi)}</span>` +
+    `<span class="ref">published: +1.2 × 10⁻⁶</span></div>`;
+  $("c-note").textContent = lo > 0
+    ? `With the gamma rays emitted within ${fmt(T, 1)} s, equal speeds cannot explain a ${fmt(dly.value, 2)} s gap: the gamma rays would have had to fall behind on the way, so gravity outran light. Real jets need time to break out, which is why the papers allow up to 10 s.`
+    : `Upper bound: the gamma rays left at once, so all ${fmt(dly.value + dly.error, 2)} s is gravity outrunning light. Lower bound: they left ${fmt(T, 1)} s after the merger, so gravity lost ${fmt(T - dly.value + dly.error, 2)} s over ${fmt(Dm, 1)} Mpc. The Shapiro bound compares how the Milky Way's mass (2.5 × 10¹¹ M☉) delays each messenger.`;
+  // timeline
+  const box = $("c-chart");
+  box.querySelectorAll("svg").forEach((n) => n.remove());
+  const W = Math.max(300, box.clientWidth), Hh = 170;
+  const m = {l: 16, r: 16, t: 30, b: 40};
+  const svg = el("svg", {class: "plot", viewBox: `0 0 ${W} ${Hh}`, width: W, height: Hh, role: "img",
+                         "aria-label": "Timeline of the merger, the emission window and the gamma-ray arrival"});
+  box.prepend(svg);
+  const tmax = Math.max(12, T + 2);
+  const X = (t) => m.l + (t + 1) / (tmax + 1) * (W - m.l - m.r);
+  const y = 92;
+  el("rect", {x: X(0), y: y - 16, width: Math.max(1, X(T) - X(0)), height: 32, fill: "var(--band)"}, svg);
+  el("line", {x1: X(-1), x2: X(tmax), y1: y + 24, y2: y + 24, stroke: "var(--axis)"}, svg);
+  for (let t = 0; t <= tmax; t += (tmax > 20 ? 5 : 2)) {
+    el("line", {x1: X(t), x2: X(t), y1: y + 24, y2: y + 28, stroke: "var(--axis)"}, svg);
+    const tt = el("text", {x: X(t), y: y + 41, class: "tick", "text-anchor": "middle"}, svg);
+    tt.textContent = t;
+  }
+  const xl = el("text", {x: (m.l + W - m.r) / 2, y: Hh - 2, "text-anchor": "middle"}, svg);
+  xl.textContent = "Seconds after the merger (arrival at the Earth)";
+  el("line", {x1: X(0), x2: X(0), y1: y - 64, y2: y + 24, stroke: "var(--ink)", "stroke-width": 2}, svg);
+  const a = el("text", {x: X(0) + 5, y: y - 54, "text-anchor": "start", class: "lab"}, svg);
+  a.textContent = "gravitational waves arrive (0 s)";
+  el("rect", {x: X(dly.value - dly.error), y: y - 7, width: Math.max(2, X(dly.value + dly.error) - X(dly.value - dly.error)),
+              height: 14, fill: "var(--paper)", opacity: 0.35}, svg);
+  el("line", {x1: X(dly.value), x2: X(dly.value), y1: y - 40, y2: y + 24, stroke: "var(--paper)", "stroke-width": 2}, svg);
+  const b = el("text", {x: X(dly.value) + 5, y: y - 30, "text-anchor": "start", class: "lab"}, svg);
+  b.textContent = `gamma rays arrive (${fmt(dly.value, 2)} ± ${fmt(dly.error, 2)} s)`;
+  const w = el("text", {x: X(T) - 4, y: y + 4, "text-anchor": "end", class: "band-lab"}, svg);
+  w.textContent = T >= 4 ? `emission window, 0–${fmt(T, 1)} s` : "";
+}
+
+// ------------------------------------------------------------------ table
+(function table() {
+  const cols = H.variants.concat([["jet", "with the jet"]]);
+  let html = "<thead><tr><th>samples</th>" + cols.map(([, l]) => `<th>${l}</th>`).join("") + "</tr></thead><tbody>";
+  for (const [k, lab] of H.sets) {
+    html += `<tr><td>${lab}</td>` + cols.map(([v]) => {
+      const q = H.summary[k][v];
+      return `<td>${fmt(q.map)} +${fmt(q.map_plus_68)}/−${fmt(q.map_minus_68)}<br>` +
+             `<span style="color:var(--muted)">${fmt(q.median)} +${fmt(q.median_plus_68)}/−${fmt(q.median_minus_68)}</span></td>`;
+    }).join("") + "</tr>";
+  }
+  html += `<tr><td>Abbott et al. 2017 samples</td>` + cols.map(([v]) => {
+    const q = H.paper[v];
+    return q ? `<td>${fmt(q.map)} +${fmt(q.map_plus_68)}/−${fmt(q.map_minus_68)}<br><span style="color:var(--muted)">` +
+      `${fmt(q.median)} +${fmt(q.median_plus_68)}/−${fmt(q.median_minus_68)}</span></td>` : "<td>—</td>";
+  }).join("") + "</tr></tbody>";
+  $("h0-table").innerHTML = html;
+})();
+
+const redraw = () => { drawH0(); drawVirgo(); drawSpeed(); };
+for (const n of [setSel, varSel, jetBox, paperBox]) n.addEventListener("change", drawH0);
+for (const n of [emit, dist]) n.addEventListener("input", drawSpeed);
+src.addEventListener("change", drawSpeed);
+let rt = null;
+window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(redraw, 120); });
+window.addEventListener("scroll", () => document.querySelectorAll(".tip.on").forEach((t) => t.classList.remove("on")),
+                        {passive: true});
+redraw();
+})();
+</script>

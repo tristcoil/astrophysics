@@ -1,0 +1,3450 @@
+{
+ "orion": {
+  "spectra": {
+   "MUSE": 643199,
+   "fibres": 8281,
+   "fibres left out": 1184
+  },
+  "MUSE flux scale, 5876 over 6678 against theory": 1.014,
+  "MUSE flux scale, P9 over H alpha against theory": 0.943,
+  "hydrogen in the far red against the gas's velocity": {
+   "velocity": [
+    1.403,
+    4.531,
+    5.99,
+    7.145,
+    8.18,
+    9.188,
+    10.23,
+    11.4,
+    12.89,
+    16.0
+   ],
+   "P9": [
+    0.9311,
+    0.9343,
+    0.9365,
+    0.9376,
+    0.9377,
+    0.9373,
+    0.9374,
+    0.9376,
+    0.937,
+    0.9363
+   ],
+   "P10": [
+    0.8853,
+    0.8827,
+    0.8802,
+    0.8769,
+    0.8742,
+    0.8704,
+    0.8658,
+    0.8616,
+    0.8543,
+    0.839
+   ]
+  },
+  "blur of the N+ map (arcsec, 5%, 50%, 95%)": [
+   0.0,
+   0.44,
+   1.6
+  ],
+  "across the field (2%, 50%, 98%)": {
+   "T[N II]": [
+    7948.0,
+    8882.0,
+    10010.0
+   ],
+   "T[S III]": [
+    7704.0,
+    8203.0,
+    8859.0
+   ],
+   "n[S II]": [
+    618.0,
+    1726.0,
+    7800.0
+   ],
+   "n[Cl III]": [
+    481.7,
+    2207.0,
+    7272.0
+   ],
+   "c": [
+    0.193,
+    0.5435,
+    1.196
+   ],
+   "[O III]/Hb": [
+    0.9803,
+    2.344,
+    3.635
+   ]
+  },
+  "slit of Esteban et al. (2004)": {
+   "MUSE": {
+    "T[N II]": 9853.0,
+    "T[S III]": 8632.0,
+    "n[S II]": 7729.0,
+    "n[Cl III]": 7278.0,
+    "c": 0.9323,
+    "[O III]/Hb": 3.59,
+    "[N II]/Ha": 0.1575,
+    "[S II]/Ha": 0.02246
+   },
+   "fibres": {
+    "T[N II]": 9935.0,
+    "T[O III]": 8526.0,
+    "n[S II]": 8617.0,
+    "c": 0.9779,
+    "[O III]/Hb": 3.612,
+    "[N II]/Ha": 0.1486,
+    "[S II]/Ha": 0.01857
+   },
+   "theirs": {
+    "T[N II]": [
+     10150,
+     350,
+     350
+    ],
+    "T[S III]": [
+     10400,
+     800,
+     1200
+    ],
+    "T[O III]": [
+     8300,
+     40,
+     40
+    ],
+    "T[Ar III]": [
+     8300,
+     400,
+     400
+    ],
+    "T(Balmer)": [
+     7900,
+     600,
+     600
+    ],
+    "n[S II]": [
+     6500,
+     2000,
+     1200
+    ],
+    "n[Cl III]": [
+     9400,
+     1200,
+     700
+    ],
+    "n[Fe III]": [
+     9800,
+     300,
+     300
+    ],
+    "t2": [
+     0.022,
+     0.002,
+     0.002
+    ],
+    "O++ lines excited by collisions": [
+     8.43,
+     0.01,
+     0.01
+    ],
+    "O++ recombination lines": [
+     8.57,
+     0.01,
+     0.01
+    ]
+   },
+   "their raw lines, our sums": {
+    "T[N II]": 9924.0,
+    "T[S III]": 8525.0,
+    "T[O III]": 8381.0,
+    "n[S II]": 6982.0,
+    "n[Cl III]": 6753.0,
+    "c": 0.9481,
+    "[O III]/Hb": 3.793,
+    "[N II]/Ha": 0.1323,
+    "[S II]/Ha": 0.02004
+   },
+   "T[S III] of their lines, their dust law, our atoms": 9523.0,
+   "P10 over P9 against theory: theirs, ours": [
+    0.6733,
+    0.9399
+   ],
+   "our slit moved by 3 arcsec": {
+    "[N II] 6584": [
+     56.26,
+     93.31
+    ],
+    "T[N II]": [
+     9594.0,
+     10070.0
+    ],
+    "[N II] 6584, theirs": 61.59
+   },
+   "P9 over theory: their dust law, ours on their light, ours on MUSE": [
+    0.7734,
+    0.914,
+    0.895
+   ],
+   "maps of Weilbacher et al. (2015)": {
+    "T[N II]": 10650.0,
+    "T[S III]": 9061.0,
+    "c": 0.9642,
+    "n[S II]": 5202.0,
+    "n[Cl III]": 9963.0
+   },
+   "H alpha over H beta as observed: theirs, MUSE, fibres": [
+    4.654,
+    4.617,
+    4.101
+   ],
+   "lines over theirs": {
+    "Orion, fibres": {
+     "[O II] 3727": 1.444,
+     "[S II] 4069": 1.542,
+     "[S II] 4076": 1.835,
+     "Hd": 1.153,
+     "Hg": 1.173,
+     "[O III] 4363": 1.201,
+     "He I 4388": 0.9284,
+     "He I 4471": 1.053,
+     "He I 4922": 1.09,
+     "[O III] 4959": 0.947,
+     "[O III] 5007": 0.9539,
+     "[Cl III] 5518": 0.9083,
+     "[Cl III] 5538": 0.9604,
+     "Si III 5740": 0.7921,
+     "[N II] 5755": 1.22,
+     "He I 5876": 0.9492,
+     "[O I] 6300": 1.273,
+     "[S III] 6312": 0.9096,
+     "[O I] 6364": 1.088,
+     "Si II 6371": 0.9908,
+     "[N II] 6548": 1.021,
+     "Ha": 0.8812,
+     "[N II] 6584": 0.9898,
+     "He I 6678": 0.7588,
+     "[S II] 6716": 0.7982,
+     "[S II] 6731": 0.8265
+    },
+    "Orion, MUSE": {
+     "[O III] 4959": 0.9436,
+     "[O III] 5007": 0.9458,
+     "[Cl III] 5518": 0.9464,
+     "[Cl III] 5538": 0.9784,
+     "Si III 5740": 0.8578,
+     "[N II] 5755": 1.247,
+     "He I 5876": 0.9894,
+     "[O I] 6300": 1.387,
+     "[S III] 6312": 1.031,
+     "[N II] 6548": 1.183,
+     "Ha": 0.992,
+     "C II 6578": 1.02,
+     "[N II] 6584": 1.181,
+     "He I 6678": 0.9375,
+     "[S II] 6716": 1.1,
+     "[S II] 6731": 1.119,
+     "P10": 1.342,
+     "[S III] 9069": 0.9629,
+     "P9": 0.9613
+    }
+   },
+   "summary": {
+    "Orion, fibres": {
+     "lines": 26,
+     "median": 0.9903,
+     "16%": 0.8812,
+     "84%": 1.22
+    },
+    "Orion, MUSE": {
+     "lines": 19,
+     "median": 0.992,
+     "16%": 0.9455,
+     "84%": 1.191
+    }
+   }
+  },
+  "our maps over the published ones": {
+   "T[N II]": [
+    0.9164,
+    0.8052,
+    0.9725
+   ],
+   "T[S III]": [
+    0.9646,
+    0.9208,
+    0.9977
+   ],
+   "n[S II]": [
+    1.406,
+    1.254,
+    1.546
+   ],
+   "n[Cl III]": [
+    0.4852,
+    0.1577,
+    1.116
+   ],
+   "c, difference": [
+    -0.002374,
+    -0.0471,
+    0.04401
+   ],
+   "lines, bright half": {
+    "Hb": [
+     1.011,
+     0.9965,
+     1.027
+    ],
+    "Ha": [
+     1.004,
+     0.9881,
+     1.021
+    ],
+    "[N II] 6584": [
+     1.017,
+     1.001,
+     1.033
+    ],
+    "[S III] 6312": [
+     0.9971,
+     0.9468,
+     1.038
+    ],
+    "[S II] 6716": [
+     1.003,
+     0.9712,
+     1.035
+    ],
+    "[S III] 9069": [
+     0.9968,
+     0.9628,
+     1.031
+    ],
+    "P9": [
+     1.002,
+     0.9621,
+     1.04
+    ]
+   },
+   "lines, faint half": {
+    "Hb": [
+     1.006,
+     0.989,
+     1.022
+    ],
+    "Ha": [
+     1.007,
+     0.9908,
+     1.023
+    ],
+    "[N II] 6584": [
+     1.013,
+     0.997,
+     1.03
+    ],
+    "[S III] 6312": [
+     0.9031,
+     0.7704,
+     0.9922
+    ],
+    "[S II] 6716": [
+     0.9918,
+     0.9535,
+     1.028
+    ],
+    "[S III] 9069": [
+     0.9926,
+     0.957,
+     1.029
+    ],
+    "P9": [
+     0.9747,
+     0.9092,
+     1.034
+    ]
+   },
+   "5755 against theirs": {
+    "signal-to-noise": [
+     1.606,
+     3.484,
+     5.35,
+     8.568,
+     13.54,
+     25.36
+    ],
+    "ratio": [
+     0.3931,
+     0.6609,
+     0.768,
+     0.835,
+     0.883,
+     0.9333
+    ]
+   }
+  },
+  "5755, plain sum of light over our fit": {
+   "boxes": 48,
+   "sum over fit": [
+    0.9918,
+    0.9888,
+    0.9983
+   ],
+   "faintest third": 0.9956,
+   "brightest third": 0.9899
+  },
+  "MUSE over fibres": {
+   "fibres": 5822,
+   "lines": {
+    "Hb": [
+     1.927,
+     1.749,
+     2.1
+    ],
+    "[O III] 4959": [
+     1.92,
+     1.744,
+     2.097
+    ],
+    "[O III] 5007": [
+     1.915,
+     1.745,
+     2.091
+    ],
+    "[Cl III] 5518": [
+     1.938,
+     1.365,
+     2.708
+    ],
+    "[Cl III] 5538": [
+     2.024,
+     1.411,
+     2.735
+    ],
+    "[N II] 5755": [
+     2.046,
+     1.579,
+     2.592
+    ],
+    "He I 5876": [
+     2.034,
+     1.844,
+     2.236
+    ],
+    "[S III] 6312": [
+     2.063,
+     1.776,
+     2.375
+    ],
+    "[N II] 6548": [
+     2.243,
+     1.974,
+     2.532
+    ],
+    "Ha": [
+     2.207,
+     2.003,
+     2.426
+    ],
+    "[N II] 6584": [
+     2.267,
+     2.021,
+     2.526
+    ],
+    "He I 6678": [
+     2.366,
+     2.091,
+     2.645
+    ],
+    "[S II] 6716": [
+     2.46,
+     2.189,
+     2.748
+    ],
+    "[S II] 6731": [
+     2.465,
+     2.185,
+     2.751
+    ]
+   },
+   "over H beta": {
+    "[O III] 4959": [
+     0.997,
+     0.9726,
+     1.024
+    ],
+    "[O III] 5007": [
+     0.9959,
+     0.968,
+     1.026
+    ],
+    "[Cl III] 5518": [
+     0.9958,
+     0.7324,
+     1.359
+    ],
+    "[Cl III] 5538": [
+     1.035,
+     0.764,
+     1.372
+    ],
+    "[N II] 5755": [
+     1.052,
+     0.8409,
+     1.31
+    ],
+    "He I 5876": [
+     1.054,
+     1.007,
+     1.11
+    ],
+    "[S III] 6312": [
+     1.063,
+     0.9643,
+     1.174
+    ],
+    "[N II] 6548": [
+     1.169,
+     1.068,
+     1.265
+    ],
+    "Ha": [
+     1.152,
+     1.089,
+     1.212
+    ],
+    "[N II] 6584": [
+     1.179,
+     1.1,
+     1.262
+    ],
+    "He I 6678": [
+     1.223,
+     1.131,
+     1.32
+    ],
+    "[S II] 6716": [
+     1.274,
+     1.181,
+     1.383
+    ],
+    "[S II] 6731": [
+     1.278,
+     1.183,
+     1.384
+    ]
+   }
+  },
+  "stars against Gaia": {
+   "stars": 12,
+   "median offset": [
+    0.109,
+    -0.4315
+   ],
+   "scatter": [
+    0.6081,
+    0.6486
+   ],
+   "largest correction": 16.65
+  },
+  "whole nebula, MUSE": {
+   "T[N II]": 9249.0,
+   "T[S III]": 8379.0,
+   "n[S II]": 2355.0,
+   "n[Cl III]": 3316.0,
+   "c": 0.5835,
+   "[O III]/Hb": 2.645,
+   "[N II]/Ha": 0.192,
+   "[S II]/Ha": 0.04
+  },
+  "whole nebula, fibres": {
+   "T[N II]": 9134.0,
+   "T[O III]": 8475.0,
+   "n[S II]": 2451.0,
+   "c": 0.6263,
+   "[O III]/Hb": 2.772,
+   "[N II]/Ha": 0.1836,
+   "[S II]/Ha": 0.03434
+  },
+  "rings": {
+   "edges": [
+    0.0,
+    15.0,
+    30.0,
+    45.0,
+    60.0,
+    80.0,
+    100.0,
+    130.0,
+    170.0
+   ],
+   "T[N II]": [
+    9804.0,
+    9802.0,
+    9598.0,
+    9424.0,
+    9310.0,
+    9131.0,
+    8949.0,
+    8710.0
+   ],
+   "T[N II], n[Cl III]": [
+    9770.0,
+    9790.0,
+    9566.0,
+    9393.0,
+    9293.0,
+    9101.0,
+    8941.0,
+    8683.0
+   ],
+   "T[S III]": [
+    8591.0,
+    8512.0,
+    8484.0,
+    8491.0,
+    8378.0,
+    8283.0,
+    8259.0,
+    8117.0
+   ],
+   "n[S II]": [
+    6390.0,
+    6014.0,
+    4987.0,
+    4430.0,
+    3397.0,
+    2718.0,
+    2035.0,
+    1378.0
+   ],
+   "n[Cl III]": [
+    6881.0,
+    6573.0,
+    5767.0,
+    4699.0,
+    3596.0,
+    3038.0,
+    2407.0,
+    1658.0
+   ],
+   "c": [
+    0.777,
+    0.7945,
+    0.7572,
+    0.687,
+    0.6302,
+    0.6335,
+    0.6092,
+    0.4344
+   ],
+   "[O III]/Hb": [
+    3.605,
+    3.597,
+    3.439,
+    3.12,
+    3.019,
+    2.819,
+    2.39,
+    2.022
+   ],
+   "T[O III], fibres": [
+    8479.0,
+    8285.0,
+    8200.0,
+    8234.0,
+    8159.0,
+    8091.0,
+    8166.0,
+    8303.0
+   ]
+  },
+  "T[N II] against log density": 0.6862,
+  "evaporating discs": {
+   "tested": 76,
+   "hotter than 95% of random places": 40,
+   "expected by chance": 3.8,
+   "hidden by stars or outside": 27,
+   "discs without a visible star": {
+    "tested": 70,
+    "hotter than 95% of random places": 37
+   },
+   "stars without a disc": {
+    "tested": 13,
+    "hotter than 95% of random places": 1
+   },
+   "zones": {
+    "0-25 arcsec": {
+     "discs": 16,
+     "hotter than 95% of random places": 15
+    },
+    "25-50 arcsec": {
+     "discs": 19,
+     "hotter than 95% of random places": 9
+    },
+    "50-80 arcsec": {
+     "discs": 19,
+     "hotter than 95% of random places": 7
+    },
+    "80-120 arcsec": {
+     "discs": 22,
+     "hotter than 95% of random places": 9
+    }
+   },
+   "places": {
+    "161-328": {
+     "distance": 7.669,
+     "T": 14580.0,
+     "above surroundings": 4335.0,
+     "random places": 55,
+     "share of them higher": 0.0
+    },
+    "158-323": {
+     "distance": 9.505,
+     "T": 34490.0,
+     "above surroundings": 24150.0,
+     "random places": 76,
+     "share of them higher": 0.0
+    },
+    "158-326": {
+     "distance": 10.14,
+     "T": 19180.0,
+     "above surroundings": 8940.0,
+     "random places": 124,
+     "share of them higher": 0.0
+    },
+    "158-327": {
+     "distance": 10.72,
+     "T": 19200.0,
+     "above surroundings": 8937.0,
+     "random places": 200,
+     "share of them higher": 0.0
+    },
+    "170-337": {
+     "distance": 16.19,
+     "T": 36510.0,
+     "above surroundings": 26870.0,
+     "random places": 227,
+     "share of them higher": 0.0
+    },
+    "176-325": {
+     "distance": 16.34,
+     "T": 36110.0,
+     "above surroundings": 26600.0,
+     "random places": 223,
+     "share of them higher": 0.0
+    },
+    "169-338": {
+     "distance": 16.42,
+     "T": 12630.0,
+     "above surroundings": 2979.0,
+     "random places": 192,
+     "share of them higher": 0.0
+    },
+    "154-324": {
+     "distance": 16.64,
+     "T": 12660.0,
+     "above surroundings": 2538.0,
+     "random places": 207,
+     "share of them higher": 0.0
+    },
+    "159-338": {
+     "distance": 17.28,
+     "T": 15550.0,
+     "above surroundings": 5564.0,
+     "random places": 199,
+     "share of them higher": 0.0
+    },
+    "171-340": {
+     "distance": 18.96,
+     "T": 12890.0,
+     "above surroundings": 3237.0,
+     "random places": 275,
+     "share of them higher": 0.0
+    },
+    "152-319": {
+     "distance": 19.34,
+     "T": 11920.0,
+     "above surroundings": 1819.0,
+     "random places": 294,
+     "share of them higher": 0.03741
+    },
+    "155-338": {
+     "distance": 20.37,
+     "T": 15250.0,
+     "above surroundings": 5094.0,
+     "random places": 320,
+     "share of them higher": 0.0
+    },
+    "173-341": {
+     "distance": 22.5,
+     "T": 15640.0,
+     "above surroundings": 5935.0,
+     "random places": 318,
+     "share of them higher": 0.0
+    },
+    "174-305": {
+     "distance": 22.5,
+     "T": 10110.0,
+     "above surroundings": 450.8,
+     "random places": 311,
+     "share of them higher": 0.4212
+    },
+    "149-329": {
+     "distance": 23.92,
+     "T": 11510.0,
+     "above surroundings": 1286.0,
+     "random places": 375,
+     "share of them higher": 0.03733
+    },
+    "180-331": {
+     "distance": 24.7,
+     "T": 28680.0,
+     "above surroundings": 19200.0,
+     "random places": 409,
+     "share of them higher": 0.0
+    },
+    "177-341W": {
+     "distance": 25.46,
+     "T": 35760.0,
+     "above surroundings": 26240.0,
+     "random places": 404,
+     "share of them higher": 0.0
+    },
+    "147-323": {
+     "distance": 26.0,
+     "T": 11210.0,
+     "above surroundings": 1096.0,
+     "random places": 417,
+     "share of them higher": 0.07434
+    },
+    "148-305": {
+     "distance": 30.7,
+     "T": 11170.0,
+     "above surroundings": 1151.0,
+     "random places": 468,
+     "share of them higher": 0.02991
+    },
+    "178-258": {
+     "distance": 32.16,
+     "T": 10210.0,
+     "above surroundings": 815.8,
+     "random places": 416,
+     "share of them higher": 0.04567
+    },
+    "166-250": {
+     "distance": 32.56,
+     "T": 12640.0,
+     "above surroundings": 2816.0,
+     "random places": 407,
+     "share of them higher": 0.0
+    },
+    "175-251": {
+     "distance": 34.98,
+     "T": 10020.0,
+     "above surroundings": 347.5,
+     "random places": 421,
+     "share of them higher": 0.5178
+    },
+    "170-249": {
+     "distance": 35.19,
+     "T": 18950.0,
+     "above surroundings": 9268.0,
+     "random places": 424,
+     "share of them higher": 0.0
+    },
+    "176-252": {
+     "distance": 35.82,
+     "T": 9783.0,
+     "above surroundings": 180.3,
+     "random places": 422,
+     "share of them higher": 0.7512
+    },
+    "175-355": {
+     "distance": 36.0,
+     "T": 9727.0,
+     "above surroundings": 259.3,
+     "random places": 428,
+     "share of them higher": 0.6706
+    },
+    "189-329": {
+     "distance": 36.4,
+     "T": 10420.0,
+     "above surroundings": 1084.0,
+     "random places": 415,
+     "share of them higher": 0.05301
+    },
+    "179-354": {
+     "distance": 37.86,
+     "T": 9721.0,
+     "above surroundings": 371.7,
+     "random places": 462,
+     "share of them higher": 0.5087
+    },
+    "139-320": {
+     "distance": 38.1,
+     "T": 10640.0,
+     "above surroundings": 998.0,
+     "random places": 454,
+     "share of them higher": 0.0859
+    },
+    "142-301": {
+     "distance": 41.0,
+     "T": 19380.0,
+     "above surroundings": 9578.0,
+     "random places": 503,
+     "share of them higher": 0.0
+    },
+    "166-406": {
+     "distance": 43.13,
+     "T": 10060.0,
+     "above surroundings": 424.6,
+     "random places": 522,
+     "share of them higher": 0.4598
+    },
+    "181-247": {
+     "distance": 43.16,
+     "T": 10610.0,
+     "above surroundings": 1077.0,
+     "random places": 517,
+     "share of them higher": 0.05222
+    },
+    "154-240": {
+     "distance": 45.95,
+     "T": 12620.0,
+     "above surroundings": 3159.0,
+     "random places": 500,
+     "share of them higher": 0.0
+    },
+    "165-235": {
+     "distance": 47.7,
+     "T": 11170.0,
+     "above surroundings": 1720.0,
+     "random places": 490,
+     "share of them higher": 0.01224
+    },
+    "168-235": {
+     "distance": 48.48,
+     "T": 9861.0,
+     "above surroundings": 369.4,
+     "random places": 503,
+     "share of them higher": 0.4334
+    },
+    "173-236": {
+     "distance": 48.89,
+     "T": 15680.0,
+     "above surroundings": 6227.0,
+     "random places": 491,
+     "share of them higher": 0.0
+    },
+    "190-251": {
+     "distance": 50.04,
+     "T": 9529.0,
+     "above surroundings": 173.8,
+     "random places": 513,
+     "share of them higher": 0.7641
+    },
+    "174-414": {
+     "distance": 52.81,
+     "T": 9899.0,
+     "above surroundings": 563.2,
+     "random places": 525,
+     "share of them higher": 0.1619
+    },
+    "159-418": {
+     "distance": 55.64,
+     "T": 11380.0,
+     "above surroundings": 1446.0,
+     "random places": 524,
+     "share of them higher": 0.0
+    },
+    "133-353": {
+     "distance": 56.03,
+     "T": 10640.0,
+     "above surroundings": 927.5,
+     "random places": 526,
+     "share of them higher": 0.0
+    },
+    "150-231": {
+     "distance": 56.12,
+     "T": 9804.0,
+     "above surroundings": 401.9,
+     "random places": 511,
+     "share of them higher": 0.3542
+    },
+    "182-413": {
+     "distance": 56.98,
+     "T": 13010.0,
+     "above surroundings": 3718.0,
+     "random places": 518,
+     "share of them higher": 0.0
+    },
+    "154-225": {
+     "distance": 59.77,
+     "T": 9948.0,
+     "above surroundings": 488.9,
+     "random places": 541,
+     "share of them higher": 0.1885
+    },
+    "163-222": {
+     "distance": 61.45,
+     "T": 10040.0,
+     "above surroundings": 544.9,
+     "random places": 525,
+     "share of them higher": 0.1486
+    },
+    "131-247": {
+     "distance": 61.58,
+     "T": 11960.0,
+     "above surroundings": 2368.0,
+     "random places": 522,
+     "share of them higher": 0.0
+    },
+    "183-419": {
+     "distance": 62.43,
+     "T": 10490.0,
+     "above surroundings": 1159.0,
+     "random places": 532,
+     "share of them higher": 0.0
+    },
+    "184-427": {
+     "distance": 69.94,
+     "T": 10450.0,
+     "above surroundings": 1159.0,
+     "random places": 548,
+     "share of them higher": 0.005474
+    },
+    "119-340": {
+     "distance": 70.24,
+     "T": 9901.0,
+     "above surroundings": 536.9,
+     "random places": 533,
+     "share of them higher": 0.1088
+    },
+    "171-434": {
+     "distance": 72.15,
+     "T": 9666.0,
+     "above surroundings": 332.0,
+     "random places": 528,
+     "share of them higher": 0.411
+    },
+    "163-210": {
+     "distance": 72.46,
+     "T": 9899.0,
+     "above surroundings": 442.1,
+     "random places": 531,
+     "share of them higher": 0.194
+    },
+    "212-260": {
+     "distance": 75.04,
+     "T": 9422.0,
+     "above surroundings": 382.1,
+     "random places": 534,
+     "share of them higher": 0.2622
+    },
+    "215-317": {
+     "distance": 75.36,
+     "T": 9329.0,
+     "above surroundings": 285.8,
+     "random places": 517,
+     "share of them higher": 0.5513
+    },
+    "117-352": {
+     "distance": 76.34,
+     "T": 13960.0,
+     "above surroundings": 4596.0,
+     "random places": 530,
+     "share of them higher": 0.0
+    },
+    "202-228": {
+     "distance": 77.5,
+     "T": 9456.0,
+     "above surroundings": 222.9,
+     "random places": 503,
+     "share of them higher": 0.7237
+    },
+    "212-400": {
+     "distance": 79.85,
+     "T": 9433.0,
+     "above surroundings": 295.3,
+     "random places": 496,
+     "share of them higher": 0.4395
+    },
+    "183-439": {
+     "distance": 80.69,
+     "T": 9636.0,
+     "above surroundings": 369.6,
+     "random places": 504,
+     "share of them higher": 0.3452
+    },
+    "178-441": {
+     "distance": 80.74,
+     "T": 9673.0,
+     "above surroundings": 354.8,
+     "random places": 512,
+     "share of them higher": 0.3496
+    },
+    "218-339": {
+     "distance": 80.88,
+     "T": 9730.0,
+     "above surroundings": 620.5,
+     "random places": 509,
+     "share of them higher": 0.0609
+    },
+    "218-306": {
+     "distance": 81.96,
+     "T": 9185.0,
+     "above surroundings": 120.7,
+     "random places": 512,
+     "share of them higher": 0.8145
+    },
+    "109-327": {
+     "distance": 82.38,
+     "T": 10880.0,
+     "above surroundings": 1506.0,
+     "random places": 534,
+     "share of them higher": 0.0
+    },
+    "177-444": {
+     "distance": 83.08,
+     "T": 9646.0,
+     "above surroundings": 355.5,
+     "random places": 527,
+     "share of them higher": 0.3321
+    },
+    "205-421": {
+     "distance": 84.02,
+     "T": 9466.0,
+     "above surroundings": 534.2,
+     "random places": 524,
+     "share of them higher": 0.08588
+    },
+    "146-201": {
+     "distance": 86.46,
+     "T": 9959.0,
+     "above surroundings": 594.4,
+     "random places": 551,
+     "share of them higher": 0.02178
+    },
+    "210-225": {
+     "distance": 89.33,
+     "T": 9689.0,
+     "above surroundings": 596.5,
+     "random places": 560,
+     "share of them higher": 0.0125
+    },
+    "109-246": {
+     "distance": 90.76,
+     "T": 9794.0,
+     "above surroundings": 692.2,
+     "random places": 554,
+     "share of them higher": 0.01083
+    },
+    "117-421": {
+     "distance": 92.76,
+     "T": 9443.0,
+     "above surroundings": 381.9,
+     "random places": 561,
+     "share of them higher": 0.2602
+    },
+    "177-454": {
+     "distance": 93.02,
+     "T": 9683.0,
+     "above surroundings": 523.0,
+     "random places": 555,
+     "share of them higher": 0.07027
+    },
+    "102-322": {
+     "distance": 93.51,
+     "T": 9132.0,
+     "above surroundings": 197.9,
+     "random places": 560,
+     "share of them higher": 0.6054
+    },
+    "121-434": {
+     "distance": 96.12,
+     "T": 9877.0,
+     "above surroundings": 662.6,
+     "random places": 558,
+     "share of them higher": 0.02151
+    },
+    "150-147": {
+     "distance": 97.98,
+     "T": 9485.0,
+     "above surroundings": 282.0,
+     "random places": 561,
+     "share of them higher": 0.3922
+    },
+    "198-448": {
+     "distance": 98.85,
+     "T": 9804.0,
+     "above surroundings": 743.0,
+     "random places": 531,
+     "share of them higher": 0.0
+    },
+    "099-339": {
+     "distance": 99.43,
+     "T": 9660.0,
+     "above surroundings": 669.5,
+     "random places": 553,
+     "share of them higher": 0.01808
+    },
+    "221-433": {
+     "distance": 109.3,
+     "T": 9358.0,
+     "above surroundings": 426.6,
+     "random places": 550,
+     "share of them higher": 0.07455
+    },
+    "162-133": {
+     "distance": 110.6,
+     "T": 9441.0,
+     "above surroundings": 352.7,
+     "random places": 541,
+     "share of them higher": 0.1922
+    },
+    "209-151": {
+     "distance": 113.1,
+     "T": 9332.0,
+     "above surroundings": 369.4,
+     "random places": 569,
+     "share of them higher": 0.246
+    },
+    "240-314": {
+     "distance": 113.2,
+     "T": 9467.0,
+     "above surroundings": 670.7,
+     "random places": 558,
+     "share of them higher": 0.008961
+    },
+    "203-504": {
+     "distance": 116.0,
+     "T": 11330.0,
+     "above surroundings": 2268.0,
+     "random places": 566,
+     "share of them higher": 0.0
+    },
+    "154-309": {
+     "distance": 21.04,
+     "T": 13570.0,
+     "above surroundings": 3317.0,
+     "random places": 339,
+     "share of them higher": 0.0177
+    },
+    "140-352": {
+     "distance": 46.84,
+     "T": 12950.0,
+     "above surroundings": 2867.0,
+     "random places": 509,
+     "share of them higher": 0.0
+    }
+   }
+  },
+  "their own light": {
+   "168-326": {
+    "distance": 6.265,
+    "ratio": 0.8656,
+    "measured": true,
+    "density": 2914000.0,
+    "low": 2557000.0,
+    "high": 3328000.0,
+    "density at 8,000 and 10,000 K": [
+     4361000.0,
+     2164000.0
+    ],
+    "width": 0.9,
+    "5755 over its error": 55.34,
+    "nebula's density": 5171.0,
+    "nebula's ratio": 0.01656
+   },
+   "161-324": {
+    "distance": 6.379,
+    "ratio": 0.3461,
+    "measured": false,
+    "density": 1028000.0,
+    "low": 1028000.0,
+    "high": null,
+    "density at 8,000 and 10,000 K": [
+     1470000.0,
+     779800.0
+    ],
+    "width": 0.8,
+    "5755 over its error": 19.01,
+    "nebula's density": 9748.0,
+    "nebula's ratio": 0.02194
+   },
+   "168-328": {
+    "distance": 6.943,
+    "ratio": 0.2671,
+    "measured": false,
+    "density": 773900.0,
+    "low": 773900.0,
+    "high": null,
+    "density at 8,000 and 10,000 K": [
+     1102000.0,
+     587300.0
+    ],
+    "width": 0.8,
+    "5755 over its error": 14.53,
+    "nebula's density": 5365.0,
+    "nebula's ratio": 0.01676
+   },
+   "163-317": {
+    "distance": 7.026,
+    "ratio": 0.258,
+    "measured": false,
+    "density": 744900.0,
+    "low": 744900.0,
+    "high": null,
+    "density at 8,000 and 10,000 K": [
+     1060000.0,
+     565200.0
+    ],
+    "width": 0.9,
+    "5755 over its error": 32.15,
+    "nebula's density": 6497.0,
+    "nebula's ratio": 0.01706
+   },
+   "167-317": {
+    "distance": 7.601,
+    "ratio": 0.6393,
+    "measured": true,
+    "density": 2043000.0,
+    "low": 1719000.0,
+    "high": 2436000.0,
+    "density at 8,000 and 10,000 K": [
+     2989000.0,
+     1534000.0
+    ],
+    "width": 0.9,
+    "5755 over its error": 108.2,
+    "nebula's density": 5327.0,
+    "nebula's ratio": 0.01572
+   },
+   "158-323": {
+    "distance": 9.505,
+    "ratio": 0.7003,
+    "measured": true,
+    "density": 2270000.0,
+    "low": 1552000.0,
+    "high": 3375000.0,
+    "density at 8,000 and 10,000 K": [
+     3340000.0,
+     1700000.0
+    ],
+    "width": 0.8,
+    "5755 over its error": 52.83,
+    "nebula's density": 9569.0,
+    "nebula's ratio": 0.02168
+   },
+   "158-326": {
+    "distance": 10.14,
+    "ratio": 0.124,
+    "measured": true,
+    "density": 332000.0,
+    "low": 243500.0,
+    "high": 449900.0,
+    "density at 8,000 and 10,000 K": [
+     474900.0,
+     249000.0
+    ],
+    "width": 0.8,
+    "5755 over its error": 11.28,
+    "nebula's density": 9887.0,
+    "nebula's ratio": 0.02317
+   },
+   "158-327": {
+    "distance": 10.72,
+    "ratio": 0.06366,
+    "measured": false,
+    "density": 152900.0,
+    "low": 152900.0,
+    "high": null,
+    "density at 8,000 and 10,000 K": [
+     224800.0,
+     110600.0
+    ],
+    "width": 1.1,
+    "5755 over its error": 12.37,
+    "nebula's density": 10020.0,
+    "nebula's ratio": 0.02304
+   },
+   "170-337": {
+    "distance": 16.19,
+    "ratio": 0.1965,
+    "measured": true,
+    "density": 552800.0,
+    "low": 502600.0,
+    "high": 608000.0,
+    "density at 8,000 and 10,000 K": [
+     786500.0,
+     418600.0
+    ],
+    "width": 0.9,
+    "5755 over its error": 78.65,
+    "nebula's density": 5135.0,
+    "nebula's ratio": 0.01651
+   },
+   "176-325": {
+    "distance": 16.34,
+    "ratio": 0.241,
+    "measured": true,
+    "density": 691300.0,
+    "low": 614000.0,
+    "high": 778400.0,
+    "density at 8,000 and 10,000 K": [
+     983800.0,
+     524400.0
+    ],
+    "width": 0.9,
+    "5755 over its error": 58.62,
+    "nebula's density": 3804.0,
+    "nebula's ratio": 0.01545
+   },
+   "159-338": {
+    "distance": 17.28,
+    "ratio": 0.09344,
+    "measured": false,
+    "density": 240900.0,
+    "low": 240900.0,
+    "high": null,
+    "density at 8,000 and 10,000 K": [
+     347400.0,
+     178700.0
+    ],
+    "width": 0.8,
+    "5755 over its error": 12.97,
+    "nebula's density": 8029.0,
+    "nebula's ratio": 0.01849
+   },
+   "155-338": {
+    "distance": 20.37,
+    "ratio": 0.1078,
+    "measured": true,
+    "density": 283700.0,
+    "low": 220400.0,
+    "high": 363100.0,
+    "density at 8,000 and 10,000 K": [
+     407100.0,
+     211700.0
+    ],
+    "width": 0.9,
+    "5755 over its error": 24.51,
+    "nebula's density": 9419.0,
+    "nebula's ratio": 0.01983
+   },
+   "180-331": {
+    "distance": 24.7,
+    "ratio": 0.1361,
+    "measured": true,
+    "density": 368700.0,
+    "low": 350300.0,
+    "high": 388000.0,
+    "density at 8,000 and 10,000 K": [
+     526400.0,
+     277300.0
+    ],
+    "width": 0.8,
+    "5755 over its error": 50.03,
+    "nebula's density": 3153.0,
+    "nebula's ratio": 0.01414
+   },
+   "177-341W": {
+    "distance": 25.46,
+    "ratio": 0.1421,
+    "measured": true,
+    "density": 386800.0,
+    "low": 374400.0,
+    "high": 399600.0,
+    "density at 8,000 and 10,000 K": [
+     551900.0,
+     291200.0
+    ],
+    "width": 1.0,
+    "5755 over its error": 72.85,
+    "nebula's density": 3647.0,
+    "nebula's ratio": 0.01516
+   },
+   "159-350": {
+    "distance": 28.41,
+    "ratio": 0.1652,
+    "measured": true,
+    "density": 457000.0,
+    "low": 399300.0,
+    "high": 522800.0,
+    "density at 8,000 and 10,000 K": [
+     650800.0,
+     345200.0
+    ],
+    "width": 0.9,
+    "5755 over its error": 41.96,
+    "nebula's density": 7681.0,
+    "nebula's ratio": 0.01813
+   },
+   "160-353": {
+    "distance": 30.86,
+    "ratio": 0.1131,
+    "measured": true,
+    "density": 299500.0,
+    "low": 209500.0,
+    "high": 424000.0,
+    "density at 8,000 and 10,000 K": [
+     429400.0,
+     224000.0
+    ],
+    "width": 0.8,
+    "5755 over its error": 20.52,
+    "nebula's density": 7786.0,
+    "nebula's ratio": 0.01808
+   },
+   "166-250": {
+    "distance": 32.56,
+    "ratio": 0.03893,
+    "measured": false,
+    "density": 80580.0,
+    "low": 80580.0,
+    "high": null,
+    "density at 8,000 and 10,000 K": [
+     124500.0,
+     54510.0
+    ],
+    "width": 1.1,
+    "5755 over its error": 8.04,
+    "nebula's density": 5134.0,
+    "nebula's ratio": 0.01697
+   },
+   "170-249": {
+    "distance": 35.19,
+    "ratio": 0.09382,
+    "measured": true,
+    "density": 242000.0,
+    "low": 215700.0,
+    "high": 271200.0,
+    "density at 8,000 and 10,000 K": [
+     348900.0,
+     179600.0
+    ],
+    "width": 0.9,
+    "5755 over its error": 67.75,
+    "nebula's density": 4848.0,
+    "nebula's ratio": 0.01602
+   },
+   "189-329": {
+    "distance": 36.4,
+    "ratio": 0.02549,
+    "measured": false,
+    "density": 41520.0,
+    "low": 41520.0,
+    "high": null,
+    "density at 8,000 and 10,000 K": [
+     70460.0,
+     24170.0
+    ],
+    "width": 1.0,
+    "5755 over its error": 8.269,
+    "nebula's density": 2894.0,
+    "nebula's ratio": 0.01448
+   },
+   "142-301": {
+    "distance": 41.0,
+    "ratio": 0.09403,
+    "measured": true,
+    "density": 242600.0,
+    "low": 229300.0,
+    "high": 256600.0,
+    "density at 8,000 and 10,000 K": [
+     349800.0,
+     180000.0
+    ],
+    "width": 1.1,
+    "5755 over its error": 63.23,
+    "nebula's density": 6105.0,
+    "nebula's ratio": 0.01687
+   },
+   "154-240": {
+    "distance": 45.95,
+    "ratio": 0.05561,
+    "measured": true,
+    "density": 129300.0,
+    "low": 115100.0,
+    "high": 144900.0,
+    "density at 8,000 and 10,000 K": [
+     192000.0,
+     92300.0
+    ],
+    "width": 1.0,
+    "5755 over its error": 24.37,
+    "nebula's density": 4132.0,
+    "nebula's ratio": 0.01488
+   },
+   "191-350": {
+    "distance": 47.04,
+    "ratio": 0.04292,
+    "measured": true,
+    "density": 92180.0,
+    "low": 81190.0,
+    "high": 104200.0,
+    "density at 8,000 and 10,000 K": [
+     140500.0,
+     63540.0
+    ],
+    "width": 0.8,
+    "5755 over its error": 19.14,
+    "nebula's density": 2777.0,
+    "nebula's ratio": 0.01336
+   },
+   "165-235": {
+    "distance": 47.7,
+    "ratio": 0.04422,
+    "measured": true,
+    "density": 95970.0,
+    "low": 67330.0,
+    "high": 133000.0,
+    "density at 8,000 and 10,000 K": [
+     145800.0,
+     66460.0
+    ],
+    "width": 1.1,
+    "5755 over its error": 9.723,
+    "nebula's density": 4727.0,
+    "nebula's ratio": 0.01488
+   },
+   "173-236": {
+    "distance": 48.89,
+    "ratio": 0.09193,
+    "measured": true,
+    "density": 236400.0,
+    "low": 213000.0,
+    "high": 262100.0,
+    "density at 8,000 and 10,000 K": [
+     341100.0,
+     175200.0
+    ],
+    "width": 1.0,
+    "5755 over its error": 34.73,
+    "nebula's density": 4472.0,
+    "nebula's ratio": 0.01514
+   },
+   "182-413": {
+    "distance": 56.98,
+    "ratio": 0.0495,
+    "measured": true,
+    "density": 111400.0,
+    "low": 93430.0,
+    "high": 131900.0,
+    "density at 8,000 and 10,000 K": [
+     167100.0,
+     78440.0
+    ],
+    "width": 1.1,
+    "5755 over its error": 21.85,
+    "nebula's density": 3410.0,
+    "nebula's ratio": 0.01355
+   },
+   "117-352": {
+    "distance": 76.34,
+    "ratio": 0.04447,
+    "measured": true,
+    "density": 96700.0,
+    "low": 88060.0,
+    "high": 106000.0,
+    "density at 8,000 and 10,000 K": [
+     146800.0,
+     67020.0
+    ],
+    "width": 0.8,
+    "5755 over its error": 27.63,
+    "nebula's density": 3882.0,
+    "nebula's ratio": 0.01374
+   },
+   "197-427": {
+    "distance": 79.6,
+    "ratio": 0.03244,
+    "measured": true,
+    "density": 61700.0,
+    "low": 51890.0,
+    "high": 72650.0,
+    "density at 8,000 and 10,000 K": [
+     98330.0,
+     39850.0
+    ],
+    "width": 1.2,
+    "5755 over its error": 16.56,
+    "nebula's density": 2864.0,
+    "nebula's ratio": 0.01184
+   },
+   "106-417": {
+    "distance": 103.6,
+    "ratio": 0.02003,
+    "measured": true,
+    "density": 25720.0,
+    "low": 16240.0,
+    "high": 37050.0,
+    "density at 8,000 and 10,000 K": [
+     48600.0,
+     11880.0
+    ],
+    "width": 1.6,
+    "5755 over its error": 8.711,
+    "nebula's density": 2121.0,
+    "nebula's ratio": 0.0123
+   },
+   "206-446": {
+    "distance": 104.1,
+    "ratio": 0.03525,
+    "measured": true,
+    "density": 69880.0,
+    "low": 58910.0,
+    "high": 82130.0,
+    "density at 8,000 and 10,000 K": [
+     109600.0,
+     46190.0
+    ],
+    "width": 1.2,
+    "5755 over its error": 19.93,
+    "nebula's density": 3912.0,
+    "nebula's ratio": 0.01239
+   },
+   "203-504": {
+    "distance": 116.0,
+    "ratio": 0.03408,
+    "measured": true,
+    "density": 66460.0,
+    "low": 46230.0,
+    "high": 91960.0,
+    "density at 8,000 and 10,000 K": [
+     104900.0,
+     43550.0
+    ],
+    "width": 1.1,
+    "5755 over its error": 12.16,
+    "nebula's density": 3907.0,
+    "nebula's ratio": 0.01445
+   }
+  },
+  "their density": {
+   "discs": 23,
+   "only a lower limit": 7,
+   "slope": -1.333,
+   "slope error": 0.1357,
+   "density at 30 arcsec": 270900.0,
+   "rank correlation": -0.9387,
+   "by chance": 3.51e-11,
+   "ours and published": {
+    "167-317": [
+     2043000.0,
+     2000000.0
+    ],
+    "177-341W": [
+     386800.0,
+     400000.0
+    ],
+    "182-413": [
+     111400.0,
+     100000.0
+    ]
+   },
+   "published peak over ours": {
+    "170-337": 2.37,
+    "177-341W": 1.644,
+    "182-413": 1.373,
+    "159-350": 1.422
+   },
+   "radio over ours": {
+    "167-317": 6.177,
+    "168-326": 5.604,
+    "158-323": 5.23,
+    "177-341W": 6.954,
+    "180-331": 6.347,
+    "170-337": 7.561,
+    "159-350": 5.339,
+    "176-325": 9.2,
+    "median": 6.262,
+    "scatter (dex)": 0.07808
+   },
+   "ours and boiled off by the star": {
+    "168-326": [
+     2914000.0,
+     3881000.0
+    ],
+    "170-249": [
+     242000.0,
+     455600.0
+    ],
+    "170-337": [
+     552800.0,
+     1152000.0
+    ],
+    "173-236": [
+     236400.0,
+     328000.0
+    ],
+    "177-341W": [
+     386800.0,
+     675400.0
+    ]
+   }
+  },
+  "5755 over 6584 at 25,000 K and 5,000 per cm3": 0.07292,
+  "disc 177-341, adaptive optics": {
+   "east": 17.9,
+   "north": -18.1,
+   "flux": {
+    "Hb": 9675.0,
+    "[Cl III] 5518": 6.91,
+    "[Cl III] 5538": 35.88,
+    "[N II] 5755": 522.4,
+    "Ha": 44660.0,
+    "[N II] 6584": 5267.0
+   },
+   "ratio": 0.1057,
+   "c": 1.257,
+   "ratio without dust": 0.1407,
+   "density for 8,000, 9,000, 10,000 K": [
+    545700.0,
+    382400.0,
+    287800.0
+   ],
+   "[Cl III] 5538/5518": 5.192,
+   "published": {
+    "density of proplyd 177-341": 380000.0,
+    "density of the nebula around it": 3800
+   },
+   "header error (arcsec)": [
+    0.5718,
+    -1.291
+   ]
+  },
+  "real spread on the sky": {
+   "T[O III], fibres": {
+    "fibres": 6001,
+    "pairs": 16982,
+    "mean": 8254.0,
+    "t2 one map": 0.009585,
+    "t2": 0.001402
+   },
+   "T[N II], fibres": {
+    "fibres": 5985,
+    "pairs": 17019,
+    "mean": 9166.0,
+    "t2 one map": 0.009388,
+    "t2": 0.002423
+   },
+   "T[N II], both telescopes": {
+    "fibres": 5050,
+    "T of MUSE over T of the fibres": 1.009,
+    "t2": 0.002224,
+    "t2 of MUSE alone": 0.002411,
+    "t2 of the fibres alone": 0.009355
+   }
+  },
+  "four slits of Hubble, Rubin et al. (2003)": {
+   "plotted points": {
+    "slit 1, O++": {
+     "pieces": 94,
+     "mean": 8275.0,
+     "t2": 0.007025,
+     "published": [
+      8258,
+      0.00925
+     ],
+     "shared by neighbours": [
+      0.00163,
+      0.0009552
+     ]
+    },
+    "slit 2, O++": {
+     "pieces": 95,
+     "mean": 8348.0,
+     "t2": 0.006503,
+     "published": [
+      8358,
+      0.00682
+     ],
+     "shared by neighbours": [
+      0.002115,
+      0.001018
+     ]
+    },
+    "slit 1, N+": {
+     "pieces": 94,
+     "mean": 10330.0,
+     "t2": 0.004684,
+     "published": [
+      10226,
+      0.00695
+     ],
+     "shared by neighbours": [
+      0.002023,
+      0.0008937
+     ]
+    },
+    "slit 2, N+": {
+     "pieces": 90,
+     "mean": 9860.0,
+     "t2": 0.01328,
+     "published": [
+      9938,
+      0.013
+     ],
+     "shared by neighbours": [
+      0.008544,
+      0.002223
+     ]
+    },
+    "slit 4, O++": {
+     "pieces": 80,
+     "mean": 7757.0,
+     "t2": 0.01664,
+     "published": [
+      7790,
+      0.0157
+     ],
+     "shared by neighbours": [
+      0.005303,
+      0.002716
+     ]
+    },
+    "slit 5, O++": {
+     "pieces": 79,
+     "mean": 7610.0,
+     "t2": 0.01804,
+     "published": [
+      7678,
+      0.0176
+     ],
+     "shared by neighbours": [
+      0.002785,
+      0.002283
+     ]
+    },
+    "slit 4, N+": {
+     "pieces": 87,
+     "mean": 9087.0,
+     "t2": 0.01065,
+     "published": [
+      9133,
+      0.00952
+     ],
+     "shared by neighbours": [
+      -0.0003482,
+      0.0009012
+     ]
+    },
+    "slit 5, N+": {
+     "pieces": 78,
+     "mean": 9393.0,
+     "t2": 0.01818,
+     "published": [
+      9427,
+      0.0175
+     ],
+     "shared by neighbours": [
+      -0.0003216,
+      0.002862
+     ]
+    }
+   },
+   "O++ shared by neighbours, all slits": [
+    0.002127,
+    0.0006472
+   ],
+   "jumps against brightness": {
+    "N+": {
+     "power": [
+      -1.99,
+      0.23
+     ],
+     "mean square in the bright and faint half of each slit": [
+      [
+       0.0008772,
+       0.003401
+      ],
+      [
+       0.003034,
+       0.007558
+      ],
+      [
+       0.007511,
+       0.01393
+      ],
+      [
+       0.01039,
+       0.02523
+      ]
+     ],
+     "typical jump, over the square root of 2 (K)": {
+      "slit 1": 447.9,
+      "slit 2": 759.3,
+      "slit 4": 724.2,
+      "slit 5": 1095.0
+     }
+    },
+    "O++": {
+     "power": [
+      -1.84,
+      0.24
+     ],
+     "mean square in the bright and faint half of each slit": [
+      [
+       0.001897,
+       0.007966
+      ],
+      [
+       0.003308,
+       0.006306
+      ],
+      [
+       0.006123,
+       0.02761
+      ],
+      [
+       0.01002,
+       0.02634
+      ]
+     ],
+     "typical jump, over the square root of 2 (K)": {
+      "slit 1": 494.0,
+      "slit 2": 494.3,
+      "slit 4": 924.5,
+      "slit 5": 990.9
+     }
+    }
+   },
+   "share of the sky that two visits had in common": 0.6,
+   "scatter between visits (K)": {
+    "slit 1, N+": {
+     "noise estimated from the spectra": 233.5,
+     "if the jumps are real": 279.8,
+     "if they are noise": 372.9,
+     "found": 388
+    },
+    "slit 2, N+": {
+     "noise estimated from the spectra": 451.5,
+     "if the jumps are real": 494.6,
+     "if they are noise": 632.2,
+     "found": 729
+    },
+    "slit 1, O++": {
+     "noise estimated from the spectra": 265.5,
+     "if the jumps are real": 311.4,
+     "if they are noise": 411.3,
+     "found": 388
+    },
+    "slit 2, O++": {
+     "noise estimated from the spectra": 485.0,
+     "if the jumps are real": 406.9,
+     "if they are noise": 411.5,
+     "found": 513
+    }
+   },
+   "N+ with MUSE at the same places": {
+    "slit 1": {
+     "brightness: correlation, moved along and across (arcsec)": [
+      0.9817,
+      0.0,
+      0.0
+     ],
+     "pieces": 78,
+     "mean, Hubble": 10450.0,
+     "mean, MUSE": 10350.0,
+     "t2, Hubble": 0.003036,
+     "t2, MUSE": 0.001103,
+     "of it noise": 0.0001135,
+     "t2, MUSE, own density": 0.0005916,
+     "shared by both": [
+      0.001122,
+      0.0005022
+     ],
+     "real part of the jumps": [
+      -0.407,
+      0.5504
+     ]
+    },
+    "slit 2": {
+     "brightness: correlation, moved along and across (arcsec)": [
+      0.9345,
+      0.1,
+      0.1
+     ],
+     "pieces": 83,
+     "mean, Hubble": 10040.0,
+     "mean, MUSE": 10160.0,
+     "t2, Hubble": 0.01012,
+     "t2, MUSE": 0.002871,
+     "of it noise": 0.000203,
+     "t2, MUSE, own density": 0.001092,
+     "shared by both": [
+      0.003591,
+      0.001173
+     ],
+     "real part of the jumps": [
+      -0.01024,
+      0.2505
+     ]
+    },
+    "slit 4": {
+     "brightness: correlation, moved along and across (arcsec)": [
+      0.9626,
+      -0.1,
+      0.0
+     ],
+     "pieces": 64,
+     "mean, Hubble": 9270.0,
+     "mean, MUSE": 9086.0,
+     "t2, Hubble": 0.00767,
+     "t2, MUSE": 0.0003103,
+     "of it noise": 0.0002002,
+     "t2, MUSE, own density": 0.0002985,
+     "shared by both": [
+      0.0001277,
+      0.0001128
+     ],
+     "real part of the jumps": [
+      -0.1508,
+      0.1519
+     ]
+    },
+    "slit 5": {
+     "brightness: correlation, moved along and across (arcsec)": [
+      0.9922,
+      -0.1,
+      0.4
+     ],
+     "pieces": 78,
+     "mean, Hubble": 9755.0,
+     "mean, MUSE": 9362.0,
+     "t2, Hubble": 0.01541,
+     "t2, MUSE": 0.0007257,
+     "of it noise": 0.0002566,
+     "t2, MUSE, own density": 0.0006739,
+     "shared by both": [
+      0.0001157,
+      0.0004741
+     ],
+     "real part of the jumps": [
+      0.1579,
+      0.1323
+     ]
+    }
+   },
+   "share of a real jump that MUSE would show": 0.09433,
+   "real part of the jumps, all slits": [
+    0.008161,
+    0.09138
+   ],
+   "N+, Hubble over MUSE": [
+    1.009,
+    0.9882,
+    1.02,
+    1.042
+   ],
+   "O++, Hubble over our fibres": [
+    0.9834,
+    0.9995,
+    0.9582,
+    0.9429
+   ]
+  },
+  "oxygen missed": {
+   "with the spread seen on the sky": 1.022,
+   "with the t2 of O'Dell et al. (2003)": 1.125,
+   "with the t2 of Esteban et al.": 1.362,
+   "oxygen discrepancy of Esteban et al.": 1.38
+  },
+  "Bright Bar": {
+   "T[N II] before, at, behind": [
+    9035.0,
+    9104.0,
+    8808.0
+   ],
+   "T[S III] before, at, behind": [
+    8319.0,
+    8601.0,
+    8124.0
+   ],
+   "T[O III] before, at, behind": [
+    8015.0,
+    8330.0,
+    8212.0
+   ],
+   "[O III]/Hb before, at, behind": [
+    2.774,
+    1.858,
+    2.115
+   ],
+   "density before, at its peak, behind": [
+    3297.0,
+    5213.0,
+    1971.0
+   ],
+   "densest at": -6.5,
+   "brightest at, N+ and S+": [
+    -3.5,
+    -2.5
+   ],
+   "light of O++ 12 arcsec before and behind": [
+    0.9307,
+    0.2741
+   ],
+   "lowest just before and highest near the front": {
+    "T[N II]": [
+     8908.0,
+     9177.0,
+     4.5
+    ],
+    "T[S III]": [
+     8293.0,
+     8730.0,
+     -2.5
+    ]
+   }
+  },
+  "mercury line 4358 over 5461": 1.198
+ },
+ "ngc7009": {
+  "readings, 2016 and 2014": {
+   "c": [
+    0.2277,
+    0.2462
+   ],
+   "n[Cl III]": [
+    3877.0,
+    3916.0
+   ],
+   "n[S II]": [
+    5469.0,
+    5573.0
+   ],
+   "T[S III]": [
+    8995.0,
+    9117.0
+   ],
+   "T[N II]": [
+    10010.0,
+    10120.0
+   ],
+   "T[N II] raw": [
+    13660.0,
+    13970.0
+   ],
+   "T(He I)": [
+    6672.0,
+    5852.0
+   ],
+   "fed share": [
+    0.4211,
+    0.4241
+   ],
+   "ADF": 4.292,
+   "O++ recombination": 0.001738,
+   "O++ collisions": 0.0004062,
+   "n[Ar IV]": 4143.0,
+   "T(Paschen jump)": [
+    7649.0,
+    8102.0
+   ]
+  },
+  "published": {
+   "Walsh et al. (2018)": {
+    "T[S III]": [
+     8900,
+     10300
+    ],
+    "T(He I)": [
+     5400,
+     6200
+    ],
+    "T(Paschen jump)": [
+     6610,
+     1010
+    ],
+    "n[Cl III]": 3490,
+    "T0": 7900,
+    "t2": 0.075
+   },
+   "Tsamis et al. (2008)": {
+    "T[O III]": [
+     10340,
+     380
+    ],
+    "n[Ar IV]": [
+     4780,
+     490
+    ],
+    "O++ collisions": 0.000354,
+    "O++ recombination 4649": 0.00178,
+    "ADF 4649": 5.14,
+    "ADF 4089": 9.1,
+    "t2_A": 0.00075
+   },
+   "Fang & Liu (2011)": {
+    "T[O III]": 10940,
+    "T[S III]": 11500,
+    "T[N II] as measured": 12100,
+    "T[N II] corrected": 10780,
+    "T(He I) 7281/6678": 5100,
+    "T(Paschen jump)": 6750,
+    "T(Balmer jump)": 6420,
+    "n[S II]": 4100,
+    "n[Cl III]": 3600,
+    "n[Ar IV]": 4890
+   }
+  },
+  "inner 4 arcsec, 2016 and 2014": {
+   "T[N II] raw": [
+    16580.0,
+    16950.0
+   ],
+   "T[N II]": [
+    10370.0,
+    10500.0
+   ],
+   "fed share": [
+    0.5742,
+    0.5728
+   ]
+  },
+  "nitrogen: how much of 5755 is recombination": {
+   "boxes": 212,
+   "dens": 3262.0,
+   "a": 0.0119,
+   "b": 0.6461,
+   "b_err": 0.02067,
+   "T": 9935.0,
+   "T_err": 50.76,
+   "scatter": 0.0752,
+   "scatter without": 0.5809,
+   "theory": {
+    "1000": 0.5006,
+    "2000": 0.5971,
+    "3000": 0.6579,
+    "4000": 0.7045,
+    "6000": 0.7753,
+    "8000": 0.8274,
+    "10000": 0.8661
+   }
+  },
+  "T[N II] and fed share in the shell, T[N II] in the inner 4 arcsec, for recombining gas at": {
+   "1000": [
+    11020.0,
+    0.3016,
+    12050.0
+   ],
+   "2000": [
+    10540.0,
+    0.3585,
+    11250.0
+   ],
+   "4000": [
+    10010.0,
+    0.4211,
+    10370.0
+   ],
+   "8000": [
+    9378.0,
+    0.4921,
+    9344.0
+   ]
+  },
+  "rings": {
+   "edges": [
+    1.0,
+    2.5,
+    4,
+    6,
+    8,
+    10,
+    13,
+    17,
+    22,
+    28
+   ],
+   "ADF": [
+    5.026,
+    4.724,
+    4.758,
+    4.333,
+    3.05,
+    2.443,
+    2.396,
+    2.633,
+    2.189
+   ],
+   "O++ recombination": [
+    0.00203,
+    0.001924,
+    0.001925,
+    0.001751,
+    0.001257,
+    0.00104,
+    0.001087,
+    0.001185,
+    0.0009558
+   ],
+   "O++ collisions": [
+    0.0004036,
+    0.0004043,
+    0.0004045,
+    0.0004007,
+    0.0004052,
+    0.0004221,
+    0.000452,
+    0.0004502,
+    0.0004319
+   ],
+   "T[S III]": [
+    9237.0,
+    9197.0,
+    9060.0,
+    8904.0,
+    8899.0,
+    8892.0,
+    9009.0,
+    8928.0,
+    9185.0
+   ],
+   "T[N II]": [
+    10430.0,
+    10290.0,
+    10050.0,
+    9855.0,
+    9802.0,
+    9770.0,
+    9835.0,
+    9869.0,
+    9934.0
+   ],
+   "c": [
+    0.2163,
+    0.2155,
+    0.2289,
+    0.2286,
+    0.219,
+    0.203,
+    0.1116,
+    0.09343,
+    0.1313
+   ]
+  },
+  "T[S III] with other atomic data": [
+   9338.0,
+   9325.0,
+   8487.0
+  ],
+  "T[N II] with other atomic data": [
+   10030.0,
+   10010.0,
+   10180.0
+  ],
+  "ADF in the field of Tsamis et al. (2008)": 4.886,
+  "far-red scale, 2016 and 2014": [
+   0.9045,
+   0.9231
+  ],
+  "two explanations": {
+   "target": {
+    "T[S III]": 9056.0,
+    "T(He I)": 6262.0,
+    "T(Paschen jump)": 7876.0,
+    "ADF": 4.292
+   },
+   "dens": 3896.0,
+   "T[O III]": [
+    10340,
+    380
+   ],
+   "fluctuations": {
+    "T0": 7910.0,
+    "t2": 0.07829,
+    "chi2": 55.05,
+    "T[O III]": 9761.0,
+    "T[S III]": 8928.0,
+    "T[N II]": 9289.0,
+    "T(He I)": 7304.0,
+    "T(Paschen jump)": 6281.0,
+    "ADF": 2.067
+   },
+   "two gases": {
+    "1.0": {
+     "1000.0": {
+      "T_hot": 8315.0,
+      "T_cold": 1000.0,
+      "share": 0.01561,
+      "metals": 185.9,
+      "helium": 1.0,
+      "chi2": 14.28,
+      "mass share": 0.003069,
+      "mass share, equal pressure": 0.0003701,
+      "T[O III]": 8314.0,
+      "T[S III]": 8314.0,
+      "T[N II]": 8314.0,
+      "T(He I)": 8172.0,
+      "T(Paschen jump)": 7625.0,
+      "ADF": 4.292
+     },
+     "2000.0": {
+      "T_hot": 8430.0,
+      "T_cold": 2000.0,
+      "share": 0.03988,
+      "metals": 76.66,
+      "helium": 1.0,
+      "chi2": 13.65,
+      "mass share": 0.01309,
+      "mass share, equal pressure": 0.003137,
+      "T[O III]": 8429.0,
+      "T[S III]": 8413.0,
+      "T[N II]": 8428.0,
+      "T(He I)": 8151.0,
+      "T(Paschen jump)": 7513.0,
+      "ADF": 4.287
+     },
+     "4000.0": {
+      "T_hot": 9454.0,
+      "T_cold": 4000.0,
+      "share": 0.2299,
+      "metals": 11.75,
+      "helium": 1.0,
+      "chi2": 14.93,
+      "mass share": 0.1279,
+      "mass share, equal pressure": 0.05842,
+      "T[O III]": 9357.0,
+      "T[S III]": 8612.0,
+      "T[N II]": 9112.0,
+      "T(He I)": 8202.0,
+      "T(Paschen jump)": 7168.0,
+      "ADF": 4.156
+     }
+    },
+    "3.0": {
+     "1000.0": {
+      "T_hot": 8607.0,
+      "T_cold": 1000.0,
+      "share": 0.02479,
+      "metals": 116.1,
+      "helium": 3.0,
+      "chi2": 11.27,
+      "mass share": 0.00477,
+      "mass share, equal pressure": 0.0005565,
+      "T[O III]": 8607.0,
+      "T[S III]": 8607.0,
+      "T[N II]": 8606.0,
+      "T(He I)": 7945.0,
+      "T(Paschen jump)": 7339.0,
+      "ADF": 4.292
+     },
+     "2000.0": {
+      "T_hot": 8780.0,
+      "T_cold": 2000.0,
+      "share": 0.05427,
+      "metals": 55.62,
+      "helium": 3.0,
+      "chi2": 9.111,
+      "mass share": 0.01739,
+      "mass share, equal pressure": 0.004015,
+      "T[O III]": 8780.0,
+      "T[S III]": 8763.0,
+      "T[N II]": 8778.0,
+      "T(He I)": 7719.0,
+      "T(Paschen jump)": 7260.0,
+      "ADF": 4.29
+     },
+     "4000.0": {
+      "T_hot": 9779.0,
+      "T_cold": 4000.0,
+      "share": 0.184,
+      "metals": 15.9,
+      "helium": 3.0,
+      "chi2": 7.09,
+      "mass share": 0.09706,
+      "mass share, equal pressure": 0.04212,
+      "T[O III]": 9685.0,
+      "T[S III]": 8910.0,
+      "T[N II]": 9435.0,
+      "T(He I)": 7490.0,
+      "T(Paschen jump)": 7240.0,
+      "ADF": 4.248
+     }
+    },
+    "10.0": {
+     "1000.0": {
+      "T_hot": 8959.0,
+      "T_cold": 1000.0,
+      "share": 0.02174,
+      "metals": 133.0,
+      "helium": 10.0,
+      "chi2": 5.19,
+      "mass share": 0.004032,
+      "mass share, equal pressure": 0.0004517,
+      "T[O III]": 8959.0,
+      "T[S III]": 8959.0,
+      "T[N II]": 8958.0,
+      "T(He I)": 7244.0,
+      "T(Paschen jump)": 7262.0,
+      "ADF": 4.292
+     },
+     "2000.0": {
+      "T_hot": 9057.0,
+      "T_cold": 2000.0,
+      "share": 0.03722,
+      "metals": 82.73,
+      "helium": 10.0,
+      "chi2": 3.367,
+      "mass share": 0.01147,
+      "mass share, equal pressure": 0.002557,
+      "T[O III]": 9057.0,
+      "T[S III]": 9041.0,
+      "T[N II]": 9055.0,
+      "T(He I)": 7012.0,
+      "T(Paschen jump)": 7342.0,
+      "ADF": 4.292
+     },
+     "4000.0": {
+      "T_hot": 9901.0,
+      "T_cold": 4000.0,
+      "share": 0.09383,
+      "metals": 34.89,
+      "helium": 10.0,
+      "chi2": 2.665,
+      "mass share": 0.04657,
+      "mass share, equal pressure": 0.01935,
+      "T[O III]": 9808.0,
+      "T[S III]": 9022.0,
+      "T[N II]": 9556.0,
+      "T(He I)": 6978.0,
+      "T(Paschen jump)": 7458.0,
+      "ADF": 4.282
+     }
+    },
+    "30.0": {
+     "1000.0": {
+      "T_hot": 9089.0,
+      "T_cold": 1000.0,
+      "share": 0.0108,
+      "metals": 271.0,
+      "helium": 30.0,
+      "chi2": 1.943,
+      "mass share": 0.00196,
+      "mass share, equal pressure": 0.000216,
+      "T[O III]": 9089.0,
+      "T[S III]": 9089.0,
+      "T[N II]": 9088.0,
+      "T(He I)": 6767.0,
+      "T(Paschen jump)": 7418.0,
+      "ADF": 4.292
+     },
+     "2000.0": {
+      "T_hot": 9121.0,
+      "T_cold": 2000.0,
+      "share": 0.01663,
+      "metals": 189.1,
+      "helium": 30.0,
+      "chi2": 1.178,
+      "mass share": 0.005023,
+      "mass share, equal pressure": 0.001106,
+      "T[O III]": 9120.0,
+      "T[S III]": 9104.0,
+      "T[N II]": 9119.0,
+      "T(He I)": 6648.0,
+      "T(Paschen jump)": 7515.0,
+      "ADF": 4.292
+     },
+     "4000.0": {
+      "T_hot": 9935.0,
+      "T_cold": 4000.0,
+      "share": 0.03934,
+      "metals": 88.4,
+      "helium": 30.0,
+      "chi2": 1.339,
+      "mass share": 0.01889,
+      "mass share, equal pressure": 0.007694,
+      "T[O III]": 9842.0,
+      "T[S III]": 9053.0,
+      "T[N II]": 9590.0,
+      "T(He I)": 6756.0,
+      "T(Paschen jump)": 7569.0,
+      "ADF": 4.291
+     }
+    }
+   }
+  },
+  "real spread on the sky, by box size": {
+   "0.4": {
+    "box": 0.4,
+    "T[S III]": {
+     "boxes": 3645,
+     "mean": [
+      8994.0,
+      9114.0
+     ],
+     "t2 one map": [
+      0.0004867,
+      0.000431
+     ],
+     "t2": 0.0003447,
+     "t2_err": 8.961e-06,
+     "correlation": 0.7525
+    },
+    "T[N II]": {
+     "boxes": 3642,
+     "mean": [
+      9962.0,
+      10080.0
+     ],
+     "t2 one map": [
+      0.004685,
+      0.001931
+     ],
+     "t2": 0.001551,
+     "t2_err": 7.758e-05,
+     "correlation": 0.5157
+    },
+    "T[N II] raw": {
+     "boxes": 3645,
+     "mean": [
+      13410.0,
+      13670.0
+     ],
+     "t2 one map": [
+      0.05026,
+      0.05388
+     ],
+     "t2": 0.05125,
+     "t2_err": 0.001793,
+     "correlation": 0.9848
+    }
+   },
+   "0.8": {
+    "box": 0.8,
+    "T[S III]": {
+     "boxes": 908,
+     "mean": [
+      8989.0,
+      9110.0
+     ],
+     "t2 one map": [
+      0.0003673,
+      0.0004127
+     ],
+     "t2": 0.0003299,
+     "t2_err": 1.753e-05,
+     "correlation": 0.8473
+    },
+    "T[N II]": {
+     "boxes": 908,
+     "mean": [
+      9966.0,
+      10080.0
+     ],
+     "t2 one map": [
+      0.002429,
+      0.001812
+     ],
+     "t2": 0.001527,
+     "t2_err": 0.00012,
+     "correlation": 0.7277
+    },
+    "T[N II] raw": {
+     "boxes": 908,
+     "mean": [
+      13370.0,
+      13630.0
+     ],
+     "t2 one map": [
+      0.0485,
+      0.05305
+     ],
+     "t2": 0.05045,
+     "t2_err": 0.003746,
+     "correlation": 0.9945
+    }
+   },
+   "1.6": {
+    "box": 1.6,
+    "T[S III]": {
+     "boxes": 230,
+     "mean": [
+      8981.0,
+      9103.0
+     ],
+     "t2 one map": [
+      0.0002964,
+      0.000374
+     ],
+     "t2": 0.0002993,
+     "t2_err": 2.711e-05,
+     "correlation": 0.8989
+    },
+    "T[N II]": {
+     "boxes": 230,
+     "mean": [
+      9963.0,
+      10070.0
+     ],
+     "t2 one map": [
+      0.001666,
+      0.001598
+     ],
+     "t2": 0.001431,
+     "t2_err": 0.0002103,
+     "correlation": 0.8768
+    },
+    "T[N II] raw": {
+     "boxes": 230,
+     "mean": [
+      13280.0,
+      13540.0
+     ],
+     "t2 one map": [
+      0.04583,
+      0.05006
+     ],
+     "t2": 0.0478,
+     "t2_err": 0.007472,
+     "correlation": 0.9979
+    }
+   },
+   "3.2": {
+    "box": 3.2,
+    "T[S III]": {
+     "boxes": 57,
+     "mean": [
+      8950.0,
+      9077.0
+     ],
+     "t2 one map": [
+      0.000177,
+      0.0002606
+     ],
+     "t2": 0.0001961,
+     "t2_err": 3.652e-05,
+     "correlation": 0.913
+    },
+    "T[N II]": {
+     "boxes": 57,
+     "mean": [
+      9929.0,
+      10040.0
+     ],
+     "t2 one map": [
+      0.0007931,
+      0.0009571
+     ],
+     "t2": 0.0008161,
+     "t2_err": 0.0001911,
+     "correlation": 0.9367
+    },
+    "T[N II] raw": {
+     "boxes": 57,
+     "mean": [
+      12740.0,
+      12960.0
+     ],
+     "t2 one map": [
+      0.03251,
+      0.03552
+     ],
+     "t2": 0.03395,
+     "t2_err": 0.007662,
+     "correlation": 0.9991
+    }
+   }
+  },
+  "uneven temperature: asked for and seen (rms)": [
+   0.2798,
+   0.01816
+  ],
+  "cells along each line of sight needed to hide it": 237.3,
+  "lines over those of Fang & Liu (2011)": {
+   "lines": 44,
+   "median": 1.075,
+   "16%": 0.8991,
+   "84%": 1.191
+  }
+ },
+ "ring": {
+  "rings": {
+   "r": [
+    3.5,
+    6.5,
+    9.5,
+    12.5,
+    15.5,
+    18.5,
+    21.5,
+    24.5,
+    27.5,
+    30.5,
+    34.0
+   ],
+   "T[O III]": [
+    [
+     11110.0,
+     11190.0,
+     11210.0,
+     10960.0,
+     10540.0,
+     10060.0,
+     9709.0,
+     9483.0,
+     9457.0,
+     9469.0,
+     9602.0
+    ],
+    [
+     10720.0,
+     10810.0,
+     10850.0,
+     10630.0,
+     10260.0,
+     9823.0,
+     9503.0,
+     9305.0,
+     9258.0,
+     9163.0,
+     9096.0
+    ],
+    [
+     11510.0,
+     11570.0,
+     11630.0,
+     11290.0,
+     10860.0,
+     10340.0,
+     9985.0,
+     9746.0,
+     9704.0,
+     10230.0,
+     12680.0
+    ]
+   ],
+   "T[N II]": [
+    [
+     10700.0,
+     10890.0,
+     11480.0,
+     11590.0,
+     10620.0,
+     9835.0,
+     9488.0,
+     9314.0,
+     9344.0,
+     9302.0,
+     9281.0
+    ],
+    [
+     9204.0,
+     9395.0,
+     9571.0,
+     9905.0,
+     9513.0,
+     9277.0,
+     9198.0,
+     9122.0,
+     9174.0,
+     9099.0,
+     8910.0
+    ],
+    [
+     13050.0,
+     13610.0,
+     14190.0,
+     13620.0,
+     12160.0,
+     11020.0,
+     9919.0,
+     9567.0,
+     9499.0,
+     9492.0,
+     9843.0
+    ]
+   ],
+   "n[S II]": [
+    [
+     305.6,
+     311.8,
+     281.6,
+     291.8,
+     255.1,
+     291.7,
+     378.7,
+     465.5,
+     493.8,
+     430.3,
+     420.1
+    ],
+    [
+     95.09,
+     96.4,
+     80.53,
+     91.97,
+     105.0,
+     142.2,
+     237.1,
+     318.0,
+     321.6,
+     317.4,
+     287.0
+    ],
+    [
+     855.7,
+     755.5,
+     776.4,
+     645.5,
+     489.3,
+     460.8,
+     544.4,
+     643.9,
+     671.5,
+     580.7,
+     834.1
+    ]
+   ],
+   "c": [
+    [
+     0.1173,
+     0.1298,
+     0.135,
+     0.1373,
+     0.1399,
+     0.1292,
+     0.1153,
+     0.1024,
+     0.08622,
+     0.05882,
+     0.01534
+    ],
+    [
+     0.0681,
+     0.09256,
+     0.09709,
+     0.1023,
+     0.1083,
+     0.09722,
+     0.07599,
+     0.06993,
+     0.0488,
+     0.004606,
+     -0.08689
+    ],
+    [
+     0.156,
+     0.1634,
+     0.1703,
+     0.1678,
+     0.1684,
+     0.1593,
+     0.1551,
+     0.1459,
+     0.1301,
+     0.1099,
+     0.08486
+    ]
+   ]
+  },
+  "T[O III] over O'Dell et al. (2013)": [
+   0.979,
+   0.987,
+   0.9916,
+   0.9792,
+   0.9712,
+   0.9796,
+   0.9887,
+   0.9843,
+   0.9872,
+   0.99,
+   1.004
+  ],
+  "slit of the WEAVE spectra": {
+   "ours": {
+    "T[O III]": 11150.0,
+    "T[N II]": 10930.0,
+    "n[S II]": 336.7,
+    "c": 0.1162
+   },
+   "theirs": {
+    "T[N II]": [
+     10100,
+     100
+    ],
+    "T[O III]": [
+     11300,
+     100
+    ],
+    "T[S III]": [
+     8500,
+     260
+    ],
+    "T[Ar III]": [
+     9100,
+     610
+    ],
+    "n[S II]": [
+     380,
+     30
+    ],
+    "n[O II]": [
+     480,
+     180
+    ],
+    "n[Ar IV]": [
+     480,
+     100
+    ]
+   }
+  },
+  "JWST spectra": {
+   "1": {
+    "east, north": [
+     -7.4,
+     24.3
+    ],
+    "H2 warm (K)": [
+     616.3,
+     54.73
+    ],
+    "H2 hot (K)": [
+     1656.0,
+     111.7
+    ],
+    "hot share": 0.1288,
+    "H2 column (cm-2)": 2.113e+19,
+    "odd/even states": 2.944,
+    "T[S III]": [
+     10960.0,
+     603.3
+    ],
+    "Hubble at the same spot": {
+     "T[O III]": 9299.0,
+     "T[N II]": 9204.0,
+     "n[S II]": 774.8,
+     "c": 0.08005
+    },
+    "hydrogen lines over theory": {
+     "Pd 1.005": 0.9135,
+     "Pg 1.094": 0.9493,
+     "Pa b 1.282": 0.9481,
+     "Br g 2.166": 1.039,
+     "Br a 4.052": 1.111,
+     "Pf a 7.46": 0.945,
+     "Hu a 12.37": 1.016
+    },
+    "share of the named light in Webb's images": {
+     "F1000W": 0.3587,
+     "F1500W": 0.8753,
+     "F212N": 0.9612,
+     "F1130W": 0.302
+    }
+   },
+   "2": {
+    "east, north": [
+     -23.2,
+     4.9
+    ],
+    "H2 warm (K)": [
+     590.9,
+     47.9
+    ],
+    "H2 hot (K)": [
+     1571.0,
+     97.7
+    ],
+    "hot share": 0.1106,
+    "H2 column (cm-2)": 1.305e+19,
+    "odd/even states": 2.952,
+    "T[S III]": [
+     9097.0,
+     413.5
+    ],
+    "Hubble at the same spot": {
+     "T[O III]": 9532.0,
+     "T[N II]": 9255.0,
+     "n[S II]": 378.6,
+     "c": 0.1975
+    },
+    "hydrogen lines over theory": {
+     "Pd 1.005": 0.9066,
+     "Pg 1.094": 0.9277,
+     "Pa b 1.282": 0.9432,
+     "Br g 2.166": 1.03,
+     "Br a 4.052": 1.134,
+     "Pf a 7.46": 0.9562,
+     "Hu a 12.37": 1.068
+    },
+    "share of the named light in Webb's images": {
+     "F1000W": 0.7898,
+     "F1500W": 0.8369,
+     "F212N": 0.8965,
+     "F1130W": 0.3999
+    }
+   }
+  },
+  "layers peak at (arcsec)": {
+   "F1000W": 16.88,
+   "F1500W": 25.88,
+   "F212N": 26.62,
+   "F1130W": 28.12
+  },
+  "knots": {
+   "threshold": [
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    7.0,
+    8.0,
+    10.0,
+    12.0,
+    15.0
+   ],
+   "peaks": [
+    11545,
+    8809,
+    6637,
+    4974,
+    3597,
+    2623,
+    1291,
+    570,
+    123
+   ],
+   "dips": [
+    11312,
+    5941,
+    2978,
+    1429,
+    682,
+    327,
+    63,
+    10,
+    0
+   ],
+   "scrambled": [
+    14637,
+    9853,
+    6039,
+    3432,
+    1906,
+    1048,
+    415,
+    241,
+    175
+   ],
+   "noise": [
+    2932.0,
+    737.2,
+    188.6,
+    51.43,
+    17.14,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "area": 3400.0,
+   "skewness": 0.8245,
+   "stars": 462,
+   "published count": 17500
+  },
+  "fine structure, O++": {
+   "scale": [
+    0.08,
+    0.16,
+    0.32,
+    0.64,
+    1.28,
+    2.56
+   ],
+   "with noise": [
+    0.009554,
+    0.003136,
+    0.001338,
+    0.000767,
+    0.0005366,
+    0.0003895
+   ],
+   "same pixels": [
+    0.002191,
+    0.001086,
+    0.0007403,
+    0.0006027,
+    0.0004924,
+    0.0003774
+   ],
+   "same pixels err": [
+    0.0002838,
+    0.0001971,
+    0.0001756,
+    0.000174,
+    0.0001474,
+    0.0001324
+   ],
+   "same pixels rise": [
+    0.001588,
+    0.0001893
+   ],
+   "photon noise": 0.002534,
+   "photon and read-out noise": 0.005602,
+   "area": 908.3,
+   "electrons": [
+    16.46,
+    26.58
+   ],
+   "other pixels": [
+    0.0009887,
+    0.0008541,
+    0.0007534,
+    0.0006921,
+    0.0005916,
+    0.0004394
+   ],
+   "other pixels err": [
+    0.0002664,
+    0.0002588,
+    0.0002474,
+    0.0002477,
+    0.000206,
+    0.0001737
+   ],
+   "other pixels rise": [
+    0.0002966,
+    4.219e-05
+   ]
+  },
+  "two looks at the same sky agree by": {
+   "scale": [
+    0.08,
+    0.16,
+    0.32,
+    0.64,
+    1.28,
+    2.56
+   ],
+   "correlation": [
+    0.0983,
+    0.2368,
+    0.4755,
+    0.7477,
+    0.8996,
+    0.9543
+   ]
+  },
+  "fine structure, N+": {
+   "scale": [
+    0.08,
+    0.16,
+    0.32,
+    0.64,
+    1.28,
+    2.56
+   ],
+   "with noise": [
+    0.008406,
+    0.002518,
+    0.0008727,
+    0.0003141,
+    0.000155,
+    8.624e-05
+   ],
+   "same pixels": [
+    0.001067,
+    0.0005009,
+    0.0002753,
+    0.0001719,
+    0.0001258,
+    8.05e-05
+   ],
+   "same pixels err": [
+    0.0001304,
+    5.585e-05,
+    3.128e-05,
+    2.363e-05,
+    2.384e-05,
+    2.479e-05
+   ],
+   "same pixels rise": [
+    0.0008955,
+    0.0001233
+   ],
+   "photon noise": 0.00204,
+   "photon and read-out noise": 0.006203,
+   "area": 541.2,
+   "electrons": [
+    39.71,
+    44.12
+   ]
+  },
+  "fine structure, published": [
+   [
+    0.08,
+    5.5
+   ],
+   [
+    0.16,
+    3.1
+   ],
+   [
+    0.32,
+    1.72
+   ],
+   [
+    0.63,
+    1.17
+   ],
+   [
+    1.27,
+    0.97
+   ],
+   [
+    2.53,
+    0.87
+   ]
+  ],
+  "checks of the fine structure": {
+   "plain rise": [
+    0.0002966,
+    4.219e-05
+   ],
+   "plain": [
+    0.0009887,
+    0.0002664
+   ],
+   "injected": [
+    0.004745,
+    6.277e-05
+   ],
+   "shifted": [
+    0.0007222,
+    0.0002353
+   ],
+   "without dust": [
+    0.0004744,
+    4.896e-05
+   ],
+   "with the rim": [
+    0.0005811,
+    0.0001138
+   ]
+  },
+  "oxygen missed": 1.011
+ },
+ "galaxy diagram": {
+  "Orion": {
+   "Kewley": 0.0,
+   "Kauffmann": 0.1084
+  },
+  "NGC 7009": {
+   "Kewley": 1.0,
+   "Kauffmann": 1.0
+  },
+  "Ring": {
+   "Kewley": 0.9978,
+   "Kauffmann": 0.9993
+  }
+ }
+}

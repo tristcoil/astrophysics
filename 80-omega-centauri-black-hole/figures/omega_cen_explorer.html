@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Weigh the black hole in ω Centauri</title>
+<meta name="claude:search" content="Interactive explorer: drag a black hole among the seven fast stars at the centre of omega Centauri (Hubble oMEGACat proper motions) and see the least mass that keeps them bound; change the escape speed, distance, stars and a dark cluster of stellar remnants, and compare with Häberle et al. 2024, Hénault-Brunet et al. 2026 and our Jeans models.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    color-scheme: light;
+    --surface: #fcfcfb; --panel: #f4f3ef; --ink: #0b0b0b; --ink2: #52514e; --muted: #898781;
+    --grid: #e1e0d9; --axis: #c3c2b7; --wash: #e9e8e3;
+    --blue: #2a78d6; --orange: #eb6834; --aqua: #1baf7a; --violet: #4a3aa7;
+    --good: #1a7f55; --bad: #b8441c;
+  }
+  /* dark: the system setting, unless the viewer sets data-theme="light"; or data-theme="dark" */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme=light]) {
+      color-scheme: dark;
+      --surface: #1a1a19; --panel: #232321; --ink: #ecebe6; --ink2: #b8b6ae; --muted: #8f8d86;
+      --grid: #353531; --axis: #57564f; --wash: #2a2a27;
+      --blue: #3987e5; --orange: #d95926; --aqua: #199e70; --violet: #c3c2b7;
+      --good: #4cc08f; --bad: #f08a5d;
+    }
+  }
+  :root[data-theme=dark] {
+    color-scheme: dark;
+    --surface: #1a1a19; --panel: #232321; --ink: #ecebe6; --ink2: #b8b6ae; --muted: #8f8d86;
+    --grid: #353531; --axis: #57564f; --wash: #2a2a27;
+    --blue: #3987e5; --orange: #d95926; --aqua: #199e70; --violet: #c3c2b7;
+    --good: #4cc08f; --bad: #f08a5d;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--surface); color: var(--ink);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "DejaVu Sans", sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 20px 18px 40px; }
+  h1 { font-size: 1.45rem; line-height: 1.25; margin: 0 0 6px; }
+  h2 { font-size: 1.02rem; margin: 0 0 8px; }
+  p { margin: 0 0 10px; }
+  .lede { color: var(--ink2); max-width: 70ch; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px; align-items: start;
+            grid-template-areas: "map panel" "notes panel"; grid-template-rows: auto 1fr; }
+  .mapcard { grid-area: map; } .panel { grid-area: panel; } .layout > .notes { grid-area: notes; margin-top: 0; }
+  @media (max-width: 860px) { .layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "map" "panel" "notes";
+                                        grid-template-rows: auto; } }
+  .card { background: var(--panel); border-radius: 10px; padding: 14px; min-width: 0; }
+  #mapwrap { position: relative; width: 100%; touch-action: none; user-select: none; }
+  #heat { position: absolute; left: 0; top: 0; image-rendering: auto; border-radius: 4px; }
+  #map { position: relative; display: block; width: 100%; overflow: visible; }
+  #map text { font-size: 11px; fill: var(--ink2); paint-order: stroke; stroke: var(--surface); stroke-width: 2.5px;
+              stroke-linejoin: round; }
+  #map .starlab { font-size: 13px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: var(--surface);
+                  stroke-width: 3px; stroke-linejoin: round; }
+  #map .bh { cursor: grab; }
+  #map .bh:active { cursor: grabbing; }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 0; font-size: 12.5px; color: var(--ink2); }
+  .key span { display: inline-flex; align-items: center; gap: 5px; }
+  .key svg { width: 16px; height: 16px; flex: none; }
+  .cbar { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12px; color: var(--ink2); flex-wrap: wrap; }
+  .cbar .bands { display: flex; height: 12px; border-radius: 3px; overflow: hidden; flex: 1 1 220px; min-width: 0; }
+  .cbar .bands div { flex: 1; }
+  .cbar .ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); width: 100%; padding: 0 2px; }
+  .big { font-size: 2.0rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .sub { color: var(--ink2); font-size: 13.5px; }
+  .num { font-variant-numeric: tabular-nums; }
+  #bars { width: 100%; display: block; margin: 6px 0 2px; }
+  #bars text { font-size: 12px; fill: var(--ink2); font-variant-numeric: tabular-nums; }
+  .row { margin: 12px 0 0; }
+  label.ctl { display: block; font-size: 13.5px; color: var(--ink2); margin: 10px 0 2px; min-width: 0; max-width: 100%; }
+  label.ctl b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; accent-color: var(--blue); }
+  .marks { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+  .stars { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .stars label { display: inline-flex; align-items: center; gap: 4px; font-size: 13.5px; padding: 2px 8px;
+                 border: 1px solid var(--axis); border-radius: 14px; cursor: pointer; }
+  button { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis);
+           border-radius: 6px; padding: 4px 10px; cursor: pointer; margin: 4px 6px 0 0; }
+  button:hover { border-color: var(--ink2); }
+  .verdicts { list-style: none; padding: 0; margin: 6px 0 0; font-size: 13.5px; }
+  .verdicts li { padding: 4px 0; border-top: 1px solid var(--grid); display: flex; justify-content: space-between; gap: 10px; }
+  .verdicts li span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+  .ok { color: var(--good); font-weight: 600; } .no { color: var(--bad); font-weight: 600; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 3px 4px; border-top: 1px solid var(--grid); }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--ink2); font-weight: 600; }
+  .notes { margin-top: 18px; color: var(--ink2); font-size: 14px; max-width: 80ch; }
+  .notes h2 { color: var(--ink); }
+  #dark[hidden], #point[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Weigh the black hole in ω Centauri</h1>
+  <p class="lede">Seven stars at the centre of ω Centauri move faster than the cluster's escape
+  speed. Something must hold them in. Drag the black hole (●) around them: the number says how
+  heavy it must be, from where it sits, to keep every chosen star bound. The colours map that
+  number over the sky, and ★ marks where it is least.</p>
+
+  <div class="layout">
+    <section class="card mapcard">
+      <div id="mapwrap">
+        <canvas id="heat"></canvas>
+        <svg id="map" role="img" aria-label="Map of the inner arcseconds of omega Centauri with the fast stars and the black hole"></svg>
+      </div>
+      <div class="cbar" aria-hidden="true">
+        <span>least mass (M☉)</span>
+        <div style="flex:1 1 240px;min-width:0">
+          <div class="bands" id="bands"></div>
+          <div class="ticks" id="bandticks"></div>
+        </div>
+      </div>
+      <div class="key" id="key"></div>
+    </section>
+
+    <section class="card panel">
+      <div class="sub" id="where">From the marker</div>
+      <div class="big" id="mass" aria-live="polite">–</div>
+      <div class="sub" id="setby"></div>
+      <svg id="bars" role="img" aria-label="Mass each star needs"></svg>
+      <div class="sub" id="lightest"></div>
+      <button id="go">Move the black hole to ★</button>
+      <button id="reset">Reset everything</button>
+
+      <div id="point">
+        <h2 class="row">What else says how heavy</h2>
+        <p class="sub">The number above is a least mass: a heavier hole holds the stars too, so a test is passed when it allows some mass at or above it.</p>
+        <ul class="verdicts" id="verdicts"></ul>
+      </div>
+      <div id="dark" hidden>
+        <h2 class="row">A cluster of dark remnants instead</h2>
+        <p class="sub" id="darktext"></p>
+        <table id="life"></table>
+      </div>
+
+      <h2 class="row">Change the assumptions</h2>
+      <label class="ctl" for="vesc">Escape speed of the cluster itself: <b id="vescv"></b></label>
+      <input id="vesc" type="range" min="0" max="100" step="0.5">
+      <div class="marks"><span>0: bound to the hole alone</span><span>62 H24</span><span>100</span></div>
+      <label class="ctl" for="dist">Distance: <b id="distv"></b></label>
+      <input id="dist" type="range" min="4.6" max="6.0" step="0.01">
+      <div class="marks"><span>4.6 kpc</span><span>5.43 (Baumgardt)</span><span>6.0</span></div>
+      <label class="ctl" for="scale">Size of the dark mass (Plummer scale): <b id="scalev"></b></label>
+      <input id="scale" type="range" min="0" max="100" step="1">
+      <div class="marks"><span>a point (black hole)</span><span>0.01 pc</span><span>0.1 pc</span></div>
+      <div class="ctl">Stars that must stay bound:</div>
+      <div class="stars" id="stars"></div>
+      <button id="five">H24's robust five</button><button id="seven">All seven</button>
+    </section>
+
+  <section class="notes">
+    <h2>How this works</h2>
+    <p>A star at distance r from a mass M escapes if v² &gt; 2GM/r. Hubble measures only the
+    motion across the sky and the distance across the sky, both smaller than the true ones, so
+    every trial position gives a lower limit. The cluster's own stars help: with escape speed
+    v<sub>esc</sub>, a star stays bound if M &gt; (v² − v<sub>esc</sub>²) r / 2G (Häberle et al.
+    2024's condition, as corrected). Each star gives a cone of mass around itself, and the hole
+    must sit where the highest cone is lowest. A dark cluster of scale a deepens the potential
+    by GM/√(r² + a²) instead, so it needs more mass the larger it is. Such a cluster also
+    relaxes and evaporates: its members trade energy and get kicked out within ~135
+    relaxation times.</p>
+    <p>Data: the 1.4-million-star oMEGACat II catalogue (Häberle et al. 2024, ApJ 970, 192); the
+    stars' speeds here are from that catalogue at the chosen distance. The comparisons are from
+    Häberle et al. 2024 (Nature 631, 285), Hénault-Brunet, Hayduk &amp; Thompson 2026
+    (arXiv:2612.05975), Bañares-Hernández et al. 2025 (A&amp;A 693, A104) and this project's
+    Jeans models of 105,000 proper motions and 6,100 line-of-sight velocities (oMEGACat VI).
+    The page's arithmetic is checked against the project's Python code. Part of the I13
+    project of an astrophysics atlas.</p>
+  </section>
+  </div>
+</main>
+
+<script>// The physics of the I13 explorer page: a line-by-line port of minmass.cones and
+// minmass.minimum, of alternatives._required / relaxation_time / maxwell_tail, and of
+// the interpolations the page needs. explorer.py runs this file under node and checks
+// every function against the Python modules; the page inlines it unchanged.
+(function (root) {
+  "use strict";
+
+  const G = 4.300917270e-3;                 // pc (km/s)^2 / Msun (config.G_PC)
+  const K = 4.740470463533348;              // km/s per (mas/yr x kpc) (config.KMS_PER_MASYR_KPC)
+  const ARCSEC_PER_RAD = 206264.80624709636;
+  const T_UNIT_YR = 3.0856775814913673e13 / (365.25 * 86400.0);   // 1 pc/(km/s) in years
+  const PLUMMER_RH = 1.0 / Math.sqrt(Math.pow(2.0, 2.0 / 3.0) - 1.0);  // half-mass radius / a
+
+  /** Speed on the sky (km/s) of a star with total proper motion mu (mas/yr) at dist (kpc). */
+  function speed(mu, dist) { return K * mu * dist; }
+
+  /**
+   * The least mass each star asks for, if the black hole (or a Plummer sphere of scale
+   * a pc; a = 0 is a point) sits at (x, y) arcsec east/north of the AvdM10 centre:
+   *   M_i > (v_i^2 - vesc^2) sqrt(r_i^2 + a^2) / 2G      (H24's condition; vesc = 0: bound alone)
+   */
+  function cones(stars, x, y, vesc, dist, a) {
+    const pc = dist * 1e3 / ARCSEC_PER_RAD;
+    const out = new Array(stars.length);
+    for (let i = 0; i < stars.length; i++) {
+      const s = stars[i];
+      const v = K * s.mu * dist;
+      const r = Math.hypot(x - s.xi, y - s.eta) * pc;
+      const reff = a > 0 ? Math.sqrt(r * r + a * a) : r;
+      out[i] = Math.max(v * v - vesc * vesc, 0.0) * reff / (2 * G);
+    }
+    return out;
+  }
+
+  /** The highest cone at (x, y): the mass that binds every star from there. */
+  function need(stars, x, y, vesc, dist, a) {
+    const c = cones(stars, x, y, vesc, dist, a);
+    let m = 0;
+    for (const v of c) if (v > m) m = v;
+    return m;
+  }
+
+  /** Nelder-Mead in 2D (scipy's defaults: reflection 1, expansion 2, contraction 0.5, shrink 0.5). */
+  function nelderMead(f, x0, step, tol, maxIter) {
+    let simplex = [x0.slice(), [x0[0] + step, x0[1]], [x0[0], x0[1] + step]];
+    let vals = simplex.map(f);
+    for (let it = 0; it < maxIter; it++) {
+      const order = [0, 1, 2].sort((i, j) => vals[i] - vals[j]);
+      simplex = order.map(i => simplex[i]);
+      vals = order.map(i => vals[i]);
+      const spread = Math.max(Math.abs(simplex[1][0] - simplex[0][0]), Math.abs(simplex[2][0] - simplex[0][0]),
+                              Math.abs(simplex[1][1] - simplex[0][1]), Math.abs(simplex[2][1] - simplex[0][1]));
+      if (spread < tol && Math.abs(vals[2] - vals[0]) < Math.max(1e-9, 1e-9 * Math.abs(vals[0]))) break;
+      const c = [(simplex[0][0] + simplex[1][0]) / 2, (simplex[0][1] + simplex[1][1]) / 2];
+      const xr = [c[0] + (c[0] - simplex[2][0]), c[1] + (c[1] - simplex[2][1])];
+      const fr = f(xr);
+      if (fr < vals[0]) {
+        const xe = [c[0] + 2 * (c[0] - simplex[2][0]), c[1] + 2 * (c[1] - simplex[2][1])];
+        const fe = f(xe);
+        if (fe < fr) { simplex[2] = xe; vals[2] = fe; } else { simplex[2] = xr; vals[2] = fr; }
+      } else if (fr < vals[1]) {
+        simplex[2] = xr; vals[2] = fr;
+      } else {
+        const outside = fr < vals[2];
+        const xc = outside ? [c[0] + 0.5 * (xr[0] - c[0]), c[1] + 0.5 * (xr[1] - c[1])]
+                           : [c[0] + 0.5 * (simplex[2][0] - c[0]), c[1] + 0.5 * (simplex[2][1] - c[1])];
+        const fc = f(xc);
+        if (fc < (outside ? fr : vals[2])) { simplex[2] = xc; vals[2] = fc; }
+        else {
+          for (let k = 1; k < 3; k++) {
+            simplex[k] = [simplex[0][0] + 0.5 * (simplex[k][0] - simplex[0][0]),
+                          simplex[0][1] + 0.5 * (simplex[k][1] - simplex[0][1])];
+            vals[k] = f(simplex[k]);
+          }
+        }
+      }
+    }
+    const i = vals[0] <= vals[1] && vals[0] <= vals[2] ? 0 : (vals[1] <= vals[2] ? 1 : 2);
+    return { x: simplex[i], f: vals[i] };
+  }
+
+  /**
+   * The minimax point: where the highest cone is lowest. A 161 x 161 grid over the
+   * stars' box +-1", then Nelder-Mead from the best node (as minmass.minimum).
+   */
+  function lightest(stars, vesc, dist, a) {
+    if (!stars.length) return { mass: 0, x: 0, y: 0, binding: null };
+    const xs = stars.map(s => s.xi), ys = stars.map(s => s.eta);
+    const x0 = Math.min(...xs) - 1, x1 = Math.max(...xs) + 1;
+    const y0 = Math.min(...ys) - 1, y1 = Math.max(...ys) + 1;
+    const n = 161;
+    let best = [Infinity, 0, 0];
+    for (let i = 0; i < n; i++) {
+      const x = x0 + (x1 - x0) * i / (n - 1);
+      for (let j = 0; j < n; j++) {
+        const y = y0 + (y1 - y0) * j / (n - 1);
+        const m = need(stars, x, y, vesc, dist, a);
+        if (m < best[0]) best = [m, x, y];
+      }
+    }
+    const f = p => need(stars, p[0], p[1], vesc, dist, a);
+    // the minimum sits on a kink where two cones meet; a simplex can stall in that
+    // V-shaped valley, so restart it with shrinking steps from the best point so far
+    let res = { x: [best[1], best[2]], f: best[0] };
+    for (const step of [0.05, 0.01, 0.002, 4e-4, 1e-4]) {
+      const r = nelderMead(f, res.x, step, 1e-8, 4000);
+      if (r.f <= res.f) res = r;
+    }
+    const c = cones(stars, res.x[0], res.x[1], vesc, dist, a);
+    let k = 0;
+    for (let i = 1; i < c.length; i++) if (c[i] > c[k]) k = i;
+    // the minimum is where two or three cones meet: name every star within 0.1% of the top
+    const binders = stars.filter((s, i) => c[i] >= c[k] * (1 - 1e-3) && c[i] > 0).map(s => s.name);
+    return { mass: res.f, x: res.x[0], y: res.x[1], binding: stars[k].name,
+             binders: binders.length ? binders : [stars[k].name] };
+  }
+
+  /** "A", "A and C", "A, C and F". */
+  function listNames(names) {
+    return names.length < 2 ? names.join("") : names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+  }
+
+  /** Fraction of a Maxwellian (1D dispersion 1) faster than x (twice the RMS speed: 0.0074). */
+  function maxwellTail(x) {
+    if (x === undefined) x = 2 * Math.sqrt(3);
+    return erfc(x / Math.SQRT2) + Math.sqrt(2 / Math.PI) * x * Math.exp(-x * x / 2);
+  }
+
+  /** erfc to ~1e-15 (continued fraction for large x, series for small). */
+  function erfc(x) {
+    if (x < 0) return 2 - erfc(-x);
+    if (x < 2.5) {           // erf series
+      let sum = x, term = x, n = 0;
+      while (Math.abs(term) > 1e-17 * Math.abs(sum)) {
+        n += 1;
+        term *= -x * x / n;
+        sum += term / (2 * n + 1);
+      }
+      return 1 - 2 / Math.sqrt(Math.PI) * sum;
+    }
+    // Lentz continued fraction for erfc
+    let f = x, C = x, D = 0, tiny = 1e-300;
+    for (let i = 1; i < 300; i++) {
+      const an = i / 2;
+      D = x + an * D; if (Math.abs(D) < tiny) D = tiny; D = 1 / D;
+      C = x + an / C; if (Math.abs(C) < tiny) C = tiny;
+      const delta = C * D; f *= delta;
+      if (Math.abs(delta - 1) < 1e-16) break;
+    }
+    return Math.exp(-x * x) / (f * Math.sqrt(Math.PI));
+  }
+
+  /** Spitzer's half-mass relaxation time (yr) of N = mTotal/mEach equal masses (gamma = 0.11). */
+  function relaxationTime(mTotal, mEach, rHalfPc, gamma) {
+    if (gamma === undefined) gamma = 0.11;
+    const n = mTotal / mEach;
+    const t = 0.138 * Math.sqrt(n) * Math.pow(rHalfPc, 1.5) / (Math.sqrt(mEach * G) * Math.log(gamma * n));
+    return t * T_UNIT_YR;
+  }
+
+  /** Lifetimes of a Plummer cluster of mass m (Msun), scale a (pc), made of remnants of mass mEach. */
+  function lifetimes(m, a, mEach) {
+    const trh = relaxationTime(m, mEach, PLUMMER_RH * a);
+    return { n: m / mEach, t_rh_yr: trh, t_cc_yr: 15 * trh, t_evap_yr: trh / maxwellTail() };
+  }
+
+  /** Linear interpolation of y(x) on a sorted grid, clamped at the ends. */
+  function interp(x, xs, ys) {
+    if (x <= xs[0]) return ys[0];
+    if (x >= xs[xs.length - 1]) return ys[ys.length - 1];
+    let i = 1;
+    while (xs[i] < x) i++;
+    const t = (x - xs[i - 1]) / (xs[i] - xs[i - 1]);
+    return ys[i - 1] + t * (ys[i] - ys[i - 1]);
+  }
+
+  /**
+   * The Jeans 3-sigma limit on a compact component of scale a pc (jeans.compact_plane):
+   * interpolated in log a between the tabulated scales (a = 0 is the point mass).
+   */
+  function jeansLimit(a, table) {
+    const aa = table.a_pc, lim = table.limit;
+    if (a <= aa[1]) {            // between the point and the first finite scale: linear in a
+      return interp(a, [0, aa[1]], [lim[0], lim[1]]);
+    }
+    const la = aa.slice(1).map(Math.log), ll = lim.slice(1).map(Math.log);
+    return Math.exp(interp(Math.log(a), la, ll));
+  }
+
+  /** Delta chi^2 of a black hole of mass m in a Jeans family (rows of m_bh, chi2), log-interpolated. */
+  function deltaChi2(m, fam) {
+    const ms = fam.m_bh, cs = fam.dchi2;
+    if (m <= 0) return cs[0];
+    if (m <= ms[1]) return interp(m, [0, ms[1]], [cs[0], cs[1]]);
+    return interp(Math.log(m), ms.slice(1).map(Math.log), cs.slice(1));
+  }
+
+  /**
+   * A least mass m is a lower limit: any heavier hole holds the stars too. The smallest
+   * Delta chi^2 a Jeans family gives to a mass at or above m (its minimum is at fam.best).
+   */
+  function deltaChi2Above(m, fam) {
+    return m <= fam.best ? 0 : deltaChi2(m, fam);
+  }
+
+  const api = { G, K, T_UNIT_YR, PLUMMER_RH, speed, cones, need, lightest, listNames, nelderMead, maxwellTail,
+                erfc, relaxationTime, lifetimes, interp, jeansLimit, deltaChi2, deltaChi2Above };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.Core = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>const DATA = {"stars":[{"name":"A","xi":-0.260392,"eta":-0.050664,"pmra":3.56292,"pmdec":2.56436,"mu":4.3897997,"smu":0.04431,"r":0.2653,"robust":true},{"name":"B","xi":0.135,"eta":-0.519728,"pmra":2.16684,"pmdec":1.41528,"mu":2.5880906,"smu":0.15894,"r":0.537,"robust":false},{"name":"C","xi":-0.47586,"eta":0.727928,"pmra":1.11688,"pmdec":3.51364,"mu":3.6868804,"smu":0.06578,"r":0.8697,"robust":true},{"name":"D","xi":0.002968,"eta":0.885976,"pmra":2.55884,"pmdec":-1.61704,"mu":3.026959,"smu":0.07623,"r":0.886,"robust":true},{"name":"E","xi":1.155,"eta":-0.666368,"pmra":-2.14908,"pmdec":1.63808,"mu":2.7021937,"smu":0.02982,"r":1.3334,"robust":true},{"name":"F","xi":2.13918,"eta":1.10496,"pmra":0.43628,"pmdec":-2.58352,"mu":2.6200984,"smu":0.01571,"r":2.4077,"robust":true},{"name":"G","xi":-1.701484,"eta":1.839336,"pmra":-1.31744,"pmdec":2.20724,"mu":2.5705168,"smu":0.07292,"r":2.5056,"robust":false}],"robust":["A","C","D","E","F"],"vesc":62.0,"dist":5.43,"arrow_years":300,"age_gyr":12,"centres":{"avdm10":{"xi":0.0,"eta":0.0},"h24_minmass":{"xi":-0.346794,"eta":0.22624},"h24_mcmc":{"xi":0.645901,"eta":0.418119},"hb26":{"xi":0.050689,"eta":0.44}},"compare":{"h24_mcmc99":21100.0,"hb26_med":45000.0,"hb26_lo":38000.0,"hb26_hi":57000.0,"hb26_99":32000.0,"bh25_3sigma":6000.0},"jeans_baseline":{"m_bh":[0.0,300.0,344.43,395.44,454.0,521.23,598.42,687.04,788.79,905.6,1039.72,1193.69,1370.47,1573.43,1806.44,2073.96,2381.1,2733.73,3138.57,3603.37,4137.01,4749.67,5453.06,6260.63,7187.78,8252.24,9474.34,10877.43,12488.3,14337.73,16461.05,18898.82,21697.6,24910.87,28599.99,32835.45,37698.16,43281.0,49690.61,57049.45,65498.08,75197.9,86334.19,99119.69,113798.63,130651.42,150000.0],"dchi2":[4.9805,4.9028,4.8916,4.8789,4.8643,4.8478,4.8291,4.8079,4.765,4.7162,4.6609,4.5986,4.5284,4.4496,4.3617,4.2639,4.1559,4.0375,3.9089,3.771,3.6253,3.4628,3.1871,2.9049,2.6259,2.3529,1.9328,1.5678,1.1188,0.7069,0.3115,0.0,0.0569,0.9355,2.1874,5.5996,11.3011,20.021,31.3333,47.5342,72.3817,107.4841,153.6199,213.932,290.7989,386.4574,503.2199],"best":18898.82,"lo3":0.0,"hi3":35735.59},"jeans_mfl":{"m_bh":[0.0,300.0,344.43,395.44,454.0,521.23,598.42,687.04,788.79,905.6,1039.72,1193.69,1370.47,1573.43,1806.44,2073.96,2381.1,2733.73,3138.57,3603.37,4137.01,4749.67,5453.06,6260.63,7187.78,8252.24,9474.34,10877.43,12488.3,14337.73,16461.05,18898.82,21697.6,24910.87,28599.99,32835.45,37698.16,43281.0,49690.61,57049.45,65498.08,75197.9,86334.19,99119.69,113798.63,130651.42,150000.0],"dchi2":[132.4354,130.1623,129.8275,129.4436,129.0036,128.4994,127.9218,127.2604,126.5033,125.637,124.6463,123.514,122.2208,120.745,119.0624,117.1461,114.9665,112.491,109.6845,106.5093,102.9256,98.8927,94.3698,89.3185,83.7051,77.5049,70.7074,63.3236,55.3957,47.009,38.3074,29.5116,20.9403,13.0337,6.3765,1.7202,0.0,2.3436,10.0721,24.6908,47.8744,81.4468,127.3586,187.6708,264.5377,360.1962,476.9587],"best":37698.16,"lo3":27146.15,"hi3":48801.43},"compact":{"a_pc":[0.0,0.01,0.0193818,0.0375656,0.072809,0.141117,0.273511,0.530115],"limit":[35829.57,35954.42,36202.18,36874.08,38453.13,42479.67,52225.17,76611.82]},"remnants":[["black holes, 20 M☉",20.0],["black holes, 10 M☉",10.0],["neutron stars, 1.4 M☉",1.4],["white dwarfs, 0.6 M☉",0.6]]};</script>
+<script>
+"use strict";
+(function () {
+  const C = window.Core;
+  const $ = id => document.getElementById(id);
+  const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const dark = () => {
+    const t = document.documentElement.getAttribute("data-theme");
+    return t === "dark" || (t !== "light" && !!window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  };
+  const fmt = m => m >= 1e5 ? Math.round(m / 1e3).toLocaleString("en-US") + ",000"
+                    : (m >= 1e4 ? (Math.round(m / 100) * 100).toLocaleString("en-US")
+                    : Math.round(m).toLocaleString("en-US"));
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs, parent) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+
+  // map extent (arcsec): east to the left
+  const X0 = 2.9, X1 = -2.5, Y0 = -1.6, Y1 = 2.6;
+  const BOUNDS = [5e3, 1e4, 2e4, 5e4, 1e5, 2e5];
+  const RAMP_L = ["#eef4fc", "#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95"];
+  const RAMP_D = ["#1b2533", "#1d3150", "#21436f", "#285a94", "#3474ba", "#5a96dc", "#94bdf0"];
+  const DEFAULT = { x: 0, y: 0, vesc: DATA.vesc, dist: DATA.dist, s: 0, use: DATA.robust.slice() };
+  const state = JSON.parse(JSON.stringify(DEFAULT));
+
+  const starsUsed = () => DATA.stars.filter(s => state.use.includes(s.name));
+  // chosen stars faster than escape: with none, no position is lighter than another
+  const fastStars = () => starsUsed().filter(s => C.speed(s.mu, state.dist) > state.vesc);
+  const scaleA = () => state.s <= 0 ? 0 : Math.pow(10, -3 + 2 * state.s / 100);
+
+  // ---------------------------------------------------------------- controls
+  const box = $("stars");
+  DATA.stars.forEach(s => {
+    const lab = document.createElement("label");
+    const cb = document.createElement("input");
+    cb.type = "checkbox"; cb.value = s.name; cb.id = "use" + s.name;
+    lab.appendChild(cb);
+    lab.appendChild(document.createTextNode(" " + s.name + (s.robust ? "" : " (weak)")));
+    lab.title = `${s.name}: ${s.mu.toFixed(3)} ± ${s.smu.toFixed(3)} mas/yr, ${s.r.toFixed(2)}″ from the centre`;
+    box.appendChild(lab);
+    cb.addEventListener("change", () => {
+      state.use = DATA.stars.map(t => t.name).filter(n => $("use" + n).checked);
+      update(true);
+    });
+  });
+  function syncControls() {
+    $("vesc").value = state.vesc; $("dist").value = state.dist; $("scale").value = state.s;
+    DATA.stars.forEach(s => { $("use" + s.name).checked = state.use.includes(s.name); });
+  }
+  $("vesc").addEventListener("input", e => { state.vesc = +e.target.value; update(true); });
+  $("dist").addEventListener("input", e => { state.dist = +e.target.value; update(true); });
+  $("scale").addEventListener("input", e => { state.s = +e.target.value; update(true); });
+  $("five").addEventListener("click", () => { state.use = DATA.robust.slice(); syncControls(); update(true); });
+  $("seven").addEventListener("click", () => { state.use = DATA.stars.map(s => s.name); syncControls(); update(true); });
+  $("reset").addEventListener("click", () => { Object.assign(state, JSON.parse(JSON.stringify(DEFAULT))); syncControls(); update(true); });
+  $("go").addEventListener("click", () => { if (best && fastStars().length) { state.x = best.x; state.y = best.y; update(false); } });
+
+  // ---------------------------------------------------------------- map
+  const svg = $("map"), canvas = $("heat"), wrap = $("mapwrap");
+  let W = 600, H = 470, best = null;
+  const sx = x => (x - X0) / (X1 - X0) * W;
+  const sy = y => (Y1 - y) / (Y1 - Y0) * H;
+  const ix = px => X0 + px / W * (X1 - X0);
+  const iy = py => Y1 - py / H * (Y1 - Y0);
+
+  function band(m) { let k = 0; while (k < BOUNDS.length && m >= BOUNDS[k]) k++; return k; }
+
+  function drawHeat() {
+    const ramp = dark() ? RAMP_D : RAMP_L;
+    const rgb = ramp.map(h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]);
+    const nx = Math.max(120, Math.round(W / 3)), ny = Math.max(90, Math.round(H / 3));
+    canvas.width = nx; canvas.height = ny;
+    canvas.style.width = W + "px"; canvas.style.height = H + "px";
+    const ctx = canvas.getContext("2d");
+    const img = ctx.createImageData(nx, ny);
+    const st = starsUsed(), a = scaleA();
+    for (let j = 0; j < ny; j++) {
+      const y = Y1 - (j + 0.5) / ny * (Y1 - Y0);
+      for (let i = 0; i < nx; i++) {
+        const x = X0 + (i + 0.5) / nx * (X1 - X0);
+        const c = rgb[band(C.need(st, x, y, state.vesc, state.dist, a))];
+        const p = 4 * (j * nx + i);
+        img.data[p] = c[0]; img.data[p + 1] = c[1]; img.data[p + 2] = c[2]; img.data[p + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    // colour key
+    const bands = $("bands"); bands.innerHTML = "";
+    ramp.forEach(h => { const d = document.createElement("div"); d.style.background = h; bands.appendChild(d); });
+    $("bandticks").innerHTML = ["", "5k", "10k", "20k", "50k", "100k", "200k", ""].map(t => `<span>${t}</span>`).join("");
+  }
+
+  function marker(shape, x, y, size, color, fill, parent) {
+    const X = sx(x), Y = sy(y), s = size;
+    if (shape === "plus") {
+      el("path", { d: `M${X - s} ${Y}H${X + s}M${X} ${Y - s}V${Y + s}`, stroke: color, "stroke-width": 2.2, fill: "none" }, parent);
+    } else if (shape === "diamond") {
+      el("path", { d: `M${X} ${Y - s}L${X + s} ${Y}L${X} ${Y + s}L${X - s} ${Y}Z`, stroke: color, "stroke-width": 2, fill }, parent);
+    } else if (shape === "square") {
+      el("rect", { x: X - s * 0.8, y: Y - s * 0.8, width: 1.6 * s, height: 1.6 * s, stroke: color, "stroke-width": 2, fill }, parent);
+    } else if (shape === "triangle") {
+      el("path", { d: `M${X} ${Y - s}L${X + s * 0.95} ${Y + s * 0.7}L${X - s * 0.95} ${Y + s * 0.7}Z`, stroke: color, "stroke-width": 2, fill }, parent);
+    } else if (shape === "star") {
+      let d = "";
+      for (let k = 0; k < 10; k++) {
+        const r = k % 2 ? s * 0.45 : s, t = -Math.PI / 2 + k * Math.PI / 5;
+        d += (k ? "L" : "M") + (X + r * Math.cos(t)).toFixed(2) + " " + (Y + r * Math.sin(t)).toFixed(2);
+      }
+      el("path", { d: d + "Z", stroke: css("--surface"), "stroke-width": 1.2, fill: color }, parent);
+    }
+  }
+
+  // label offsets (px, from the point to the text's left baseline) chosen not to collide
+  const LABEL = { A: [8, 16], B: [8, 16], C: [8, -8], D: [-14, -9], E: [8, -8], F: [8, -8], G: [8, -8] };
+
+  function drawMap() {
+    svg.innerHTML = "";
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.setAttribute("width", W); svg.setAttribute("height", H);
+    const ink = css("--ink"), ink2 = css("--ink2"), orange = css("--orange"), blue = css("--blue"),
+          violet = css("--violet"), surface = css("--surface"), axis = css("--axis");
+    // axes: ticks every arcsecond
+    const g = el("g", {}, svg);
+    for (let x = -2; x <= 2; x++) {
+      el("line", { x1: sx(x), x2: sx(x), y1: H - 5, y2: H, stroke: axis }, g);
+      const t = el("text", { x: sx(x), y: H - 8, "text-anchor": "middle" }, g); t.textContent = (x > 0 ? "+" : "") + x + "″";
+    }
+    for (let y = -1; y <= 2; y++) {
+      el("line", { x1: 0, x2: 5, y1: sy(y), y2: sy(y), stroke: axis }, g);
+      const t = el("text", { x: 8, y: sy(y) + 4 }, g); t.textContent = (y > 0 ? "+" : "") + y + "″";
+    }
+    const tE = el("text", { x: 8, y: 16 }, g); tE.textContent = "← east";
+    const tN = el("text", { x: 62, y: 16 }, g); tN.textContent = "north ↑";
+    // where the cones bind: a dashed line to the star that sets the mass
+    const st = starsUsed(), a = scaleA();
+    if (st.length) {
+      const c = C.cones(st, state.x, state.y, state.vesc, state.dist, a);
+      let k = 0; for (let i = 1; i < c.length; i++) if (c[i] > c[k]) k = i;
+      if (c[k] > 0) el("line", { x1: sx(state.x), y1: sy(state.y), x2: sx(st[k].xi), y2: sy(st[k].eta),
+                                 stroke: ink, "stroke-width": 1.3, "stroke-dasharray": "4 3" }, svg);
+    }
+    // centres
+    const cen = DATA.centres;
+    marker("plus", cen.avdm10.xi, cen.avdm10.eta, 7, ink, "none", svg);
+    marker("diamond", cen.h24_minmass.xi, cen.h24_minmass.eta, 6, blue, "none", svg);
+    marker("square", cen.h24_mcmc.xi, cen.h24_mcmc.eta, 6, blue, "none", svg);
+    marker("triangle", cen.hb26.xi, cen.hb26.eta, 7, violet, "none", svg);
+    // stars with 300 years of motion
+    DATA.stars.forEach(s => {
+      const on = state.use.includes(s.name);
+      const col = on ? orange : css("--muted");
+      const t = DATA.arrow_years / 1000;
+      const x2 = s.xi + s.pmra * t, y2 = s.eta + s.pmdec * t;
+      const ang = Math.atan2(sy(y2) - sy(s.eta), sx(x2) - sx(s.xi));
+      el("line", { x1: sx(s.xi), y1: sy(s.eta), x2: sx(x2), y2: sy(y2), stroke: col, "stroke-width": 1.8 }, svg);
+      const hx = sx(x2), hy = sy(y2), L = 8;
+      el("path", { d: `M${hx} ${hy}L${hx - L * Math.cos(ang - 0.4)} ${hy - L * Math.sin(ang - 0.4)}L${hx - L * Math.cos(ang + 0.4)} ${hy - L * Math.sin(ang + 0.4)}Z`, fill: col }, svg);
+      el("circle", { cx: sx(s.xi), cy: sy(s.eta), r: 6, fill: s.robust && on ? col : surface, stroke: col, "stroke-width": 2 }, svg);
+      const [dx, dy] = LABEL[s.name];
+      const lab = el("text", { x: sx(s.xi) + dx, y: sy(s.eta) + dy, class: "starlab" }, svg);
+      lab.textContent = s.name;
+    });
+    // the lightest point and the black hole
+    if (best && fastStars().length) marker("star", best.x, best.y, 9, ink, ink, svg);
+    const bh = el("g", { class: "bh", tabindex: 0, role: "slider", "aria-label": "black hole position, arrow keys move it" }, svg);
+    el("circle", { cx: sx(state.x), cy: sy(state.y), r: 18, fill: "transparent" }, bh);
+    el("circle", { cx: sx(state.x), cy: sy(state.y), r: 8, fill: ink, stroke: surface, "stroke-width": 2.5 }, bh);
+  }
+
+  function key() {
+    const ink = css("--ink"), orange = css("--orange"), blue = css("--blue"), violet = css("--violet"), surface = css("--surface");
+    const item = (svgInner, text) => `<span><svg viewBox="0 0 16 16">${svgInner}</svg>${text}</span>`;
+    $("key").innerHTML = [
+      item(`<circle cx="8" cy="8" r="5.5" fill="${ink}" stroke="${surface}" stroke-width="2"/>`, "black hole (drag me)"),
+      item(`<path d="M8 1.5L9.6 6.2L14.5 6.2L10.5 9.1L12 13.8L8 10.9L4 13.8L5.5 9.1L1.5 6.2L6.4 6.2Z" fill="${ink}"/>`, "lightest position"),
+      item(`<circle cx="8" cy="8" r="5" fill="${orange}" stroke="${orange}" stroke-width="2"/>`, "fast star, &gt; 3σ"),
+      item(`<circle cx="8" cy="8" r="5" fill="${surface}" stroke="${orange}" stroke-width="2"/>`, "fast star, &lt; 3σ"),
+      item(`<path d="M2 8H14M8 2V14" stroke="${ink}" stroke-width="2"/>`, "AvdM10 centre"),
+      item(`<path d="M8 2L14 8L8 14L2 8Z" stroke="${blue}" stroke-width="2" fill="none"/>`, "H24 least-mass point"),
+      item(`<rect x="3" y="3" width="10" height="10" stroke="${blue}" stroke-width="2" fill="none"/>`, "H24 MCMC"),
+      item(`<path d="M8 2L14 13H2Z" stroke="${violet}" stroke-width="2" fill="none"/>`, "HB26 Kepler"),
+    ].join("") + `<span>arrows: ${DATA.arrow_years} years of motion</span>`;
+  }
+
+  // dragging (mouse, pen, touch) and keyboard
+  let dragging = false;
+  function toData(ev) {
+    const r = svg.getBoundingClientRect();
+    return [ix((ev.clientX - r.left) * W / r.width), iy((ev.clientY - r.top) * H / r.height)];
+  }
+  svg.addEventListener("pointerdown", ev => {
+    const [x, y] = toData(ev);
+    const near = Math.hypot(sx(x) - sx(state.x), sy(y) - sy(state.y)) < 28;
+    dragging = true;
+    svg.setPointerCapture(ev.pointerId);
+    if (!near) { state.x = x; state.y = y; update(false); }
+    ev.preventDefault();
+  });
+  svg.addEventListener("pointermove", ev => {
+    if (!dragging) return;
+    const [x, y] = toData(ev);
+    state.x = Math.min(Math.max(x, X1), X0); state.y = Math.min(Math.max(y, Y0), Y1);
+    update(false);
+  });
+  const stop = () => { dragging = false; };
+  svg.addEventListener("pointerup", stop); svg.addEventListener("pointercancel", stop);
+  svg.addEventListener("keydown", ev => {
+    const d = ev.shiftKey ? 0.2 : 0.05;
+    const mv = { ArrowLeft: [d, 0], ArrowRight: [-d, 0], ArrowUp: [0, d], ArrowDown: [0, -d] }[ev.key];
+    if (!mv) return;
+    state.x += mv[0]; state.y += mv[1]; update(false); ev.preventDefault();
+  });
+
+  // ---------------------------------------------------------------- readouts
+  function bars(st, c) {
+    const B = $("bars"); B.innerHTML = "";
+    const w = B.clientWidth || 360, rowH = 22, h = rowH * Math.max(st.length, 1) + 4;
+    B.setAttribute("viewBox", `0 0 ${w} ${h}`); B.setAttribute("height", h);
+    if (!st.length) return;
+    const max = Math.max(...c, 1), left = 30, right = 78;
+    const k = c.indexOf(Math.max(...c));
+    st.forEach((s, i) => {
+      const y = 2 + i * rowH;
+      const len = (w - left - right) * c[i] / max;
+      const t = el("text", { x: 0, y: y + 15 }, B); t.textContent = s.name;
+      el("rect", { x: left, y: y + 4, width: Math.max(len, 1), height: 13, rx: 2,
+                   fill: i === k ? css("--orange") : css("--axis") }, B);
+      const v = el("text", { x: left + len + 6, y: y + 15 }, B); v.textContent = fmt(c[i]);
+    });
+  }
+
+  function verdicts(m) {
+    // m is a least mass: a heavier hole holds the stars too, so a test passes
+    // when it allows some mass at or above m
+    const d = DATA.compare, items = [];
+    const jeansRow = (fam, text) => {
+      const dc = C.deltaChi2Above(m, fam);
+      items.push([text, dc <= 9 ? `<span class="ok">allowed</span>`
+                                : `<span class="no">excluded, ${Math.sqrt(dc).toFixed(1)}σ</span>`]);
+    };
+    const bj = DATA.jeans_baseline, mf = DATA.jeans_mfl;
+    jeansRow(bj, `Our dispersion-profile fit, with dark remnants: best ${fmt(bj.best)}, at most ${fmt(bj.hi3)} (3σ)`);
+    jeansRow(mf, `Same, if mass follows the light: ${fmt(mf.lo3)}–${fmt(mf.hi3)} (3σ)`);
+    items.push([`H24: least mass ~8,200; their MCMC, 99% above ${fmt(d.h24_mcmc99)}`,
+                m >= d.h24_mcmc99 ? "above both" : (m >= 8200 ? "between them" : "below both")]);
+    items.push([`HB26, Kepler orbits: ${fmt(d.hb26_med)} (68%: ${fmt(d.hb26_lo)}–${fmt(d.hb26_hi)}), 99% above ${fmt(d.hb26_99)}`,
+                m <= d.hb26_hi ? `<span class="ok">consistent</span>` : `<span class="no">heavier than their 68%</span>`]);
+    items.push([`Bañares-Hernández et al. 2025 (pulsars): below ${fmt(d.bh25_3sigma)} at 3σ`,
+                m <= d.bh25_3sigma ? `<span class="ok">allowed</span>` : `<span class="no">excluded</span>`]);
+    $("verdicts").innerHTML = items.map(([a, b]) => `<li><span>${a}</span><span>${b}</span></li>`).join("");
+  }
+
+  function darkPanel(m, a) {
+    const lim = C.jeansLimit(a, DATA.compact);
+    const au = a * 206264.80624709636;
+    $("darktext").innerHTML = `Binding the stars with a Plummer sphere of scale <b class="num">${a.toFixed(4)} pc</b>
+      (${fmt(au)} AU) takes at least <b class="num">${fmt(m)} M☉</b> from the marker. Our Jeans models allow
+      at most <b class="num">${fmt(lim)} M☉</b> at that scale (3σ): ` +
+      (m <= lim ? `<span class="ok">allowed</span>.` : `<span class="no">ruled out</span>.`) +
+      ` Packed that tightly, the remnants would trade energy and boil off:`;
+    const rows = DATA.remnants.map(([name, me]) => {
+      const L = C.lifetimes(m, a, me);
+      const t = y => y >= 1e9 ? (y / 1e9).toFixed(1) + " Gyr" : (y >= 1e6 ? (y / 1e6).toFixed(y < 1e7 ? 1 : 0) + " Myr"
+                    : Math.round(y / 1e3).toLocaleString("en-US") + " kyr");
+      return L.n < 3 ? `<tr><td>${name}</td><td colspan="3">fewer than 3 objects</td></tr>`
+        : `<tr><td>${name}</td><td>${Math.round(L.n).toLocaleString("en-US")}</td><td>${t(L.t_rh_yr)}</td><td>${t(L.t_evap_yr)}</td></tr>`;
+    });
+    $("life").innerHTML = `<tr><th>made of</th><th>number</th><th>relaxation</th><th>evaporates in</th></tr>` + rows.join("") +
+      `<tr><td colspan="4" class="sub">The cluster is ${DATA.age_gyr} billion years old.</td></tr>`;
+  }
+
+  function update(heavy) {
+    const st = starsUsed(), a = scaleA();
+    $("vescv").textContent = state.vesc.toFixed(1) + " km/s" + (state.vesc === 0 ? " (bound to the hole alone)" : "");
+    $("distv").textContent = state.dist.toFixed(2) + " kpc";
+    $("scalev").textContent = a === 0 ? "a point (a black hole)" : `${a.toFixed(4)} pc = ${fmt(a * 206264.8)} AU`;
+    if (heavy) {
+      best = st.length ? C.lightest(st, state.vesc, state.dist, a) : null;
+      drawHeat();
+    }
+    drawMap();
+    const c = st.length ? C.cones(st, state.x, state.y, state.vesc, state.dist, a) : [];
+    const m = c.length ? Math.max(...c) : 0;
+    const k = c.indexOf(m);
+    $("where").textContent = `From the marker, ${Math.abs(state.x).toFixed(2)}″ ${state.x >= 0 ? "east" : "west"} and ` +
+      `${Math.abs(state.y).toFixed(2)}″ ${state.y >= 0 ? "north" : "south"} of the AvdM10 centre, the ${a ? "dark cluster" : "black hole"} needs`;
+    $("mass").textContent = st.length ? `≥ ${fmt(m)} M☉` : "–";
+    $("setby").textContent = !st.length ? "Choose at least one star." :
+      (m > 0 ? `set by star ${st[k].name} (${C.speed(st[k].mu, state.dist).toFixed(1)} km/s). Each star's need:` :
+               "Every chosen star is slower than the escape speed: no extra mass is needed.");
+    bars(st, c);
+    const fast = fastStars();
+    $("lightest").innerHTML = !(best && fast.length) ? "" : best.mass < 0.5 ?
+      `★ Lightest position: on star ${fast[0].name}, the only chosen star faster than escape. Its distance across the sky is zero there, so no extra mass is needed.` :
+      `★ Lightest position: <b class="num">${fmt(best.mass)} M☉</b>, ${Math.hypot(best.x, best.y).toFixed(2)}″ from the AvdM10 centre (set by ${C.listNames(best.binders)}).`;
+    $("point").hidden = a > 0; $("dark").hidden = a === 0;
+    if (a === 0) verdicts(m); else darkPanel(m, a);
+  }
+
+  function resize() {
+    W = Math.max(280, Math.round(wrap.clientWidth));
+    H = Math.round(W * (Y1 - Y0) / (X0 - X1));
+    wrap.style.height = H + "px";
+    key(); update(true);
+  }
+  syncControls();
+  window.addEventListener("resize", resize);
+  if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", resize);
+  const themeWatch = new MutationObserver(resize);
+  themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  resize();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pillars of Creation compared</title>
+<meta name="claude:search" content="Before-and-after viewer for the Pillars of Creation in the Eagle Nebula. Drag a line across the picture or blink between Hubble 1995, Hubble 2014 and Webb 2022, all lined up on the same stars. Zoom into a jet, a shock ring and a pillar tip, see arrows for gas that moved, and read its speed. Dark page with one large picture; also called an image slider or blink comparator.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#0c1f25;--panel:#14323b;--line:#2b535e;--ink:#eef3ee;--soft:#b9cbc9;--pink:#ff8cc6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Avenir Next","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,36px) max(16px,3vw) 40px}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.05;margin:0 0 8px;font-weight:650;letter-spacing:-.01em}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:0 0 10px;font-weight:650}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--pink)}
+.lede{color:var(--soft);margin-bottom:18px}
+.work{display:grid;grid-template-columns:minmax(0,min(720px,76vh)) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+#stage{position:relative;aspect-ratio:1;width:100%;overflow:hidden;background:#000;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+#stage img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#bar{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--ink);pointer-events:none}
+#bar::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;border:2px solid var(--ink);background:rgba(12,31,37,.55)}
+.tag{position:absolute;bottom:10px;padding:3px 9px;background:rgba(6,18,22,.78);font-size:14px;pointer-events:none;max-width:46%}
+#tagA{left:10px}#tagB{right:10px;text-align:right}
+#tip{position:absolute;display:none;background:rgba(6,18,22,.92);padding:7px 10px;font-size:14px;line-height:1.35;pointer-events:none;max-width:230px;z-index:3}
+#where{color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums;min-height:1.6em;margin:6px 0 0;max-width:none}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--pink);background:transparent}
+.tabs,.act{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+button,select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);min-height:44px;padding:8px 14px;cursor:pointer;border-radius:3px}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--ink);color:#0c1f25;border-color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible,g:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+label{display:block;font-size:14px;color:var(--soft);margin:0 0 4px}
+select{width:100%;max-width:100%}
+.pick{display:grid;gap:10px;margin:0 0 14px}
+#note{color:var(--soft);font-size:15px}
+#say{min-height:7.5em}
+.band{background:var(--panel);margin:clamp(26px,4vw,48px) 0 0;padding:clamp(24px,3.6vw,44px) max(16px,3vw)}
+.band>div{max-width:1176px;margin:0 auto}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-weight:500;color:var(--soft);text-align:left;font-size:14px}
+td,th{padding:7px 8px 7px 0;border-bottom:1px solid var(--line)}
+td:nth-child(2),th:nth-child(2){text-align:right;padding-right:18px;white-space:nowrap}
+tbody tr{cursor:pointer}
+tbody tr:hover,tbody tr.on{background:rgba(255,140,198,.16)}
+.big{font-size:clamp(34px,5vw,54px);line-height:1;font-weight:650;margin:0 0 8px;color:var(--ink)}
+dl{margin:0}
+dt{font-weight:600;margin:14px 0 4px}
+dt:first-child{margin-top:0}
+dd{margin:0;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;color:var(--soft)}
+dd i{display:inline-block;width:13px;height:13px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(255,255,255,.35)}
+footer{max-width:1240px;margin:0 auto;padding:26px max(16px,3vw) 44px;color:var(--soft);font-size:14px}
+footer p{max-width:90ch}
+@media(max-width:860px){.work,.two{grid-template-columns:minmax(0,1fr)}#say{min-height:0}}
+@media(max-width:600px){table{font-size:14px}.tag{font-size:13px}.tabs button{padding:8px 11px}}
+</style>
+</head>
+<body>
+<main>
+<h1>The Pillars of Creation, three visits in 27 years</h1>
+<p class="lede">Hubble photographed them in 1995 and 2014, Webb in 2022. These pictures were rebuilt from the original exposures and lined up on the same stars, so they can be compared point by point.</p>
+<div class="work">
+<div>
+<div id="stage">
+<img id="imgB" alt=""><img id="imgA" alt="">
+<svg id="marks" viewBox="0 0 1000 1000" role="group" aria-label="Measured motions and places"></svg>
+<div id="bar"></div><div class="tag" id="tagA"></div><div class="tag" id="tagB"></div><div id="tip" role="status"></div>
+</div>
+<input type="range" id="pos" min="0" max="100" step="0.5" value="50" aria-label="Move the dividing line">
+<p id="where">Point at the picture to read positions on the sky.</p>
+</div>
+<div>
+<div class="tabs" role="tablist" aria-label="Places" id="tabs"></div>
+<div class="pick">
+<div><label for="selA">Left of the line</label><select id="selA"></select></div>
+<div><label for="selB">Right of the line</label><select id="selB"></select></div>
+</div>
+<div class="act">
+<button id="blink" aria-pressed="false">Blink</button>
+<button id="arrows" aria-pressed="true">Show motions</button>
+<button id="swap">Swap sides</button>
+</div>
+<div id="say" aria-live="polite"></div>
+<p id="note">Arrows: the way each knot will travel in the next 500 years. Point at one to read its speed.</p>
+</div>
+</div>
+</main>
+<section class="band"><div class="two">
+<div>
+<h2>Gas that moved between 1995 and 2014</h2>
+<p>Speeds across the sky at <span id="ly"></span> light-years, relative to the quiet nebula around each knot. Choose a row to go there.</p>
+<table><thead><tr><th>Knot</th><th>Speed, km/s</th><th>Heading</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+<div>
+<h2>The pillars themselves stood still</h2>
+<p class="big" id="retreat"></p>
+<p>is how fast their edges draw back, from <span id="edges"></span> well-defined edges facing every direction. Anything faster than about <span id="limit"></span> km/s would have shown. Even at that pace a pillar would last some <span id="lasts"></span> years; the expected pace is far slower still.</p>
+<h2 style="margin-top:28px">Which filter became which colour</h2>
+<dl id="keys"></dl>
+</div>
+</div></section>
+<footer>
+<p>Pictures made from public archive exposures: NASA, ESA, CSA, STScI; Hubble programs 5773 (1995) and 13926 (2014), Webb program 2739 (2022). Star positions: ESA Gaia. The mosaics, measurements and this page are project Q1 of a hobby astrophysics atlas and were made with AI help; its README lists methods, checks and caveats.</p>
+</footer>
+<script>
+{
+const N = /*NUMBERS*/null;
+const P = /*PICTURES*/null;
+const $ = i => document.getElementById(i);
+const NAMES = {h95: 'Hubble 1995', h14: 'Hubble 2014', h14i: 'Hubble 2014, infrared', near: 'Webb 2022, near infrared', mid: 'Webb 2022, mid infrared',
+  s95: 'Hubble 1995, sulfur', s14b: 'Hubble 2014, blurred like 1995', s14: 'Hubble 2014, sulfur', diff: '1995 minus 2014', pa: 'Webb 2022, hydrogen', h2: 'Webb 2022, hot H₂', h14c: 'Hubble 2014, colour', nearc: 'Webb 2022, colour'};
+const V = {
+  field: {tab: 'Whole field', a: 'h14', b: 'near', say: '<p>Visible light shows the skin of the pillars, lit by hot young stars above the picture. Infrared light passes through much of the dust, so Webb sees thousands of stars behind them.</p><p>The pillars look the same in 1995 and 2014. The four boxes mark places where gas moved: choose one to zoom in.</p>'},
+  head: {tab: 'Pillar head', a: 'h14', b: 'near', say: '<p>The head of the middle pillar at full resolution. In visible light it is a dark wall with a glowing skin. In the infrared its edges turn transparent, stars shine through, and red arcs of shocked hydrogen appear inside.</p><p>The mid infrared shows the dust itself: warm where starlight reaches it, black where it is thickest.</p>'},
+  jet: {tab: 'Jet', a: 's95', b: 's14b', say: '<p>Something hidden in the left pillar shoots out a thin jet. Press Blink: its tip and the far knot at the upper left jump outward by a quarter of an arcsecond, about 100 km/s, while everything around them stays put. NASA announced twice that speed in 2015. Webb’s picture of 2022 agrees with us.</p><p>Now put Webb’s hot H₂ on one side. At the foot of the jet a small spot of light appears (white circle) that Hubble cannot see: probably the star being born that drives it.</p>'},
+  flows: {tab: 'Counter-shock', a: 's95', b: 's14b', say: '<p>At the top, a small bow of gas runs the opposite way to the jet: the shock of its other arm. It moves at half the speed.</p><p>Below, two knots fly apart from a point on the edge of the pillar: a second, separate outflow. What drives it we cannot tell: no source stands out at its centre.</p>'},
+  ring: {tab: 'Ring', a: 's95', b: 's14b', say: '<p>In the head of the middle pillar sits a ring of glowing sulfur, four arcseconds across. Blink it: the bright knots slide downward, away from the pillar’s tip, at about 15 km/s.</p><p>Now put Webb’s hot H₂ on one side. A curved chain of heated hydrogen links the ring to a small, very red source (white circle) that Hubble cannot see. In 2004 radio astronomers found a natural water maser on this very spot and predicted a hidden protostar. This is probably it, and it may drive the flow.</p>'},
+  tip: {tab: 'Tip and star ES-2', a: 's14', b: 'nearc', say: '<p>The bright young star ES-2 sits in the tip of the middle pillar. Webb shows its two-sided glow, split by a dark lane of dust. Hubble cannot see the star in visible light, only dust beside it that reflects its light.</p><p>Two knots to the right of it drift away from the star. They overlap the bright rim, so these two speeds are less certain than the others.</p>'}
+};
+const KEYS = [['Hubble 1995 and 2014', [['sulfur, 673 nm', '#f00'], ['hydrogen (with nitrogen in 2014), 656 nm', '#0f0'], ['oxygen, 501 nm', '#00f']]],
+  ['Hubble 2014, infrared', [['1.54 µm', '#ff7300'], ['1.15 µm', '#008cff']]],
+  ['Webb, near infrared', [['4.7 µm', '#f00'], ['4.4', '#ff8000'], ['3.35', '#ff0'], ['2.0', '#0ff'], ['1.87', '#00f'], ['0.9', '#8000ff']]],
+  ['Webb, mid infrared', [['15 µm', '#f00'], ['11.3', '#0f0'], ['7.7', '#00f']]]];
+const BOXES = {field: ['jet', 'flows', 'ring', 'tip'], head: ['ring', 'tip']};
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let S = {place: 'field', a: 'h14', b: 'near', pos: 50, arrows: true, hot: -1}, timer = 0, side = 0;
+
+const box = () => N.places[S.place];
+const px = (x, y) => { const b = box(); return [(x - b[0]) / (b[1] - b[0]) * 1000, 1000 - (y - b[2]) / (b[3] - b[2]) * 1000]; };
+
+function marks() {
+  const b = box(), k = 1000 / (b[1] - b[0]), u = 1000 / Math.max(200, $('stage').clientWidth);       // u: one screen pixel
+  const text = (x, y, t, how = 'start', px = 15) => `<text x="${x}" y="${y}" text-anchor="${how}" fill="#fff" font-size="${px * u}" paint-order="stroke" stroke="#061216" stroke-width="${4 * u}">${t}</text>`;
+  let h = '<defs><marker id="head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff8cc6"/></marker></defs>';
+  if (BOXES[S.place]) {
+    for (const p of BOXES[S.place]) {
+      const q = N.places[p], [x, y] = px(q[0], q[3]), w = (q[1] - q[0]) * k, t = p === 'tip' ? 'Tip' : V[p].tab;
+      h += `<g data-go="${p}" tabindex="0" role="button" aria-label="Go to: ${V[p].tab}" style="cursor:pointer"><rect x="${x}" y="${y}" width="${w}" height="${w}" fill="rgba(0,0,0,.001)" stroke="#fff" stroke-width="${1.7 * u}"/>`
+        + (p === 'jet' ? text(x - 6 * u, y + w / 2 + 5 * u, t, 'end') : p === 'flows' ? text(x + w / 2, y + w + 18 * u, t, 'middle') : text(x + w + 6 * u, y + (p === 'ring' ? w * .8 : w * .45) + 5 * u, t)) + '</g>';
+    }
+  } else if (S.arrows) {
+    N.knots.forEach((q, i) => {
+      if (q.place !== S.place) return;
+      const [x, y] = px(q.x, q.y), n = Math.hypot(q.dx, q.dy);
+      if (!n) { h += `<g data-knot="${i}"><circle cx="${x}" cy="${y}" r="${9 * u}" fill="rgba(0,0,0,.001)" stroke="#ff8cc6" stroke-width="${2.2 * u}"/></g>`; return; }
+      const ux = q.dx / n, uy = -q.dy / n, g = 11 * u, on = i === S.hot;
+      const l = `x1="${x + ux * g}" y1="${y + uy * g}" x2="${x + ux * g + q.dx * k}" y2="${y + uy * g - q.dy * k}"`;
+      h += `<g data-knot="${i}"><line ${l} stroke="rgba(0,0,0,.001)" stroke-width="${30 * u}"/><line ${l} stroke="#061216" stroke-width="${(on ? 9 : 6.5) * u}"/><line ${l} stroke="#ff8cc6" stroke-width="${(on ? 5 : 3.2) * u}" marker-end="url(#head)"/></g>`;
+    });
+  }
+  if (N.hidden[S.place]) { const [x, y] = px(...N.hidden[S.place]); h += `<g data-hidden="1"><circle cx="${x}" cy="${y}" r="${17 * u}" fill="rgba(0,0,0,.001)" stroke="#fff" stroke-width="${2 * u}"/></g>`; }
+  const as = {field: 30, head: 10, jet: 2, flows: 2, ring: 2, tip: 1}[S.place], w = as / N.scale * k, ly = as / 206264.8 * N.pc * 3.2616;
+  h += `<g pointer-events="none"><path d="M${1000 - 14 * u - w} ${18 * u}h${w}" stroke="#061216" stroke-width="${6 * u}"/><path d="M${1000 - 14 * u - w} ${18 * u}h${w}" stroke="#fff" stroke-width="${3 * u}"/>${text(1000 - 14 * u, 38 * u, u > 2.1 ? `${as}″` : `${as}″ = ${ly.toPrecision(2)} light-years`, 'end', 14)}`;
+  const cx = 44 * u, cy = 50 * u, L = 28 * u;
+  for (const [t, v] of [['N', N.north], ['E', N.east]]) h += `<path d="M${cx} ${cy}l${v[0] * L} ${-v[1] * L}" stroke="#061216" stroke-width="${4 * u}"/><path d="M${cx} ${cy}l${v[0] * L} ${-v[1] * L}" stroke="#fff" stroke-width="${2 * u}"/>${text(cx + v[0] * L * 1.45, cy - v[1] * L * 1.45 + 5 * u, t, 'middle', 14)}`;
+  $('marks').innerHTML = h + '</g>';
+}
+function place() {
+  const p = timer ? (side ? 100 : 0) : S.pos;
+  $('imgA').style.clipPath = `inset(0 ${100 - p}% 0 0)`;
+  $('bar').style.left = p + '%';
+  $('bar').style.display = timer ? 'none' : '';
+  $('tagA').style.display = p > 6 ? '' : 'none';
+  $('tagB').style.display = p < 94 ? '' : 'none';
+}
+function paint() {
+  const im = P[S.place];
+  $('imgA').src = im[S.a]; $('imgB').src = im[S.b];
+  $('imgA').alt = NAMES[S.a]; $('imgB').alt = NAMES[S.b];
+  $('tagA').textContent = NAMES[S.a]; $('tagB').textContent = NAMES[S.b];
+  for (const [id, v] of [['selA', S.a], ['selB', S.b]]) $(id).innerHTML = Object.keys(NAMES).filter(k => k in im).map(k => `<option value="${k}"${k === v ? ' selected' : ''}>${NAMES[k]}</option>`).join('');
+  $('say').innerHTML = V[S.place].say;
+  for (const t of $('tabs').children) t.setAttribute('aria-selected', t.dataset.go === S.place);
+  $('arrows').hidden = S.place in BOXES;
+  $('note').hidden = S.place in BOXES || !S.arrows;
+  $('arrows').setAttribute('aria-pressed', S.arrows);
+  $('pos').value = S.pos;
+  [...$('rows').children].forEach((r, i) => r.classList.toggle('on', i === S.hot));
+  marks(); place();
+}
+function go(p, hot = -1) {
+  if (!V[p]) return;
+  if (p !== S.place) { S.a = V[p].a; S.b = V[p].b; }
+  S.place = p; S.hot = hot;
+  if (location.hash.slice(1) !== p) history.replaceState(null, '', '#' + p);
+  paint();
+}
+function blink(on) {
+  clearInterval(timer); timer = 0;
+  if (on) { side = 0; timer = setInterval(() => { side ^= 1; place(); }, still ? 1600 : 850); }
+  $('blink').setAttribute('aria-pressed', !!on);
+  place();
+}
+const move = e => { const r = $('stage').getBoundingClientRect(); S.pos = Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)); $('pos').value = S.pos; if (timer) blink(false); place(); };
+let drag = false;
+$('stage').addEventListener('pointerdown', e => { if (e.target.closest('[data-go]')) return; drag = true; $('stage').setPointerCapture(e.pointerId); move(e); });
+$('stage').addEventListener('pointermove', e => {
+  if (drag) move(e);
+  const r = $('stage').getBoundingClientRect(), b = box(), x = b[0] + (e.clientX - r.left) / r.width * (b[1] - b[0]), y = b[3] - (e.clientY - r.top) / r.height * (b[3] - b[2]);
+  const ra = (N.sky.ra[0] + N.sky.ra[1] * x + N.sky.ra[2] * y) / 15, dec = -(N.sky.dec[0] + N.sky.dec[1] * x + N.sky.dec[2] * y);
+  const hms = (v, d) => { const f = 10 ** d, t = Math.round(v * 3600 * f) / f, h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60); return [h, String(m).padStart(2, '0'), (t % 60).toFixed(d).padStart(d + 3, '0')]; };
+  const [h, m, s] = hms(ra, 2), [dd, mm, ss] = hms(dec, 1);
+  $('where').textContent = `Right ascension ${h}h ${m}m ${s}s, declination −${dd}° ${mm}′ ${ss}″`;
+  const g = drag ? null : e.target.closest('[data-knot],[data-hidden]'), t = $('tip');
+  if (!g) { t.style.display = 'none'; return; }
+  if (g.dataset.hidden) t.textContent = S.place === 'jet' ? 'Hidden source, seen only by Webb at 4.4 and 4.7 µm: probably the star being born that drives the jet.' : 'Hidden source, seen only by Webb at 4.4 µm and longer, at the place of a water maser: probably a star being born.';
+  else { const q = N.knots[+g.dataset.knot]; t.textContent = q.dx || q.dy ? `${q.name}: ${q.kms} ± ${q.err} km/s toward the ${q.way}. It moved ${(q.mas / 1000).toFixed(2)}″ in 19.4 years.` : `${q.name}: no motion found (${q.kms} ± ${q.err} km/s).`; }
+  t.style.display = 'block';
+  t.style.left = Math.min(e.clientX - r.left + 14, r.width - t.offsetWidth - 6) + 'px';
+  t.style.top = Math.max(6, Math.min(e.clientY - r.top + 14, r.height - t.offsetHeight - 6)) + 'px';
+});
+for (const n of ['pointerup', 'pointercancel']) $('stage').addEventListener(n, () => { drag = false; });
+$('stage').addEventListener('pointerleave', () => { $('tip').style.display = 'none'; });
+$('marks').addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) go(g.dataset.go); });
+$('marks').addEventListener('keydown', e => { const g = e.target.closest('[data-go]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); go(g.dataset.go); } });
+$('pos').addEventListener('input', e => { S.pos = +e.target.value; if (timer) blink(false); place(); });
+$('selA').addEventListener('change', e => { S.a = e.target.value; paint(); });
+$('selB').addEventListener('change', e => { S.b = e.target.value; paint(); });
+$('swap').addEventListener('click', () => { [S.a, S.b] = [S.b, S.a]; paint(); });
+$('blink').addEventListener('click', () => blink(!timer));
+$('arrows').addEventListener('click', () => { S.arrows = !S.arrows; paint(); });
+$('tabs').innerHTML = Object.keys(V).map(k => `<button role="tab" data-go="${k}" id="tab-${k}">${V[k].tab}</button>`).join('');
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(b.dataset.go); });
+$('rows').innerHTML = N.knots.map((q, i) => `<tr data-i="${i}"><td>${q.name}</td><td>${q.kms} ± ${q.err}</td><td>${q.way}</td></tr>`).join('');
+$('rows').addEventListener('click', e => { const r = e.target.closest('tr'); if (!r) return; S.arrows = true; go(N.knots[+r.dataset.i].place, +r.dataset.i); $('stage').scrollIntoView({behavior: still ? 'auto' : 'smooth', block: 'center'}); });
+$('retreat').textContent = `${N.retreat[0].toFixed(1).replace('-', '−')} ± ${N.retreat[1].toFixed(1)} km/s`;
+$('edges').textContent = N.edges;
+$('limit').textContent = N.limit.kms.toFixed(1);
+$('lasts').textContent = N.limit.pillar_lasts_at_least_yr.toLocaleString('en-US');
+$('ly').textContent = (Math.round(N.pc * 3.26156 / 10) * 10).toLocaleString('en-US');
+$('keys').innerHTML = KEYS.map(([t, c]) => `<dt>${t}</dt><dd>${c.map(([n, h]) => `<span><i style="background:${h}"></i>${n}</span>`).join('')}</dd>`).join('');
+const ro = new ResizeObserver(() => marks()); ro.observe($('stage'));
+addEventListener('hashchange', () => go(location.hash.slice(1)));
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => ({...S}));
+const start = d => {
+  if (d && V[d.place] && d.a in P[d.place] && d.b in P[d.place]) S = {place: d.place, a: d.a, b: d.b, pos: +d.pos >= 0 && +d.pos <= 100 ? +d.pos : 50, arrows: d.arrows !== false, hot: -1};
+  else if (V[location.hash.slice(1)]) { S.place = location.hash.slice(1); S.a = V[S.place].a; S.b = V[S.place].b; }
+  paint();
+};
+hot?.ready ? hot.ready(start) : start(hot?.data);
+}
+</script>
+</body>
+</html>

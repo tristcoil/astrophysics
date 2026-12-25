@@ -1,0 +1,3120 @@
+{
+ "exposures": {
+  "1995 WFPC2": 8,
+  "2014 WFC3/UVIS": 30,
+  "2014 WFC3/IR": 16,
+  "2021 WFC3/UVIS": 2,
+  "2022 NIRCam": 131,
+  "2022 MIRI": 42
+ },
+ "distance_pc": 1706.0,
+ "gaia_error_in_1995_mas": {
+  "dr3": 2.21,
+  "dr4": 0.96
+ },
+ "alignment": {
+  "1995 F502N": {
+   "frames": 4,
+   "stars": 32,
+   "rms_mas": 3.6,
+   "shift_error_mas": 0.74
+  },
+  "1995 F547M": {
+   "frames": 4,
+   "stars": 67,
+   "rms_mas": 3.27,
+   "shift_error_mas": 0.74
+  },
+  "1995 F656N": {
+   "frames": 4,
+   "stars": 59,
+   "rms_mas": 3.75,
+   "shift_error_mas": 0.74
+  },
+  "1995 F673N": {
+   "frames": 4,
+   "stars": 74,
+   "rms_mas": 2.6,
+   "shift_error_mas": 0.74
+  },
+  "2014 F110W": {
+   "frames": 8,
+   "stars": 541,
+   "rms_mas": 3.97,
+   "shift_error_mas": 0.48
+  },
+  "2014 F160W": {
+   "frames": 8,
+   "stars": 554,
+   "rms_mas": 4.03,
+   "shift_error_mas": 0.53
+  },
+  "2014 F502N": {
+   "frames": 13,
+   "stars": 542,
+   "rms_mas": 2.58,
+   "shift_error_mas": 0.28
+  },
+  "2014 F657N": {
+   "frames": 13,
+   "stars": 707,
+   "rms_mas": 2.25,
+   "shift_error_mas": 0.2
+  },
+  "2014 F673N": {
+   "frames": 13,
+   "stars": 687,
+   "rms_mas": 2.13,
+   "shift_error_mas": 0.21
+  },
+  "2021 F502N": {
+   "frames": 1,
+   "stars": 18,
+   "rms_mas": 2.92,
+   "shift_error_mas": 0.35
+  },
+  "2021 F656N": {
+   "frames": 1,
+   "stars": 14,
+   "rms_mas": 2.91,
+   "shift_error_mas": 0.91
+  },
+  "2022 F090W": {
+   "frames": 29,
+   "stars": 7183,
+   "rms_mas": 2.53,
+   "shift_error_mas": 0.41
+  },
+  "2022 F1130W": {
+   "frames": 14,
+   "stars": 1927,
+   "rms_mas": 16.32,
+   "shift_error_mas": 1.16
+  },
+  "2022 F1500W": {
+   "frames": 14,
+   "stars": 1614,
+   "rms_mas": 33.82,
+   "shift_error_mas": 2.85
+  },
+  "2022 F187N": {
+   "frames": 37,
+   "stars": 733,
+   "rms_mas": 2.21,
+   "shift_error_mas": 0.31
+  },
+  "2022 F200W": {
+   "frames": 29,
+   "stars": 37120,
+   "rms_mas": 1.84,
+   "shift_error_mas": 0.16
+  },
+  "2022 F335M": {
+   "frames": 12,
+   "stars": 15850,
+   "rms_mas": 2.45,
+   "shift_error_mas": 0.17
+  },
+  "2022 F444W": {
+   "frames": 12,
+   "stars": 15508,
+   "rms_mas": 2.77,
+   "shift_error_mas": 0.17
+  },
+  "2022 F470N": {
+   "frames": 12,
+   "stars": 15030,
+   "rms_mas": 3.27,
+   "shift_error_mas": 0.17
+  },
+  "2022 F770W": {
+   "frames": 14,
+   "stars": 8797,
+   "rms_mas": 12.07,
+   "shift_error_mas": 0.44
+  }
+ },
+ "against_official": {
+  "Heritage 2014 F657N": {
+   "maker": "Hubble Heritage Team, 2015",
+   "epoch": "2014",
+   "filter": "F657N",
+   "theirs": {
+    "offset": [
+     757.9,
+     1452.5
+    ],
+    "scatter": 14.0,
+    "err": 1.59,
+    "stars": 121,
+    "fwhm": 0.108
+   },
+   "ours": {
+    "offset": [
+     0.6,
+     -0.9
+    ],
+    "scatter": 1.6,
+    "err": 0.29,
+    "stars": 48,
+    "fwhm": 0.11
+   },
+   "brightness": {
+    "slope": 1.0069,
+    "offset_percent": -1.74,
+    "scatter_percent": 0.48,
+    "correlation": 0.99988,
+    "blocks": 25594
+   },
+   "seams": {
+    "places": 0
+   },
+   "east_north_arcsec": [
+    -1.54,
+    0.56
+   ],
+   "old_pointing_east_north_arcsec": [
+    -1.43,
+    0.55
+   ]
+  },
+  "MAST 1995 F656N": {
+   "maker": "MAST pipeline (HAP)",
+   "epoch": "1995",
+   "filter": "F656N",
+   "theirs": {
+    "offset": [
+     -6.3,
+     3.8
+    ],
+    "scatter": 12.2,
+    "err": 2.38,
+    "stars": 41,
+    "fwhm": 0.163
+   },
+   "ours": {
+    "offset": [
+     -1.3,
+     2.1
+    ],
+    "scatter": 6.7,
+    "err": 1.39,
+    "stars": 36,
+    "fwhm": 0.153
+   },
+   "brightness": {
+    "slope": 0.9887,
+    "offset_percent": -92.25,
+    "scatter_percent": 0.49,
+    "correlation": 0.99984,
+    "blocks": 16767
+   },
+   "seams": {
+    "places": 0
+   }
+  },
+  "MAST 2022 F187N": {
+   "maker": "Webb pipeline, stage 3",
+   "epoch": "2022",
+   "filter": "F187N",
+   "theirs": {
+    "offset": [
+     -21.2,
+     1.1
+    ],
+    "scatter": 6.6,
+    "err": 1.4,
+    "stars": 35,
+    "fwhm": 0.078
+   },
+   "ours": {
+    "offset": [
+     2.5,
+     -1.9
+    ],
+    "scatter": 2.2,
+    "err": 0.84,
+    "stars": 11,
+    "fwhm": 0.084
+   },
+   "brightness": {
+    "slope": 1.0044,
+    "offset_percent": -3.59,
+    "scatter_percent": 1.02,
+    "correlation": 0.9989,
+    "blocks": 10029
+   },
+   "seams": {
+    "places": 0
+   }
+  },
+  "MAST 2022 F470N": {
+   "maker": "Webb pipeline, stage 3",
+   "epoch": "2022",
+   "filter": "F470N",
+   "theirs": {
+    "offset": [
+     -23.7,
+     3.9
+    ],
+    "scatter": 7.8,
+    "err": 0.65,
+    "stars": 223,
+    "fwhm": 0.155
+   },
+   "ours": {
+    "offset": [
+     1.2,
+     -0.2
+    ],
+    "scatter": 1.6,
+    "err": 0.23,
+    "stars": 78,
+    "fwhm": 0.155
+   },
+   "brightness": {
+    "slope": 1.0008,
+    "offset_percent": -3.84,
+    "scatter_percent": 1.0,
+    "correlation": 0.99941,
+    "blocks": 22560
+   },
+   "seams": {
+    "places": 0
+   }
+  },
+  "MAST 2022 F770W": {
+   "maker": "Webb pipeline, stage 3",
+   "epoch": "2022",
+   "filter": "F770W",
+   "theirs": {
+    "offset": [
+     34.6,
+     -33.8
+    ],
+    "scatter": 11.6,
+    "err": 1.81,
+    "stars": 64,
+    "fwhm": 0.272
+   },
+   "ours": {
+    "offset": [
+     -0.4,
+     0.3
+    ],
+    "scatter": 2.7,
+    "err": 0.51,
+    "stars": 43,
+    "fwhm": 0.27
+   },
+   "brightness": {
+    "slope": 0.9741,
+    "offset_percent": -21.94,
+    "scatter_percent": 10.84,
+    "correlation": 0.99283,
+    "blocks": 19714
+   },
+   "seams": {
+    "places": 394,
+    "step": 0.217,
+    "theirs": 0.224,
+    "ours": 0.013
+   }
+  }
+ },
+ "against_released": {
+  "Hubble 1995 (opo9544a)": {
+   "file": "opo9544a.jpg",
+   "size": [
+    1280,
+    1262
+   ],
+   "ours": "1995 F656N",
+   "matched": 243,
+   "scale_arcsec": 0.11771,
+   "turned_deg": -0.027,
+   "rms_arcsec": 0.0572,
+   "stretch_percent": 0.095,
+   "transform": [
+    2.942648338176086,
+    -0.001383903481050391,
+    153.35982390146128,
+    143.53748614903043
+   ]
+  },
+  "Hubble 2014, visible (heic1501a)": {
+   "file": "heic1501a.jpg",
+   "size": [
+    3835,
+    4000
+   ],
+   "ours": "2014 F657N",
+   "matched": 198,
+   "scale_arcsec": 0.07071,
+   "turned_deg": 7.31,
+   "rms_arcsec": 0.028,
+   "stretch_percent": 0.007,
+   "transform": [
+    1.7533192916221432,
+    0.22490776725260767,
+    -888.7935887510254,
+    -3114.57345675356
+   ]
+  },
+  "Hubble 2014, infrared (heic1501b)": {
+   "file": "heic1501b.jpg",
+   "size": [
+    1280,
+    1200
+   ],
+   "ours": "2014 F160W",
+   "matched": 93,
+   "scale_arcsec": 0.20301,
+   "turned_deg": 7.31,
+   "rms_arcsec": 0.0428,
+   "stretch_percent": 0.039,
+   "transform": [
+    5.034032926206657,
+    0.6457920724441075,
+    -931.0346651965796,
+    -2142.980549193896
+   ]
+  },
+  "Webb 2022, NIRCam (weic2216b)": {
+   "file": "weic2216b.jpg",
+   "size": [
+    2309,
+    4000
+   ],
+   "ours": "2022 F200W",
+   "matched": 256,
+   "scale_arcsec": 0.10943,
+   "turned_deg": 44.855,
+   "rms_arcsec": 0.0211,
+   "stretch_percent": 0.017,
+   "transform": [
+    1.939308131083692,
+    1.9295296780234763,
+    3648.899193289996,
+    -6640.38132073196
+   ]
+  }
+ },
+ "photometry": {
+  "summary": {
+   "1995 F656N": {
+    "stars": 3,
+    "ratio": 0.9861,
+    "err": 0.2261,
+    "scatter": 0.3132,
+    "light_in_circle": 0.912
+   },
+   "1995 F502N": {
+    "stars": 4,
+    "ratio": 0.8318,
+    "err": 0.0457,
+    "scatter": 0.0732,
+    "light_in_circle": 0.912
+   },
+   "2014 F673N": {
+    "stars": 5,
+    "ratio": 0.9638,
+    "err": 0.0243,
+    "scatter": 0.0435,
+    "light_in_circle": 0.9074
+   },
+   "2014 F657N": {
+    "stars": 9,
+    "ratio": 0.9629,
+    "err": 0.027,
+    "scatter": 0.0649,
+    "light_in_circle": 0.9004
+   },
+   "2014 F502N": {
+    "stars": 15,
+    "ratio": 0.9003,
+    "err": 0.0296,
+    "scatter": 0.0919,
+    "light_in_circle": 0.9113
+   }
+  },
+  "between": {
+   "F673N": {
+    "stars": 11,
+    "ratio": 0.9153,
+    "err": 0.0196,
+    "scatter": 0.0521,
+    "g": [
+     19.18,
+     18.04,
+     17.83,
+     18.13,
+     18.99,
+     16.69,
+     19.5,
+     17.93,
+     17.69,
+     17.02,
+     18.8
+    ],
+    "each": [
+     0.9313,
+     0.6751,
+     0.8972,
+     0.9082,
+     0.8595,
+     0.9336,
+     0.8653,
+     0.9504,
+     1.213,
+     0.9153,
+     1.255
+    ]
+   },
+   "F502N": {
+    "stars": 6,
+    "ratio": 0.9262,
+    "err": 0.0444,
+    "scatter": 0.087,
+    "g": [
+     18.13,
+     16.01,
+     17.24,
+     15.57,
+     17.69,
+     17.02
+    ],
+    "each": [
+     0.9697,
+     0.7592,
+     0.8522,
+     0.9259,
+     1.2401,
+     0.9266
+    ]
+   }
+  }
+ },
+ "dust": {
+  "av_percentiles": {
+   "5": 2.31,
+   "25": 2.42,
+   "50": 2.52,
+   "75": 2.73,
+   "95": 3.36
+  },
+  "ratio_median": 1.757,
+  "n2_over_ha_median": 0.117,
+  "a_ha": 0.834,
+  "a_paa": 0.158,
+  "tips": {
+   "left pillar": 2.54,
+   "middle pillar": 2.37,
+   "right pillar": 3.28
+  }
+ },
+ "layers": {
+  "tip": {
+   "1995": {
+    "hydrogen": 0.057,
+    "oxygen": 0.5,
+    "sulfur_fades": 0.49,
+    "hydrogen_fades": 1.07
+   },
+   "2014": {
+    "hydrogen": 0.046,
+    "oxygen": 0.4,
+    "sulfur_fades": 0.57,
+    "hydrogen_fades": 0.85
+   }
+  },
+  "edges": {
+   "edges": 46,
+   "hydrogen": 0.046,
+   "hydrogen_outside": 41,
+   "hydrogen_measured": 46,
+   "further_out": {
+    "[S II]": {
+     "median": 0.68,
+     "brighter": 0
+    },
+    "H-alpha": {
+     "median": 0.86,
+     "brighter": 2
+    },
+    "[O III]": {
+     "median": 1.11,
+     "brighter": 40
+    }
+   }
+  }
+ },
+ "cluster": {
+  "pmra": 0.2343478972718228,
+  "pmdec": -1.6461444055966519,
+  "err": [
+   0.012057662282095009,
+   0.01184005046521488
+  ],
+  "dispersion": 0.17405503728277216,
+  "members": 231.7,
+  "stars": 396,
+  "right_up": [
+   0.9345447921455613,
+   -1.375258656583004
+  ]
+ },
+ "edges": {
+  "[S II] 1995-2014": {
+   "library": {
+    "V": [
+     14.5,
+     -38.8
+    ],
+    "V_err": [
+     1.4,
+     1.4
+    ],
+    "r": -0.65,
+    "r_err": 1.36,
+    "edges": 154,
+    "years": 19.425,
+    "cluster": [
+     18.2,
+     -26.7
+    ],
+    "excess_kms": [
+     -1.5,
+     -5.0
+    ],
+    "r_kms": -0.27,
+    "r_err_kms": 0.57,
+    "starlit": {
+     "r": 0.48,
+     "r_err": 1.95,
+     "edges": 97,
+     "r_kms": 0.2,
+     "r_err_kms": 0.81
+    }
+   },
+   "stars": {
+    "V": [
+     22.7,
+     -35.6
+    ],
+    "V_err": [
+     1.7,
+     1.7
+    ],
+    "r": 0.34,
+    "r_err": 1.56,
+    "edges": 110,
+    "years": 19.425,
+    "cluster": [
+     18.2,
+     -26.7
+    ],
+    "excess_kms": [
+     1.9,
+     -3.7
+    ],
+    "r_kms": 0.14,
+    "r_err_kms": 0.65,
+    "starlit": {
+     "r": 1.17,
+     "r_err": 2.36,
+     "edges": 59,
+     "r_kms": 0.49,
+     "r_err_kms": 0.98
+    }
+   }
+  },
+  "H-alpha 1995-2014": {
+   "library": {
+    "V": [
+     11.6,
+     -45.2
+    ],
+    "V_err": [
+     1.1,
+     1.2
+    ],
+    "r": 5.22,
+    "r_err": 0.99,
+    "edges": 225,
+    "years": 19.425,
+    "cluster": [
+     18.2,
+     -26.7
+    ],
+    "excess_kms": [
+     -2.7,
+     -7.7
+    ],
+    "r_kms": 2.17,
+    "r_err_kms": 0.41,
+    "starlit": {
+     "r": 8.53,
+     "r_err": 1.27,
+     "edges": 150,
+     "r_kms": 3.55,
+     "r_err_kms": 0.53
+    }
+   },
+   "stars": {
+    "V": [
+     14.3,
+     -43.7
+    ],
+    "V_err": [
+     1.2,
+     1.2
+    ],
+    "r": 5.68,
+    "r_err": 1.1,
+    "edges": 185,
+    "years": 19.425,
+    "cluster": [
+     18.2,
+     -26.7
+    ],
+    "excess_kms": [
+     -1.6,
+     -7.1
+    ],
+    "r_kms": 2.36,
+    "r_err_kms": 0.46,
+    "starlit": {
+     "r": 9.59,
+     "r_err": 1.46,
+     "edges": 116,
+     "r_kms": 3.99,
+     "r_err_kms": 0.61
+    }
+   }
+  },
+  "H-alpha 1995-2014, half the [N II] removed": {
+   "library": {
+    "V": [
+     13.5,
+     -34.5
+    ],
+    "V_err": [
+     1.2,
+     1.2
+    ],
+    "r": 0.84,
+    "r_err": 1.09,
+    "edges": 236,
+    "years": 19.425,
+    "cluster": [
+     18.2,
+     -26.7
+    ],
+    "excess_kms": [
+     -1.9,
+     -3.2
+    ],
+    "r_kms": 0.35,
+    "r_err_kms": 0.45,
+    "starlit": {
+     "r": 1.54,
+     "r_err": 1.41,
+     "edges": 163,
+     "r_kms": 0.64,
+     "r_err_kms": 0.59
+    }
+   }
+  },
+  "H-alpha 1995-2014, all the [N II] removed": {
+   "library": {
+    "V": [
+     17.1,
+     -17.3
+    ],
+    "V_err": [
+     1.7,
+     1.8
+    ],
+    "r": -5.05,
+    "r_err": 1.67,
+    "edges": 227,
+    "years": 19.425,
+    "cluster": [
+     18.2,
+     -26.7
+    ],
+    "excess_kms": [
+     -0.4,
+     3.9
+    ],
+    "r_kms": -2.1,
+    "r_err_kms": 0.7,
+    "starlit": {
+     "r": -6.7,
+     "r_err": 2.14,
+     "edges": 158,
+     "r_kms": -2.79,
+     "r_err_kms": 0.89
+    }
+   }
+  },
+  "H-alpha 1995-2021": {
+   "library": {
+    "V": [
+     16.3,
+     -50.2
+    ],
+    "V_err": [
+     2.3,
+     2.4
+    ],
+    "r": -0.25,
+    "r_err": 2.3,
+    "edges": 99,
+    "years": 26.035,
+    "cluster": [
+     24.3,
+     -35.8
+    ],
+    "excess_kms": [
+     -2.5,
+     -4.5
+    ],
+    "r_kms": -0.08,
+    "r_err_kms": 0.71,
+    "starlit": {
+     "r": 1.17,
+     "r_err": 2.9,
+     "edges": 72,
+     "r_kms": 0.36,
+     "r_err_kms": 0.9
+    }
+   }
+  },
+  "[O III] 2014-2021": {
+   "plain": {
+    "V": [
+     -9.5,
+     0.5
+    ],
+    "V_err": [
+     8.0,
+     7.9
+    ],
+    "r": 5.24,
+    "r_err": 9.17,
+    "edges": 61,
+    "years": 6.61,
+    "cluster": [
+     6.2,
+     -9.1
+    ],
+    "excess_kms": [
+     -19.2,
+     11.7
+    ],
+    "r_kms": 6.41,
+    "r_err_kms": 11.22,
+    "starlit": {
+     "r": 6.82,
+     "r_err": 11.13,
+     "edges": 36,
+     "r_kms": 8.34,
+     "r_err_kms": 13.62
+    }
+   }
+  }
+ },
+ "retreat_limit": {
+  "kms": 1.14,
+  "pillar_lasts_at_least_yr": 71000.0,
+  "expected_kms": 0.027
+ },
+ "flow": {
+  "lines": {
+   "[S II] 1995-2014": {
+    "left pillar": {
+     "patches": 771,
+     "up": -86.4,
+     "up_err": 122.0,
+     "right": -126.0,
+     "low": -159.1,
+     "high": 240.9,
+     "clear": false,
+     "single_patches": {
+      "start at rest": [
+       36.4,
+       3.2
+      ],
+      "start with the edges": [
+       -0.5,
+       3.2
+      ],
+      "start at twice their motion": [
+       -34.8,
+       3.3
+      ]
+     }
+    },
+    "middle pillar": {
+     "patches": 220,
+     "up": -45.5,
+     "up_err": 22.7,
+     "right": -131.6,
+     "low": -162.2,
+     "high": 123.1,
+     "clear": false
+    }
+   },
+   "H-alpha 1995-2014": {
+    "left pillar": {
+     "patches": 771,
+     "up": 3.6,
+     "up_err": 17.0,
+     "right": 6.6,
+     "low": -33.8,
+     "high": 31.4,
+     "clear": true,
+     "single_patches": {
+      "start at rest": [
+       36.2,
+       2.9
+      ],
+      "start with the edges": [
+       3.2,
+       2.8
+      ],
+      "start at twice their motion": [
+       -23.9,
+       2.9
+      ]
+     }
+    },
+    "middle pillar": {
+     "patches": 220,
+     "up": 27.3,
+     "up_err": 28.4,
+     "right": 29.4,
+     "low": -52.2,
+     "high": 60.8,
+     "clear": true
+    }
+   },
+   "[O III] 1995-2014": {
+    "left pillar": {
+     "patches": 767,
+     "up": -34.7,
+     "up_err": 35.5,
+     "right": -84.3,
+     "low": -118.9,
+     "high": 183.5,
+     "clear": false
+    },
+    "middle pillar": {
+     "patches": 220,
+     "up": 237.8,
+     "up_err": 70.9,
+     "right": -6.6,
+     "low": -162.2,
+     "high": 237.8,
+     "clear": false
+    }
+   }
+  },
+  "used": 2,
+  "of": 6,
+  "up": 9.9,
+  "up_err": 14.6,
+  "up_kms": 4.1,
+  "up_err_kms": 6.1,
+  "carried_along_mas": 26.4,
+  "sound_kms": 11.0
+ },
+ "simulation": {
+  "truth": {
+   "drift": [
+    18.0,
+    -27.0
+   ],
+   "retreat": 10.0,
+   "knot_motion": 240.0
+  },
+  "response": 0.975,
+  "kernels": {
+   "library": {
+    "V": [
+     17.0,
+     -28.5
+    ],
+    "r": 9.15,
+    "r_err": 0.8,
+    "drift_error": [
+     -1.0,
+     -1.5
+    ]
+   },
+   "stars": {
+    "V": [
+     17.3,
+     -26.1
+    ],
+    "r": 9.44,
+    "r_err": 0.81,
+    "drift_error": [
+     -0.7,
+     0.9
+    ]
+   },
+   "round": {
+    "V": [
+     19.4,
+     -36.0
+    ],
+    "r": 8.78,
+    "r_err": 0.88,
+    "drift_error": [
+     1.4,
+     -9.0
+    ]
+   },
+   "library, no retreat": {
+    "V": [
+     17.4,
+     -27.8
+    ],
+    "r": -0.6,
+    "r_err": 0.75,
+    "drift_error": [
+     -0.6,
+     -0.8
+    ]
+   }
+  },
+  "knots": {
+   "tried": 30,
+   "right": 29,
+   "wrong": [
+    {
+     "n": 14,
+     "truth": [
+      -222.5,
+      -90.1
+     ],
+     "found": [
+      375.4,
+      330.8
+     ],
+     "err": [
+      21.0,
+      21.8
+     ]
+    }
+   ],
+   "speed": 0.94,
+   "speed_scatter": 0.132,
+   "across_scatter": 0.082,
+   "within_15_percent": 19
+  }
+ },
+ "knots": {
+  "jet, tip": {
+   "group": "E23",
+   "box": [
+    1008,
+    1034,
+    2922,
+    2952
+   ],
+   "chip": 2,
+   "lines": {
+    "[S II]": {
+     "motion": [
+      -130.1,
+      167.1
+     ],
+     "cov": [
+      [
+       69.3,
+       -26.8
+      ],
+      [
+       -26.8,
+       91.4
+      ]
+     ],
+     "chi": 1.13,
+     "chi_still": 1.71,
+     "pixels": 121,
+     "brightness": 1.05
+    },
+    "H-alpha": {
+     "motion": [
+      -153.5,
+      210.1
+     ],
+     "cov": [
+      [
+       34.0,
+       -15.6
+      ],
+      [
+       -15.6,
+       43.0
+      ]
+     ],
+     "chi": 1.14,
+     "chi_still": 2.36,
+     "pixels": 132,
+     "brightness": 0.91
+    }
+   },
+   "motion": [
+    -143.9,
+    192.7
+   ],
+   "err": [
+    26.1,
+    26.2
+   ],
+   "mas": 240.5,
+   "kms": 100.1,
+   "kms_err": 11.0,
+   "pa": 354.5,
+   "ra": 274.71206,
+   "dec": -13.81578
+  },
+  "jet, far knot": {
+   "group": "E23",
+   "box": [
+    908,
+    948,
+    3070,
+    3108
+   ],
+   "chip": 2,
+   "lines": {
+    "[S II]": {
+     "motion": [
+      -124.4,
+      196.9
+     ],
+     "cov": [
+      [
+       25.9,
+       5.1
+      ],
+      [
+       5.1,
+       28.6
+      ]
+     ],
+     "chi": 1.51,
+     "chi_still": 3.36,
+     "pixels": 244,
+     "brightness": 1.33
+    },
+    "H-alpha": {
+     "motion": [
+      -129.5,
+      189.2
+     ],
+     "cov": [
+      [
+       41.3,
+       9.1
+      ],
+      [
+       9.1,
+       49.1
+      ]
+     ],
+     "chi": 1.66,
+     "chi_still": 3.08,
+     "pixels": 260,
+     "brightness": 0.91
+    }
+   },
+   "motion": [
+    -126.7,
+    193.5
+   ],
+   "err": [
+    26.0,
+    26.0
+   ],
+   "mas": 231.3,
+   "kms": 96.3,
+   "kms_err": 10.8,
+   "pa": 350.9,
+   "ra": 274.71168,
+   "dec": -13.81383
+  },
+  "jet, counter-shock": {
+   "group": "E23",
+   "box": [
+    1250,
+    1340,
+    2505,
+    2550
+   ],
+   "chip": 2,
+   "lines": {
+    "[S II]": {
+     "motion": [
+      110.5,
+      -71.9
+     ],
+     "cov": [
+      [
+       17.3,
+       2.1
+      ],
+      [
+       2.1,
+       9.0
+      ]
+     ],
+     "chi": 1.25,
+     "chi_still": 2.11,
+     "pixels": 649,
+     "brightness": 1.1
+    },
+    "H-alpha": {
+     "motion": [
+      110.6,
+      -74.5
+     ],
+     "cov": [
+      [
+       15.4,
+       1.7
+      ],
+      [
+       1.7,
+       4.9
+      ]
+     ],
+     "chi": 1.3,
+     "chi_still": 2.58,
+     "pixels": 648,
+     "brightness": 0.94
+    }
+   },
+   "motion": [
+    110.5,
+    -73.2
+   ],
+   "err": [
+    25.8,
+    25.7
+   ],
+   "mas": 132.6,
+   "kms": 55.2,
+   "kms_err": 10.7,
+   "pa": 194.2,
+   "ra": 274.7129,
+   "dec": -13.82119
+  },
+  "jet, base": {
+   "group": "E23",
+   "box": [
+    1070,
+    1115,
+    2815,
+    2880
+   ],
+   "chip": 2,
+   "lines": {
+    "[S II]": {
+     "motion": [
+      -2.0,
+      3.2
+     ],
+     "cov": [
+      [
+       9.6,
+       -8.4
+      ],
+      [
+       -8.4,
+       17.8
+      ]
+     ],
+     "chi": 1.1,
+     "chi_still": 1.14,
+     "pixels": 459,
+     "brightness": 1.05
+    },
+    "H-alpha": {
+     "motion": [
+      -6.0,
+      5.9
+     ],
+     "cov": [
+      [
+       6.2,
+       -5.9
+      ],
+      [
+       -5.9,
+       11.9
+      ]
+     ],
+     "chi": 1.14,
+     "chi_still": 1.18,
+     "pixels": 450,
+     "brightness": 0.79
+    }
+   },
+   "motion": [
+    -4.1,
+    4.6
+   ],
+   "err": [
+    25.7,
+    25.8
+   ],
+   "mas": 6.2,
+   "kms": 2.6,
+   "kms_err": 10.7,
+   "pa": 359.0,
+   "ra": 274.71215,
+   "dec": -13.81705
+  },
+  "north knot": {
+   "group": "second",
+   "box": [
+    1095,
+    1130,
+    2362,
+    2392
+   ],
+   "chip": 2,
+   "lines": {
+    "[S II]": {
+     "motion": [
+      41.1,
+      130.8
+     ],
+     "cov": [
+      [
+       86.7,
+       -0.3
+      ],
+      [
+       -0.3,
+       53.7
+      ]
+     ],
+     "chi": 1.06,
+     "chi_still": 1.61,
+     "pixels": 172,
+     "brightness": 1.11
+    },
+    "H-alpha": {
+     "motion": [
+      67.4,
+      109.4
+     ],
+     "cov": [
+      [
+       54.8,
+       -2.8
+      ],
+      [
+       -2.8,
+       21.8
+      ]
+     ],
+     "chi": 1.06,
+     "chi_still": 2.14,
+     "pixels": 168,
+     "brightness": 0.93
+    }
+   },
+   "motion": [
+    55.7,
+    118.6
+   ],
+   "err": [
+    26.3,
+    26.0
+   ],
+   "mas": 131.0,
+   "kms": 54.5,
+   "kms_err": 10.8,
+   "pa": 292.6,
+   "ra": 274.7156,
+   "dec": -13.82106
+  },
+  "bar": {
+   "group": "second",
+   "box": [
+    1090,
+    1150,
+    2330,
+    2352
+   ],
+   "chip": 2,
+   "lines": {
+    "[S II]": {
+     "motion": [
+      71.1,
+      91.0
+     ],
+     "cov": [
+      [
+       122.1,
+       -2.1
+      ],
+      [
+       -2.1,
+       39.2
+      ]
+     ],
+     "chi": 1.19,
+     "chi_still": 1.75,
+     "pixels": 207,
+     "brightness": 1.06
+    },
+    "H-alpha": {
+     "motion": [
+      28.2,
+      88.6
+     ],
+     "cov": [
+      [
+       127.0,
+       -0.4
+      ],
+      [
+       -0.4,
+       17.1
+      ]
+     ],
+     "chi": 1.09,
+     "chi_still": 1.84,
+     "pixels": 216,
+     "brightness": 0.9
+    }
+   },
+   "motion": [
+    49.9,
+    89.7
+   ],
+   "err": [
+    26.8,
+    25.9
+   ],
+   "mas": 102.7,
+   "kms": 42.8,
+   "kms_err": 10.9,
+   "pa": 288.6,
+   "ra": 274.71581,
+   "dec": -13.82142
+  },
+  "south knot": {
+   "group": "second",
+   "box": [
+    1158,
+    1192,
+    2210,
+    2242
+   ],
+   "chip": 2,
+   "lines": {
+    "[S II]": {
+     "motion": [
+      38.2,
+      -84.3
+     ],
+     "cov": [
+      [
+       38.5,
+       -5.3
+      ],
+      [
+       -5.3,
+       28.0
+      ]
+     ],
+     "chi": 1.12,
+     "chi_still": 1.8,
+     "pixels": 165,
+     "brightness": 1.1
+    },
+    "H-alpha": {
+     "motion": [
+      47.7,
+      -69.4
+     ],
+     "cov": [
+      [
+       59.5,
+       -10.6
+      ],
+      [
+       -10.6,
+       46.4
+      ]
+     ],
+     "chi": 0.98,
+     "chi_still": 1.26,
+     "pixels": 175,
+     "brightness": 0.93
+    }
+   },
+   "motion": [
+    42.7,
+    -77.4
+   ],
+   "err": [
+    26.1,
+    26.0
+   ],
+   "mas": 88.4,
+   "kms": 36.8,
+   "kms_err": 10.9,
+   "pa": 166.5,
+   "ra": 274.71623,
+   "dec": -13.82277
+  },
+  "ring, lower arc": {
+   "group": "ring",
+   "box": [
+    2372,
+    2432,
+    2203,
+    2224
+   ],
+   "chip": 1,
+   "lines": {
+    "[S II]": {
+     "motion": [
+      -2.2,
+      -47.1
+     ],
+     "cov": [
+      [
+       46.7,
+       4.1
+      ],
+      [
+       4.1,
+       21.5
+      ]
+     ],
+     "chi": 1.14,
+     "chi_still": 1.24,
+     "pixels": 936,
+     "brightness": 0.99
+    },
+    "H-alpha": {
+     "motion": [
+      17.2,
+      -49.5
+     ],
+     "cov": [
+      [
+       76.5,
+       5.2
+      ],
+      [
+       5.2,
+       31.8
+      ]
+     ],
+     "chi": 1.06,
+     "chi_still": 1.14,
+     "pixels": 1007,
+     "brightness": 0.63
+    }
+   },
+   "outward": 48.5,
+   "outward_kms": 20.2,
+   "radius": 1.7,
+   "motion": [
+    6.3,
+    -48.3
+   ],
+   "err": [
+    26.2,
+    25.9
+   ],
+   "mas": 48.7,
+   "kms": 20.3,
+   "kms_err": 10.8,
+   "pa": 145.2,
+   "ra": 274.70595,
+   "dec": -13.83205
+  },
+  "ring, right arc": {
+   "group": "ring",
+   "box": [
+    2438,
+    2462,
+    2215,
+    2265
+   ],
+   "chip": 1,
+   "lines": {
+    "[S II]": {
+     "motion": [
+      21.8,
+      15.3
+     ],
+     "cov": [
+      [
+       90.9,
+       4.5
+      ],
+      [
+       4.5,
+       164.2
+      ]
+     ],
+     "chi": 1.19,
+     "chi_still": 1.23,
+     "pixels": 923,
+     "brightness": 0.63
+    },
+    "H-alpha": {
+     "motion": [
+      50.4,
+      -49.1
+     ],
+     "cov": [
+      [
+       139.8,
+       20.4
+      ],
+      [
+       20.4,
+       251.4
+      ]
+     ],
+     "chi": 1.04,
+     "chi_still": 1.08,
+     "pixels": 923,
+     "brightness": 0.36
+    }
+   },
+   "outward": 37.0,
+   "outward_kms": 15.4,
+   "radius": 2.1,
+   "motion": [
+    34.9,
+    -12.3
+   ],
+   "err": [
+    26.7,
+    27.5
+   ],
+   "mas": 37.0,
+   "kms": 15.4,
+   "kms_err": 11.1,
+   "pa": 208.4,
+   "ra": 274.70534,
+   "dec": -13.83219
+  },
+  "ring, left arc": {
+   "group": "ring",
+   "box": [
+    2340,
+    2364,
+    2208,
+    2243
+   ],
+   "chip": 1,
+   "lines": {
+    "[S II]": {
+     "motion": [
+      -31.3,
+      -27.4
+     ],
+     "cov": [
+      [
+       114.6,
+       -29.7
+      ],
+      [
+       -29.7,
+       194.5
+      ]
+     ],
+     "chi": 1.21,
+     "chi_still": 1.28,
+     "pixels": 682,
+     "brightness": 0.63
+    },
+    "H-alpha": {
+     "motion": [
+      -8.6,
+      -12.0
+     ],
+     "cov": [
+      [
+       115.5,
+       -33.3
+      ],
+      [
+       -33.3,
+       267.8
+      ]
+     ],
+     "chi": 1.08,
+     "chi_still": 1.11,
+     "pixels": 630,
+     "brightness": 0.46
+    }
+   },
+   "outward": 28.0,
+   "outward_kms": 11.6,
+   "radius": 2.27,
+   "motion": [
+    -19.9,
+    -20.8
+   ],
+   "err": [
+    26.7,
+    27.8
+   ],
+   "mas": 28.8,
+   "kms": 12.0,
+   "kms_err": 11.2,
+   "pa": 93.9,
+   "ra": 274.70628,
+   "dec": -13.83158
+  },
+  "ring, upper arc": {
+   "group": "ring",
+   "box": [
+    2378,
+    2422,
+    2290,
+    2310
+   ],
+   "chip": 1,
+   "lines": {
+    "[S II]": {
+     "motion": [
+      9.8,
+      -32.2
+     ],
+     "cov": [
+      [
+       29.1,
+       6.8
+      ],
+      [
+       6.8,
+       17.5
+      ]
+     ],
+     "chi": 1.16,
+     "chi_still": 1.26,
+     "pixels": 682,
+     "brightness": 0.9
+    },
+    "H-alpha": {
+     "motion": [
+      34.8,
+      -12.3
+     ],
+     "cov": [
+      [
+       56.9,
+       7.4
+      ],
+      [
+       7.4,
+       26.5
+      ]
+     ],
+     "chi": 1.03,
+     "chi_still": 1.08,
+     "pixels": 661,
+     "brightness": 0.56
+    }
+   },
+   "outward": -22.8,
+   "outward_kms": -9.5,
+   "radius": 1.76,
+   "motion": [
+    20.7,
+    -22.8
+   ],
+   "err": [
+    26.0,
+    25.8
+   ],
+   "mas": 30.8,
+   "kms": 12.8,
+   "kms_err": 10.8,
+   "pa": 180.0,
+   "ra": 274.7053,
+   "dec": -13.83133
+  },
+  "ring, inner arc": {
+   "group": "ring",
+   "box": [
+    2386,
+    2434,
+    2228,
+    2250
+   ],
+   "chip": 1,
+   "lines": {
+    "[S II]": {
+     "motion": [
+      -1.7,
+      -44.8
+     ],
+     "cov": [
+      [
+       37.1,
+       -2.0
+      ],
+      [
+       -2.0,
+       24.4
+      ]
+     ],
+     "chi": 1.18,
+     "chi_still": 1.27,
+     "pixels": 797,
+     "brightness": 0.91
+    },
+    "H-alpha": {
+     "motion": [
+      24.2,
+      -63.1
+     ],
+     "cov": [
+      [
+       81.3,
+       -9.7
+      ],
+      [
+       -9.7,
+       39.4
+      ]
+     ],
+     "chi": 1.12,
+     "chi_still": 1.18,
+     "pixels": 821,
+     "brightness": 0.56
+    }
+   },
+   "outward": 50.0,
+   "outward_kms": 20.8,
+   "radius": 0.79,
+   "motion": [
+    8.7,
+    -52.9
+   ],
+   "err": [
+    26.2,
+    25.9
+   ],
+   "mas": 53.6,
+   "kms": 22.3,
+   "kms_err": 10.8,
+   "pa": 147.0,
+   "ra": 274.70568,
+   "dec": -13.8319
+  },
+  "ring, bright knot": {
+   "group": "ring",
+   "box": [
+    2344,
+    2386,
+    2243,
+    2272
+   ],
+   "chip": 1,
+   "lines": {
+    "[S II]": {
+     "motion": [
+      -0.1,
+      -33.3
+     ],
+     "cov": [
+      [
+       17.6,
+       -0.8
+      ],
+      [
+       -0.8,
+       12.4
+      ]
+     ],
+     "chi": 1.12,
+     "chi_still": 1.19,
+     "pixels": 924,
+     "brightness": 0.83
+    },
+    "H-alpha": {
+     "motion": [
+      -0.7,
+      -42.5
+     ],
+     "cov": [
+      [
+       26.3,
+       -1.1
+      ],
+      [
+       -1.1,
+       21.7
+      ]
+     ],
+     "chi": 1.1,
+     "chi_still": 1.17,
+     "pixels": 960,
+     "brightness": 0.58
+    }
+   },
+   "outward": -1.2,
+   "outward_kms": -0.5,
+   "radius": 1.4,
+   "motion": [
+    -0.4,
+    -37.6
+   ],
+   "err": [
+    25.8,
+    25.8
+   ],
+   "mas": 37.6,
+   "kms": 15.7,
+   "kms_err": 10.7,
+   "pa": 137.1,
+   "ra": 274.70592,
+   "dec": -13.83141
+  },
+  "ES-2, near knot": {
+   "group": "ES-2",
+   "box": [
+    2536,
+    2554,
+    2512,
+    2532
+   ],
+   "chip": 1,
+   "lines": {
+    "[S II]": {
+     "motion": [
+      55.7,
+      28.6
+     ],
+     "cov": [
+      [
+       47.4,
+       -13.3
+      ],
+      [
+       -13.3,
+       22.8
+      ]
+     ],
+     "chi": 1.44,
+     "chi_still": 1.77,
+     "pixels": 270,
+     "brightness": 0.91
+    },
+    "H-alpha": {
+     "motion": [
+      36.0,
+      12.8
+     ],
+     "cov": [
+      [
+       45.1,
+       -13.7
+      ],
+      [
+       -13.7,
+       19.2
+      ]
+     ],
+     "chi": 1.54,
+     "chi_still": 1.85,
+     "pixels": 276,
+     "brightness": 0.63
+    }
+   },
+   "motion": [
+    45.7,
+    20.5
+   ],
+   "err": [
+    26.1,
+    25.8
+   ],
+   "mas": 50.1,
+   "kms": 20.9,
+   "kms_err": 10.8,
+   "pa": 251.8,
+   "ra": 274.70236,
+   "dec": -13.83059
+  },
+  "ES-2, far knot": {
+   "group": "ES-2",
+   "box": [
+    2562,
+    2586,
+    2510,
+    2534
+   ],
+   "chip": 1,
+   "lines": {
+    "[S II]": {
+     "motion": [
+      41.9,
+      66.5
+     ],
+     "cov": [
+      [
+       34.3,
+       -12.1
+      ],
+      [
+       -12.1,
+       34.4
+      ]
+     ],
+     "chi": 1.55,
+     "chi_still": 1.91,
+     "pixels": 452,
+     "brightness": 0.77
+    },
+    "H-alpha": {
+     "motion": [
+      51.2,
+      64.2
+     ],
+     "cov": [
+      [
+       25.3,
+       -9.6
+      ],
+      [
+       -9.6,
+       24.0
+      ]
+     ],
+     "chi": 1.61,
+     "chi_still": 2.13,
+     "pixels": 441,
+     "brightness": 0.58
+    }
+   },
+   "motion": [
+    46.8,
+    65.3
+   ],
+   "err": [
+    25.9,
+    25.9
+   ],
+   "mas": 80.3,
+   "kms": 33.4,
+   "kms_err": 10.7,
+   "pa": 282.1,
+   "ra": 274.70211,
+   "dec": -13.8308
+  }
+ },
+ "gas_or_starlight": {
+  "the glow beside ES-2": {
+   "ratio": 0.93,
+   "err": 0.07,
+   "starlight_1995": 42.56,
+   "starlight_err": 0.75
+  },
+  "jet, tip": {
+   "ratio": 2.56,
+   "err": 0.26,
+   "starlight_1995": 0.28,
+   "starlight_err": 0.17
+  },
+  "jet, far knot": {
+   "ratio": 2.87,
+   "err": 0.3,
+   "starlight_1995": 0.76,
+   "starlight_err": 0.15
+  },
+  "jet, counter-shock": {
+   "ratio": 2.03,
+   "err": 0.21,
+   "starlight_1995": 0.65,
+   "starlight_err": 0.14
+  },
+  "jet, base": {
+   "ratio": 1.74,
+   "err": 0.38,
+   "starlight_1995": 0.82,
+   "starlight_err": 0.18
+  },
+  "north knot": {
+   "ratio": 1.92,
+   "err": 0.17,
+   "starlight_1995": 0.38,
+   "starlight_err": 0.15
+  },
+  "bar": {
+   "ratio": 1.84,
+   "err": 0.21,
+   "starlight_1995": 0.01,
+   "starlight_err": 0.13
+  },
+  "south knot": {
+   "ratio": 1.89,
+   "err": 0.05,
+   "starlight_1995": 0.1,
+   "starlight_err": 0.13
+  },
+  "ring, lower arc": {
+   "ratio": 1.96,
+   "err": 0.4,
+   "starlight_1995": 0.29,
+   "starlight_err": 0.48
+  },
+  "ring, right arc": {
+   "ratio": 1.6,
+   "err": 0.74,
+   "starlight_1995": -0.72,
+   "starlight_err": 0.45
+  },
+  "ring, left arc": {
+   "ratio": 3.61,
+   "err": 1.65,
+   "starlight_1995": -0.62,
+   "starlight_err": 0.46
+  },
+  "ring, upper arc": {
+   "ratio": 2.42,
+   "err": 0.43,
+   "starlight_1995": -0.61,
+   "starlight_err": 0.45
+  },
+  "ring, inner arc": {
+   "ratio": 1.73,
+   "err": 0.21,
+   "starlight_1995": 0.69,
+   "starlight_err": 0.46
+  },
+  "ring, bright knot": {
+   "ratio": 1.64,
+   "err": 0.12,
+   "starlight_1995": 0.31,
+   "starlight_err": 0.44
+  },
+  "ES-2, near knot": {
+   "ratio": 2.51,
+   "err": 0.21,
+   "starlight_1995": 0.63,
+   "starlight_err": 0.76
+  },
+  "ES-2, far knot": {
+   "ratio": 1.71,
+   "err": 0.24,
+   "starlight_1995": 0.56,
+   "starlight_err": 0.6
+  }
+ },
+ "ring": {
+  "lines": {
+   "[S II]": {
+    "drift": [
+     10.6,
+     -33.6
+    ],
+    "growth": 17.3,
+    "err": [
+     6.2,
+     3.9,
+     4.8
+    ],
+    "patches": 49,
+    "starts_differ": 0.0,
+    "any_start": {
+     "best": [
+      2.9,
+      -34.0
+     ],
+     "low": [
+      -6.6,
+      -43.5
+     ],
+     "high": [
+      14.2,
+      -24.4
+     ]
+    }
+   },
+   "H-alpha": {
+    "drift": [
+     12.5,
+     -32.6
+    ],
+    "growth": 17.7,
+    "err": [
+     6.9,
+     5.4,
+     6.3
+    ],
+    "patches": 49,
+    "starts_differ": 0.0,
+    "any_start": {
+     "best": [
+      4.8,
+      -39.7
+     ],
+     "low": [
+      -6.6,
+      -51.2
+     ],
+     "high": [
+      19.0,
+      -26.3
+     ]
+    }
+   }
+  },
+  "drift": [
+   11.4,
+   -33.3
+  ],
+  "growth": 17.4,
+  "err": [
+   6.6,
+   5.2,
+   4.9
+  ],
+  "speed": 35.2,
+  "errors_enlarged": 1.3,
+  "speed_err": 5.4,
+  "speed_kms": 14.7,
+  "speed_err_kms": 2.2,
+  "growth_kms": 7.2,
+  "growth_err_kms": 2.1,
+  "pa": 156.6,
+  "places_compared": 20,
+  "fastest_elsewhere": 18.0,
+  "most_growth_elsewhere": 15.4
+ },
+ "search": {
+  "patches": 44555,
+  "hits": 43,
+  "control_hits": [
+   1,
+   3,
+   0,
+   0,
+   0
+  ],
+  "features": [
+   {
+    "x": 915.0,
+    "y": 3105.0,
+    "motion": [
+     -132.4,
+     245.9
+    ],
+    "err": [
+     7.3,
+     8.1
+    ],
+    "z": 36.0,
+    "patches": 7,
+    "mean": [
+     -128.4,
+     191.6
+    ]
+   },
+   {
+    "x": 1320.0,
+    "y": 2520.0,
+    "motion": [
+     132.1,
+     -85.1
+    ],
+    "err": [
+     8.2,
+     7.6
+    ],
+    "z": 21.3,
+    "patches": 3,
+    "mean": [
+     116.6,
+     -80.8
+    ]
+   },
+   {
+    "x": 2580.0,
+    "y": 2535.0,
+    "motion": [
+     77.6,
+     67.3
+    ],
+    "err": [
+     6.8,
+     6.4
+    ],
+    "z": 15.8,
+    "patches": 5,
+    "mean": [
+     51.7,
+     43.5
+    ]
+   },
+   {
+    "x": 1125.0,
+    "y": 2370.0,
+    "motion": [
+     42.9,
+     105.9
+    ],
+    "err": [
+     10.0,
+     9.0
+    ],
+    "z": 12.9,
+    "patches": 9,
+    "mean": [
+     15.1,
+     79.0
+    ]
+   },
+   {
+    "x": 1080.0,
+    "y": 2415.0,
+    "motion": [
+     -1.0,
+     115.4
+    ],
+    "err": [
+     9.3,
+     9.0
+    ],
+    "z": 12.9,
+    "patches": 1,
+    "mean": [
+     -1.0,
+     115.4
+    ]
+   },
+   {
+    "x": 1170.0,
+    "y": 2235.0,
+    "motion": [
+     40.2,
+     -73.8
+    ],
+    "err": [
+     7.6,
+     7.2
+    ],
+    "z": 11.2,
+    "patches": 1,
+    "mean": [
+     40.2,
+     -73.8
+    ]
+   },
+   {
+    "x": 2400.0,
+    "y": 2250.0,
+    "motion": [
+     -19.5,
+     -50.2
+    ],
+    "err": [
+     7.9,
+     7.0
+    ],
+    "z": 7.7,
+    "patches": 13,
+    "mean": [
+     1.6,
+     -46.6
+    ]
+   },
+   {
+    "x": 945.0,
+    "y": 3075.0,
+    "motion": [
+     -48.6,
+     71.6
+    ],
+    "err": [
+     11.3,
+     12.1
+    ],
+    "z": 7.4,
+    "patches": 1,
+    "mean": [
+     -48.6,
+     71.6
+    ]
+   },
+   {
+    "x": 2700.0,
+    "y": 2145.0,
+    "motion": [
+     36.9,
+     -38.0
+    ],
+    "err": [
+     8.0,
+     8.2
+    ],
+    "z": 6.2,
+    "patches": 1,
+    "mean": [
+     36.9,
+     -38.0
+    ]
+   },
+   {
+    "x": 2595.0,
+    "y": 2430.0,
+    "motion": [
+     16.5,
+     -39.6
+    ],
+    "err": [
+     6.6,
+     6.6
+    ],
+    "z": 6.2,
+    "patches": 1,
+    "mean": [
+     16.5,
+     -39.6
+    ]
+   },
+   {
+    "x": 2235.0,
+    "y": 2190.0,
+    "motion": [
+     43.4,
+     -1.7
+    ],
+    "err": [
+     7.2,
+     8.3
+    ],
+    "z": 6.1,
+    "patches": 1,
+    "mean": [
+     43.4,
+     -1.7
+    ]
+   }
+  ]
+ },
+ "webb": {
+  "quiet": {
+   "places": 24,
+   "error_mas": 13.7,
+   "rms_mas": 16.0
+  },
+  "knots": {
+   "jet, tip": {
+    "expected": [
+     -58.9,
+     78.8
+    ],
+    "found": [
+     -48.9,
+     77.8
+    ],
+    "formal": 2.2,
+    "misfit": 0.62,
+    "good": true,
+    "kms": 93.6,
+    "kms_err": 13.9,
+    "along_kms": 93.3
+   },
+   "jet, far knot": {
+    "expected": [
+     -51.8,
+     79.2
+    ],
+    "found": [
+     -40.4,
+     88.8
+    ],
+    "formal": 1.7,
+    "misfit": 1.11,
+    "good": true,
+    "kms": 99.3,
+    "kms_err": 13.9,
+    "along_kms": 98.1
+   },
+   "jet, counter-shock": {
+    "expected": [
+     45.2,
+     -29.9
+    ],
+    "found": [
+     39.8,
+     -23.7
+    ],
+    "formal": 0.7,
+    "misfit": 0.95,
+    "good": true,
+    "kms": 47.1,
+    "kms_err": 13.9,
+    "along_kms": 47.1
+   },
+   "jet, base": {
+    "expected": [
+     -1.7,
+     1.9
+    ],
+    "found": [
+     -27.8,
+     7.7
+    ],
+    "formal": 2.1,
+    "misfit": 1.97,
+    "good": false,
+    "kms": 29.3,
+    "kms_err": 13.9,
+    "along_kms": 24.6
+   },
+   "north knot": {
+    "expected": [
+     22.8,
+     48.5
+    ],
+    "found": [
+     6.0,
+     25.9
+    ],
+    "formal": 1.7,
+    "misfit": 0.77,
+    "good": true,
+    "kms": 27.1,
+    "kms_err": 13.9,
+    "along_kms": 26.5
+   },
+   "bar": {
+    "expected": [
+     20.4,
+     36.7
+    ],
+    "found": [
+     19.1,
+     32.8
+    ],
+    "formal": 2.4,
+    "misfit": 0.88,
+    "good": true,
+    "kms": 38.6,
+    "kms_err": 13.9,
+    "along_kms": 38.6
+   },
+   "south knot": {
+    "expected": [
+     17.5,
+     -31.7
+    ],
+    "found": [
+     17.9,
+     -43.4
+    ],
+    "formal": 2.6,
+    "misfit": 0.86,
+    "good": false,
+    "kms": 47.8,
+    "kms_err": 13.9,
+    "along_kms": 47.5
+   },
+   "ES-2, near knot": {
+    "expected": [
+     18.7,
+     8.4
+    ],
+    "found": [
+     90.3,
+     29.1
+    ],
+    "formal": 3.6,
+    "misfit": 2.59,
+    "good": false,
+    "kms": 96.5,
+    "kms_err": 13.9,
+    "along_kms": 95.9
+   },
+   "ES-2, far knot": {
+    "expected": [
+     19.1,
+     26.7
+    ],
+    "found": [
+     42.9,
+     37.2
+    ],
+    "formal": 2.6,
+    "misfit": 2.38,
+    "good": false,
+    "kms": 57.7,
+    "kms_err": 13.9,
+    "along_kms": 56.1
+   }
+  },
+  "years": 7.947,
+  "good": 5,
+  "off_mas": 11.0,
+  "off_if_still_mas": 47.2
+ },
+ "hidden_sources": {
+  "sources": {
+   "jet": {
+    "ra": 274.7122,
+    "dec": -13.81663,
+    "width": {
+     "F444W": {
+      "narrow": 0.186,
+      "wide": 0.26,
+      "pa": 157.2,
+      "added_stars": 150,
+      "stars_narrow": 0.159,
+      "stars_wide": 0.161,
+      "stars_wide_95": 0.17,
+      "stars_widest": 0.2,
+      "size_arcsec": [
+       0.1,
+       0.2
+      ],
+      "size_au": [
+       170.0,
+       340.0
+      ]
+     },
+     "F470N": {
+      "narrow": 0.178,
+      "wide": 0.254,
+      "pa": 161.3,
+      "added_stars": 150,
+      "stars_narrow": 0.164,
+      "stars_wide": 0.168,
+      "stars_wide_95": 0.176,
+      "stars_widest": 0.191,
+      "size_arcsec": [
+       0.07,
+       0.19
+      ],
+      "size_au": [
+       120.0,
+       320.0
+      ]
+     }
+    },
+    "flux": {
+     "F090W": {
+      "flux": -0.52,
+      "err": 0.27
+     },
+     "F200W": {
+      "flux": -1.23,
+      "err": 0.98
+     },
+     "F335M": {
+      "flux": -11.42,
+      "err": 8.88
+     },
+     "F444W": {
+      "flux": 98.89,
+      "err": 8.23
+     },
+     "F470N": {
+      "flux": 139.22,
+      "err": 11.12
+     },
+     "F770W": {
+      "flux": -67.65,
+      "err": 246.88
+     },
+     "F1130W": {
+      "flux": -905.74,
+      "err": 732.44
+     },
+     "F1500W": {
+      "flux": 1187.55,
+      "err": 430.57
+     }
+    },
+    "index": null,
+    "narrow_over_wide": 1.41,
+    "single_exposures": {
+     "F444W": {
+      "exposures": 5,
+      "lowest": 0.98,
+      "highest": 1.01
+     },
+     "F470N": {
+      "exposures": 5,
+      "lowest": 0.99,
+      "highest": 1.02
+     }
+    }
+   },
+   "middle pillar": {
+    "ra": 274.70374,
+    "dec": -13.83057,
+    "width": {
+     "F444W": {
+      "narrow": 0.195,
+      "wide": 0.259,
+      "pa": 116.2,
+      "added_stars": 150,
+      "stars_narrow": 0.158,
+      "stars_wide": 0.161,
+      "stars_wide_95": 0.176,
+      "stars_widest": 0.225,
+      "size_arcsec": [
+       0.11,
+       0.2
+      ],
+      "size_au": [
+       190.0,
+       340.0
+      ]
+     },
+     "F470N": {
+      "narrow": 0.195,
+      "wide": 0.26,
+      "pa": 107.9,
+      "added_stars": 150,
+      "stars_narrow": 0.163,
+      "stars_wide": 0.167,
+      "stars_wide_95": 0.181,
+      "stars_widest": 0.228,
+      "size_arcsec": [
+       0.11,
+       0.2
+      ],
+      "size_au": [
+       190.0,
+       340.0
+      ]
+     }
+    },
+    "flux": {
+     "F090W": {
+      "flux": -0.01,
+      "err": 0.1
+     },
+     "F200W": {
+      "flux": -0.19,
+      "err": 0.22
+     },
+     "F335M": {
+      "flux": -0.48,
+      "err": 3.07
+     },
+     "F444W": {
+      "flux": 50.78,
+      "err": 2.92
+     },
+     "F470N": {
+      "flux": 66.13,
+      "err": 3.39
+     },
+     "F770W": {
+      "flux": 450.62,
+      "err": 61.7
+     },
+     "F1130W": {
+      "flux": 162.91,
+      "err": 143.72
+     },
+     "F1500W": {
+      "flux": 949.48,
+      "err": 151.7
+     }
+    },
+    "index": 1.38,
+    "narrow_over_wide": 1.3,
+    "single_exposures": {
+     "F444W": {
+      "exposures": 7,
+      "lowest": 0.99,
+      "highest": 1.01
+     },
+     "F470N": {
+      "exposures": 7,
+      "lowest": 0.97,
+      "highest": 1.02
+     }
+    }
+   }
+  },
+  "red": 17,
+  "red_places": [
+   [
+    1416,
+    1093
+   ],
+   [
+    3232,
+    1226
+   ],
+   [
+    1154,
+    1647
+   ],
+   [
+    1174,
+    1666
+   ],
+   [
+    2527,
+    1801
+   ],
+   [
+    2234,
+    2049
+   ],
+   [
+    1079,
+    2175
+   ],
+   [
+    2567,
+    2216
+   ],
+   [
+    2455,
+    2442
+   ],
+   [
+    1114,
+    2609
+   ],
+   [
+    1082,
+    2682
+   ],
+   [
+    814,
+    2686
+   ],
+   [
+    781,
+    2693
+   ],
+   [
+    904,
+    2767
+   ],
+   [
+    1064,
+    2872
+   ],
+   [
+    794,
+    2873
+   ],
+   [
+    1148,
+    3157
+   ]
+  ],
+  "area_arcsec2": 22062,
+  "hydrogen": {
+   "knots": 14,
+   "lowest": 1.8,
+   "median": 4.7,
+   "highest": 11.9,
+   "stars": 0.83,
+   "stars_measured": 39
+  },
+  "jet": {
+   "from_e23_arcsec": 0.22,
+   "others_nearby": 7,
+   "chance": 0.0044,
+   "axis_offset_arcsec": 0.19,
+   "axis_pa": 170.9,
+   "knots": {
+    "jet, tip": {
+     "distance_arcsec": 3.1,
+     "direction_off_deg": 3.2,
+     "direction_err_deg": 6.2,
+     "years": 250.0
+    },
+    "jet, far knot": {
+     "distance_arcsec": 10.2,
+     "direction_off_deg": 1.1,
+     "direction_err_deg": 6.4,
+     "years": 860.0
+    },
+    "jet, counter-shock": {
+     "distance_arcsec": 16.6,
+     "direction_off_deg": 22.7,
+     "direction_err_deg": 11.1,
+     "years": 2430.0
+    }
+   }
+  },
+  "middle pillar": {
+   "maser_arcsec": {
+    "2000 Apr 02": 0.08,
+    "2000 Jun 06": 0.08,
+    "2001 Mar 26": 0.19,
+    "2001 May 18": 0.48,
+    "2002 Mar 14": 0.11
+   },
+   "maser_sharpest_arcsec": 0.11,
+   "maser_mean_arcsec": 0.09,
+   "maser_mean_place": [
+    2456.2,
+    2440.4
+   ],
+   "others_nearby": 2,
+   "chance": 0.0012,
+   "from_lobe_line_arcsec": 1.8,
+   "star_es2_from_lobe_line_arcsec": 0.9,
+   "ring_from_approaching_lobe_arcsec": 0.4,
+   "far_knot_from_receding_lobe_arcsec": 1.2,
+   "ring_arcsec": 7.7,
+   "ring_direction_off_deg": 35.2,
+   "ring_direction_err_deg": 9.6,
+   "ring_years": 4270.0
+  }
+ },
+ "changes": {
+  "motion_mas": [
+   14.5,
+   -38.8
+  ],
+  "noise": {
+   "F673N": 1.255,
+   "Halpha": 1.889
+  },
+  "both_lines": [
+   {
+    "x": 915,
+    "y": 3102,
+    "snr": -17.8,
+    "what": "jet, far knot"
+   },
+   {
+    "x": 2520,
+    "y": 2528,
+    "snr": -15.7,
+    "what": "glow beside ES-2"
+   },
+   {
+    "x": 1314,
+    "y": 2535,
+    "snr": 12.7,
+    "what": "jet, counter-shock"
+   },
+   {
+    "x": 2580,
+    "y": 2524,
+    "snr": -9.6,
+    "what": "ES-2, far knot"
+   },
+   {
+    "x": 783,
+    "y": 3211,
+    "snr": 8.8,
+    "what": ""
+   },
+   {
+    "x": 1117,
+    "y": 3203,
+    "snr": -8.6,
+    "what": ""
+   },
+   {
+    "x": 2025,
+    "y": 1412,
+    "snr": 8.6,
+    "what": ""
+   },
+   {
+    "x": 647,
+    "y": 3005,
+    "snr": -8.5,
+    "what": ""
+   },
+   {
+    "x": 2375,
+    "y": 2259,
+    "snr": -8.3,
+    "what": "ring, inner arc"
+   },
+   {
+    "x": 2169,
+    "y": 1760,
+    "snr": -7.8,
+    "what": ""
+   },
+   {
+    "x": 2038,
+    "y": 1542,
+    "snr": 7.8,
+    "what": ""
+   },
+   {
+    "x": 403,
+    "y": 1559,
+    "snr": 7.5,
+    "what": ""
+   },
+   {
+    "x": 2165,
+    "y": 1503,
+    "snr": 7.4,
+    "what": ""
+   },
+   {
+    "x": 2142,
+    "y": 957,
+    "snr": 7.3,
+    "what": ""
+   },
+   {
+    "x": 3763,
+    "y": 1992,
+    "snr": -7.2,
+    "what": ""
+   },
+   {
+    "x": 475,
+    "y": 1986,
+    "snr": -7.2,
+    "what": ""
+   },
+   {
+    "x": 1965,
+    "y": 1811,
+    "snr": -6.8,
+    "what": ""
+   },
+   {
+    "x": 320,
+    "y": 1985,
+    "snr": -6.7,
+    "what": ""
+   },
+   {
+    "x": 280,
+    "y": 1868,
+    "snr": -6.7,
+    "what": ""
+   },
+   {
+    "x": 314,
+    "y": 152,
+    "snr": 6.7,
+    "what": ""
+   }
+  ]
+ },
+ "colour": {
+  "luminance_cd_m2": 0.00066,
+  "brightest_1_percent": 0.0021,
+  "screen_colour": [
+   1.0,
+   0.835,
+   0.811
+  ],
+  "share_of_brightness": {
+   "ha": 0.159,
+   "s2": 0.004,
+   "o3": 0.164,
+   "hb": 0.056,
+   "star": 0.617
+  }
+ },
+ "published": {
+  "jet_nasa_kms": 201.168,
+  "jet_nasa_kms_from_length": 157.56035219870424,
+  "mcleod2015": {
+   "mass_loss_msun_myr": 70.0,
+   "mass_msun": 200.0,
+   "lifetime_myr": 3.0,
+   "av": [
+    1.5,
+    3.2
+   ],
+   "rv": 3.75
+  },
+  "stoop2023": {
+   "distance_pc": 1706.0,
+   "err": 7.0,
+   "ages_myr": [
+    [
+     1.3,
+     0.2
+    ],
+    [
+     7.5,
+     0.4
+    ]
+   ]
+  },
+  "m16_kinematics": {
+   "pmra": 0.2,
+   "pmdec": -1.618
+  },
+  "outflows": {
+   "axis_pa": 107.3,
+   "approaching": {
+    "kms": -20.0,
+    "x": 2393.0,
+    "y": 2263.0
+   },
+   "receding": {
+    "kms": 10.0,
+    "x": 2577.0,
+    "y": 2552.0
+   },
+   "pillar_kms": -7.0,
+   "left_pillar_kms": [
+    -10.0,
+    16.0
+   ]
+  },
+  "water_maser": {
+   "sharpest": "2002 Mar 14",
+   "nights": {
+    "2000 Apr 02": [
+     "18 18 48.8950",
+     "-13 49 50.100"
+    ],
+    "2000 Jun 06": [
+     "18 18 48.8950",
+     "-13 49 50.100"
+    ],
+    "2001 Mar 26": [
+     "18 18 48.8871",
+     "-13 49 49.950"
+    ],
+    "2001 May 18": [
+     "18 18 48.9186",
+     "-13 49 50.429"
+    ],
+    "2002 Mar 14": [
+     "18 18 48.8918",
+     "-13 49 50.075"
+    ]
+   }
+  },
+  "wen2026": {
+   "candidates": 253,
+   "nearest_to_middle_arcsec": 1.9
+  }
+ }
+}

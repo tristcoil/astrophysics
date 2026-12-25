@@ -1,0 +1,77 @@
+n,category,label_in_table,reference,bib_key_in_main.bbl,M200_1e12Msun_as_printed,M200_central,M200_err_plus,M200_err_minus,"enclosed_mass_or_velocity_as_printed (M in 1e11 Msun, r in kpc, v in km/s)",table_note
+1,Escape Vel of HVS,Smith 07,"Smith et al. 2007, MNRAS, 379:755--772, Aug. 2007",2007MNRAS.379..755S,1.42 +0.49 -0.36,1.42,0.49,0.36,v_esc(R_0)=544 +64 -46,1) escape-velocity error is the 90% confidence region
+2,Escape Vel of HVS,Piffl 14,"Piffl et al. 2014, A&A, 562:A91, Feb. 2014",2014A&A...562A..91P,1.60 +0.29 -0.25,1.60,0.29,0.25,v_esc(R_0)=533 +54 -41,1) escape-velocity error is the 90% confidence region
+3,Escape Vel of HVS,Williams 17,"Williams et al. 2017, MNRAS, 468(2):2359--2371, Jun 2017",2017MNRAS.468.2359W,,,,,v_esc(R_0)=521 +46 -30; v_esc(50)=379 +34 -28; M(50)=2.98 +0.69 -0.52,
+4,Escape Vel of HVS,Monari 18,"Monari et al. 2018, A&A, 616:L9, Aug. 2018",2018A&A...616L...9M,1.28 +0.68 -0.50,1.28,0.68,0.50,v_esc(R_0)=580±63,
+5,Escape Vel of HVS,Deason 19,"Deason et al. 2019, MNRAS, 485:3514--3526, May 2019",2019MNRAS.485.3514D,1.00 +0.31 -0.24,1.00,0.31,0.24,v_esc(R_0)=528 +24 -25,
+6,Escape Vel of HVS,Grand 19,"Grand et al. 2019, MNRAS, 487(1):L72--L76, Jul 2019",2019MNRAS.487L..72G,1.29 +0.37 -0.47,1.29,0.37,0.47,,
+7,Leo I,Boylan-Kolchin 13,"Boylan-Kolchin et al. 2013, ApJ, 768:140, May 2013",2013ApJ...768..140B,1.34 +0.41 -0.31,1.34,0.41,0.31,,
+8,LocalObs rot V,Dehnen & Binney 98,"Dehnen & Binney 1998, MNRAS, 294:429, Mar. 1998",1998MNRAS.294..429D,,,,,M(100)~ 3.41-6.95,
+9,LocalObs rot V,Klypin 02,"Klypin et al. 2002, ApJ, 573:597--613, July 2002",2002ApJ...573..597K,~ 0.86,,,,,
+10,LocalObs rot V,McMillan 11,"McMillan 2011, MNRAS, 414:2446--2457, July 2011",2011MNRAS.414.2446M,1.26±0.24,1.26,0.24,0.24,v_circ(R_0)=239±5,
+11,LocalObs rot V,Nesti & Saucci 13 BUR,"Nesti & Salucci 2013, JCAP, 7:016, July 2013",2013JCAP...07..016N,1.11 +1.45 -0.55,1.11,1.45,0.55,M(50)=4.5 +3.2 -1.8; M(100)=6.7 +6.1 -3.0,2) original 2-sigma errors shrunk by 10%
+12,LocalObs rot V,Nesti & Saucci 13 NFW,"Nesti & Salucci 2013, JCAP, 7:016, July 2013",2013JCAP...07..016N,1.53 +2.10 -0.70,1.53,2.10,0.70,M(50)=4.8 +1.8 -1.4; M(100)=8.1 +5.5 -2.9,
+13,LocalObs rot V,Irrgang 13 model II,"Irrgang et al. 2013, A&A, 549:A137, Jan. 2013",2013A&A...549A.137I,,,,,M(50)=4.6±0.3; M(100)=7.9 +0.6 -0.8; M(200)=12. +1. -2.,
+14,LocalObs rot V,Irrgang 13 model III,"Irrgang et al. 2013, A&A, 549:A137, Jan. 2013",2013A&A...549A.137I,,,,,M(50)=8.1 +1.3 -1.5; M(100)=16.7±4.6; M(200)=30. +12. -11.,
+15,LocalObs rot V,Bovy 15,"Bovy 2015, ApJS, 216:29, Feb. 2015",2015ApJS..216...29B,~0.7,,,,,
+16,LocalObs rot V,Bajkova & Bobylev 16,"Bajkova & Bobylev 2016, Astronomy Letters, 42(9):567--582, Sep 2016",2016AstL...42..567B,,,,,M(200)=7.5±1.9,
+17,LocalObs rot V,McMillan 17,"McMillan 2017, MNRAS, 465:76--94, Feb. 2017",2017MNRAS.465...76M,1.3±0.3,1.3,0.3,0.3,v_circ(R_0)=232.8±3.0,
+18,LocalObs rot V,Cautun 19,"Cautun et al. 2020, MNRAS 494, 4291 (bbl lists arXiv:1911.04557, Nov 2019)",Cautun2019_MW_model,1.12 +0.20 -0.22,1.12,0.20,0.22,,
+19,LocalObs rot V,Karukes 19,"Karukes et al.: named in Sect. 3 text without \cite (not in main.bbl); = arXiv:1912.04296, JCAP 05 (2020) 033. Value = v1 M_tot with stat errors only",,0.89 +0.10 -0.08,0.89,0.10,0.08,,
+20,SJE,Battaglia 05,"Battaglia et al. 2005, MNRAS, 364:433--442, Dec. 2005",2005MNRAS.364..433B,0.7 +1.2 -0.2,0.7,1.2,0.2,M(120)=5.4 +2.0 -1.4,
+21,SJE,Xue 08,"Xue et al. 2008, ApJ, 684:1143--1158, Sept. 2008",2008ApJ...684.1143X,0.84 +0.3 -0.2,0.84,0.3,0.2,M(60)=4.0± 0.7,
+22,SJE,Gnedin 10,"Gnedin et al. 2010, ApJL, 720:L108--L112, Sept. 2010",2010ApJ...720L.108G,1.3±0.3,1.3,0.3,0.3,M(80)=6.9 +3.0 -1.2,3) virial radius adopted to be 300 kpc
+23,SJE,Watkins 10,"Watkins et al. 2010, MNRAS, 406:264--278, July 2010",2010MNRAS.406..264W,1.17±0.3,1.17,0.3,0.3,M(100)=6.9± 1.9; M(200)=10.0± 2.3; M(300)=14.1± 3.1,4) virial radius adopted to be 300 kpc; with anisotropy systematics M200 = 1.17 +1.30 -0.20
+24,SJE,Kafle 12,"Kafle et al. 2012, ApJ, 761:98, Dec. 2012",2012ApJ...761...98K,0.77 +0.40 -0.30,0.77,0.40,0.30,M(25)~ 2.1,
+25,SJE,Deason 12,"Deason et al. 2012, MNRAS, 425:2840--2853, Oct. 2012",2012MNRAS.425.2840D,,,,,M(150)~ 5-10,
+26,SJE,Kafle 14,"Kafle et al. 2014, ApJ, 794:59, Oct. 2014",2014ApJ...794...59K,0.71 +0.31 -0.16,0.71,0.31,0.16,,5) velocity dispersion measured on K giants out to 160 kpc
+27,SJE,Bhattacharjee 14,"Bhattacharjee et al. 2014, ApJ, 785:63, Apr. 2014",2014ApJ...785...63B,,,,,M(200)>= 6.8 ± 4.1,
+28,SJE,Huang 16,"Huang et al. 2016, MNRAS, 463:2623--2639, Dec. 2016",2016MNRAS.463.2623H,0.85 +0.07 -0.08,0.85,0.07,0.08,v_circ(98.97)=147.72± 23.55,
+29,SJE,Ablimit & Zhao 17,"Ablimit & Zhao 2017, ApJ, 846(1):10, Sep 2017",2017ApJ...846...10A,,,,,M(50)=3.75±1.33; v_circ(50)=180.00± 31.92,
+30,SJE,Zhai 18,"Zhai et al. 2018, Research in Astronomy and Astrophysics, 18(9):113, Aug 2018",2018RAA....18..113Z,1.11 +0.24 -0.20,1.11,0.24,0.20,,
+31,SJE,Sohn 18,"Sohn et al. 2018, ApJ, 862:52, July 2018",2018ApJ...862...52S,1.71 +0.97 -0.79,1.71,0.97,0.79,M(39.5)=6.1 +1.8 -1.2,
+32,SJE,Watkins 19,"Watkins et al. 2019, ApJ, 873:118, Mar. 2019",2019ApJ...873..118W,1.29 +0.75 -0.44,1.29,0.75,0.44,M(21.1)=2.1 +0.4 -0.3; M(39.5)=4.2 +0.7 -0.6,
+33,SJE,Fritz 20,Fritz et al. 2020 (bbl: arXiv:2001.02651) DOI 10.1093/mnras/staa1040,2020arXiv200102651F,1.31 +0.45 -0.40,1.31,0.45,0.40,M(64)=5.8 +1.5 -1.4; M(273)=14.3 +3.5 -3.2,
+34,DF,Kochanek 96 w Leo I,"Kochanek 1996, ApJ, 457:228, Jan. 1996",1996ApJ...457..228K,,,,,M(50)=5.1 +1.3 -1.1,6) 90% confidence region
+35,DF,Kochanek 96 no Leo I,"Kochanek 1996, ApJ, 457:228, Jan. 1996",1996ApJ...457..228K,,,,,M(50)=3.9 +1.6 -0.7,6) 90% confidence region
+36,DF,Wilkinson & Evans 99,"Wilkinson & Evans 1999, MNRAS, 310:645--662, Dec. 1999",1999MNRAS.310..645W,1.9 +3.6 -1.7,1.9,3.6,1.7,M(50)=5.4 +0.2 -3.6,7) error includes systematics; virial mass is the flat-rotation model parameter
+37,DF,Sakamoto 03 w Leo I,"Sakamoto et al. 2003, A&A, 397:899--911, Jan. 2003",2003A&A...397..899S,2.5 +0.5 -1.0,2.5,0.5,1.0,M(50)=5.5 +0.0 -0.2,7) error includes systematics; virial mass is the flat-rotation model parameter
+38,DF,Sakamoto 03 no Leo I,"Sakamoto et al. 2003, A&A, 397:899--911, Jan. 2003",2003A&A...397..899S,1.8 +0.4 -0.7,1.8,0.4,0.7,M(50)=5.4 +0.1 -0.4,
+39,DF,Deason 12b,"Deason et al. 2012, MNRAS, 424:L44--L48, July 2012",2012MNRAS.424L..44D,0.94 +0.22 -0.20,0.94,0.22,0.20,M(50)=4.2±0.4,
+40,DF,Eadie 15,"Eadie et al. 2015, ApJ, 806:54, June 2015",2015ApJ...806...54E,1.55 +0.18 -0.13,1.55,0.18,0.13,M(260)=13.7 +1.4 -1.0,"8) Eadie 15/17: 95% credible regions; Eadie 16 and Eadie & Juric 19 M(25,50,100): 50% credible regions; Eadie & Juric 19 M200 error = 68% region read from their figures; Eadie 15 = Hernquist mass; Eadie 19 has inner cut of 20 kpc"
+41,DF,Eadie 15 no Pal 3,"Eadie et al. 2015, ApJ, 806:54, June 2015",2015ApJ...806...54E,1.36 +0.15 -0.10,1.36,0.15,0.10,,"8) Eadie 15/17: 95% credible regions; Eadie 16 and Eadie & Juric 19 M(25,50,100): 50% credible regions; Eadie & Juric 19 M200 error = 68% region read from their figures; Eadie 15 = Hernquist mass; Eadie 19 has inner cut of 20 kpc"
+42,DF,Williams & Evans 15,"Williams & Evans 2015, MNRAS, 454:698--707, Nov. 2015",2015MNRAS.454..698W,,,,,M(50)~4.5,
+43,DF,Eadie 16,"Eadie & Harris 2016, ApJ, 829:108, Oct. 2016",2016ApJ...829..108E,0.68 +0.07 -0.08,0.68,0.07,0.08,M(125)=5.22 +0.41 -0.43,"8) Eadie 15/17: 95% credible regions; Eadie 16 and Eadie & Juric 19 M(25,50,100): 50% credible regions; Eadie & Juric 19 M200 error = 68% region read from their figures; Eadie 15 = Hernquist mass; Eadie 19 has inner cut of 20 kpc"
+44,DF,Eadie 16 no <10 kpc GC,"Eadie & Harris 2016, ApJ, 829:108, Oct. 2016",2016ApJ...829..108E,0.90 +0.18 -0.33,0.90,0.18,0.33,,"8) Eadie 15/17: 95% credible regions; Eadie 16 and Eadie & Juric 19 M(25,50,100): 50% credible regions; Eadie & Juric 19 M200 error = 68% region read from their figures; Eadie 15 = Hernquist mass; Eadie 19 has inner cut of 20 kpc"
+45,DF,Eadie 17,"Eadie et al. 2017, ApJ, 835:167, Feb. 2017",2017ApJ...835..167E,0.86 +0.23 -0.19,0.86,0.23,0.19,M(125)=6.3±1.1,"8) Eadie 15/17: 95% credible regions; Eadie 16 and Eadie & Juric 19 M(25,50,100): 50% credible regions; Eadie & Juric 19 M200 error = 68% region read from their figures; Eadie 15 = Hernquist mass; Eadie 19 has inner cut of 20 kpc"
+46,DF,Posti 19,"Posti & Helmi 2019, A&A, 621:A56, Jan. 2019",2019A&A...621A..56P,1.11± 0.30,1.11,0.30,0.30,"M(20,total)=1.91 +0.17 -0.15; M(20,DM)=1.37 +0.12 -0.11",
+47,DF,Eadie & Jurić 19,"Eadie & Jurić 2019, ApJ, 875(2):159, Apr 2019",2019ApJ...875..159E,0.77 +0.25 -0.16,0.77,0.25,0.16,M(25)=2.6 +1.0 -0.6; M(50)=3.7 +1.4 -0.8; M(100)=5.3 +2.1 -1.2,"8) Eadie 15/17: 95% credible regions; Eadie 16 and Eadie & Juric 19 M(25,50,100): 50% credible regions; Eadie & Juric 19 M200 error = 68% region read from their figures; Eadie 15 = Hernquist mass; Eadie 19 has inner cut of 20 kpc"
+48,DF,Vasiliev 19,"Vasiliev 2019, MNRAS, 484:2832--2850, Apr. 2019",2019MNRAS.484.2832V,1.0 +1.5 -0.5,1.0,1.5,0.5,M(50)=5.4 +1.1 -0.8; M(100)=8.5 +3.3 -2.0,9) M200 error includes uncertainty in the outer slope of the halo density profile
+49,DF,Callingham 19,"Callingham et al. 2019, MNRAS, 484:5453--5467, Apr. 2019",2019MNRAS.484.5453C,1.17 +0.21 -0.15,1.17,0.21,0.15,,
+50,DF,Li 19,"Li Z.-Z., Qian, Han, Li T.S., Wang W., Jing 2019 (bbl: no journal) = arXiv:1912.02086, DOI 10.3847/1538-4357/ab84f0",li2019constraining,1.23 +0.21 -0.18,1.23,0.21,0.18,,
+51,DF,Li 19 with rotation curve,"Li Z.-Z., Qian, Han, Li T.S., Wang W., Jing 2019 (bbl: no journal) = arXiv:1912.02086, DOI 10.3847/1538-4357/ab84f0",li2019constraining,1.26 +0.17 -0.15,1.26,0.17,0.15,,
+52,stream,Lin 95,"Lin et al. 1995, ApJ, 439:652--671, Feb. 1995",1995ApJ...439..652L,,,,,M(100)~5.5±1.0,
+53,stream,Law 05,"Law et al. 2005, ApJ, 619:807--823, Feb. 2005",2005ApJ...619..807L,,,,,M(50)~3.8-5.6,
+54,stream,Koposov 10,"Koposov et al. 2010, ApJ, 712:260--273, Mar. 2010",2010ApJ...712..260K,,,,,v_circ(R_0)=221± 18,
+55,stream,Newberg 10,"Newberg et al. 2010, ApJ, 711:32--49, Mar. 2010",2010ApJ...711...32N,,,,,M(60)~ 2.7,
+56,stream,Gibbons 14,"Gibbons et al. 2014, MNRAS, 445:3788--3802, Dec. 2014",2014MNRAS.445.3788G,0.56±0.12,0.56,0.12,0.12,M(50)=2.9± 0.5; M(100)=4.1± 0.7,10) maximum distance extends to ~260 kpc for Leo I
+57,stream,Küpper 15,"Küpper et al. 2015, ApJ, 803:80, Apr. 2015",2015ApJ...803...80K,1.69±0.42,1.69,0.42,0.42,"M(19,Galaxy)=2.14 +0.38 -0.35; v_circ(R_0)=253± 16",
+58,stream,Malhan & Ibata 19,"Malhan & Ibata 2019, MNRAS, 486(3):2995--3005, Jul 2019",2019MNRAS.486.2995M,,,,,M(20)=2.5±0.2; v_circ(R_0)=244± 4,
+59,stream,Hendel 18,"Hendel et al. 2018, MNRAS, 479(1):570--587, Sep 2018",2018MNRAS.479..570H,,,,,M(60)<5.6 +1.2 -1.1,
+60,stream,Erkal 19,"Erkal et al. 2019, MNRAS, 487(2):2685--2700, Aug 2019",2019MNRAS.487.2685E,,,,,M(50)=3.8 +0.14 -0.11,
+61,timing & LG dyn.,Li & White 08,"Li & White 2008, MNRAS, 384:1459--1468, Mar. 2008",2008MNRAS.384.1459L,2.43 +0.49 -0.53,2.43,0.49,0.53,,
+62,timing & LG dyn.,Sohn 13,"Sohn et al. 2013, ApJ, 768:139, May 2013",2013ApJ...768..139S,2.65 +1.58 -1.36,2.65,1.58,1.36,,
+63,timing & LG dyn.,Diaz 14,"Diaz et al. 2014, MNRAS, 443:1688--1703, Sept. 2014",2014MNRAS.443.1688D,0.8± 0.5,0.8,0.5,0.5,,
+64,timing & LG dyn.,Peñarrubia 14,"Peñarrubia et al. 2014, MNRAS, 443:2204--2222, Sept. 2014",2014MNRAS.443.2204P,0.80 +0.40 -0.30,0.80,0.40,0.30,v_circ(R_0)=245±23,
+65,timing & LG dyn.,Peñarrubia 16,"Peñarrubia et al. 2016, MNRAS, 456:L54--L58, Feb. 2016",2016MNRAS.456L..54P,0.87 +0.22 -0.19,0.87,0.22,0.19,,
+66,timing & LG dyn.,Zaritsky 19,"Zaritsky et al. 2020, ApJ, 888(2):114, Jan 2020",2020ApJ...888..114Z,0.91-2.13,,,,,6) 90% confidence region
+67,timing & LG dyn.,Zhai 20,"Zhai et al. 2020, ApJ, 890(1):27, Feb 2020",2020ApJ...890...27Z,1.5 +1.4 -0.7-2.5 +2.2 -1.4,,,,,
+68,satellite phenomenology,Busha 11,"Busha et al. 2011, ApJ, 743:40, Dec. 2011",2011ApJ...743...40B,1.0 +0.7 -0.4,1.0,0.7,0.4,,
+69,satellite phenomenology,González 13,"González et al. 2013, ApJ, 770:96, June 2013",2013ApJ...770...96G,1.15 +0.48 -0.34,1.15,0.48,0.34,,
+70,satellite phenomenology,Patel 17,"Patel et al. 2017, MNRAS, 468:3428--3449, July 2017",2017MNRAS.468.3428P,0.83 +0.77 -0.55,0.83,0.77,0.55,,
+71,satellite phenomenology,Sales 07,"Sales et al. 2007, MNRAS, 379:1464--1474, Aug. 2007",2007MNRAS.379.1464S,0.58 +0.24 -0.20,0.58,0.24,0.20,,
+72,satellite phenomenology,Barber 14,"Barber et al. 2014, MNRAS, 437:959--967, Jan. 2014",2014MNRAS.437..959B,1.10 +0.45 -0.29,1.10,0.45,0.29,,
+73,satellite phenomenology,Cautun 14,"Cautun et al. 2014, MNRAS, 445:2049--2060, Dec. 2014",2014MNRAS.445.2049C,0.78 +0.57 -0.33,0.78,0.57,0.33,,
+74,satellite phenomenology,Patel 18,"Patel et al. 2018, ApJ, 857:78, Apr. 2018",2018ApJ...857...78P,0.68 +0.23 -0.26,0.68,0.23,0.26,,
+75,satellite phenomenology,Patel 18 no Sagittarius,"Patel et al. 2018, ApJ, 857:78, Apr. 2018",2018ApJ...857...78P,0.78 +0.29 -0.28,0.78,0.29,0.28,,
+76,Dynamics-free,Zaritsky & Courtois 17,"Zaritsky & Courtois 2017, MNRAS, 465:3724--3728, Mar. 2017",2017MNRAS.465.3724Z,~1.2,,,,,

@@ -24,6 +24,7 @@ astrophysics/
 │   ├── analysis.py        ← (or a notebook) produces every figure from cached data
 │   ├── data/              ← raw/cached data — never committed if we git init (gitignore it)
 │   └── figures/           ← output plots
+├── replications/          ← section R: the plan for repeating published papers, in its own README
 ├── 02-.../
 └── ...
 ```
@@ -76,6 +77,15 @@ Domain packages, installed per-project as needed:
 | `particle`     | PDG particle masses, spins and quantum numbers (P2, P6)      |
 | `aiapy`, `demregpy` | AIA temperature responses and differential emission measure maps (F10) |
 | `pyspedas`, `cdasws` | Solar wind and spacecraft data from NASA's SPDF/CDAWeb (F8, F9) |
+| `drizzle` | Combine shifted exposures into one image; the alignment is our own, on Gaia (Q1, Q13) |
+| `drizzlepac`, `jwst` | Align and combine Hubble exposures; the JWST calibration pipeline (most of section Q) |
+| `photutils` | Source detection, aperture and PSF photometry (Q1, Q13–Q15) |
+| `reproject` | Put images from different telescopes on one pixel grid (G1, Q1, Q16) |
+| `stpsf` (formerly WebbPSF) | JWST point-spread functions (Q1, Q18) |
+| `pyneb` | Nebular temperatures, densities and abundances from emission-line ratios (Q9) |
+| `statmorph`, `pysersic` | Galaxy shapes: Sérsic fits, concentration, asymmetry (Q18) |
+| `eureka` (Eureka!), `batman-package` | JWST exoplanet time series and transit models (Q20) |
+| `spiceypy` | Spacecraft pointing and geometry from NAIF SPICE kernels (Q4) |
 
 > **Note on Python 3.14:** it is very new; if a compiled package (`healpy`, `gwpy`) has no wheel for it yet, the fallback is a venv on an older interpreter or a miniforge/conda environment. We'll deal with it per-project if it comes up.
 
@@ -99,9 +109,9 @@ Difficulty: ★☆☆ = an afternoon · ★★☆ = a weekend · ★★★ = mul
 | B4 | Cepheids and the Leavitt law              | Stars          | ★☆☆       | ~5–200 MB   | The first step of the distance ladder |
 | B5 | Asteroseismology: weigh stars by their sound | Stars          | ★★☆       | ~1.1 GB     | Hear red giants ring |
 | B6 | How old are the oldest stars?             | Stars          | ★★☆       | ~2.1 GB     | Can stars be older than the universe? |
-| B7 | Reading starlight: spectroscopy           | Stars/galaxies | ★★☆       | ~50–500 MB  | Spectral classes, redshifts, the BPT diagram |
+| B7 | Reading starlight: spectroscopy           | Stars/galaxies | ★★☆       | ~3 GB       | Spectral classes, redshifts, the BPT diagram |
 | B8 | A time-lapse of stellar evolution in clusters | Stars      | ★★☆       | ~0.3–1 GB   | Watch stars age across 7,200 clusters |
-| B9 | Eclipsing binaries: weigh and measure stars | Stars        | ★★☆       | <50 MB      | Masses and radii to 2% |
+| B9 | Eclipsing binaries: weigh and measure stars | Stars        | ★★☆       | ~2.8 GB     | Two stars weighed, a hidden third pinned down |
 | B10 | White dwarfs: the cooling embers         | Stars          | ★★☆       | ~0.1–0.5 GB | Dead stars freezing into crystals |
 | B11 | Run a star to core collapse (MESA, simulation) | Stars    | ★★★       | a few GB (code) | The onion inside a star before it explodes |
 | B12 | Constellations in motion                  | Stars          | ★☆☆       | ~0.1 GB     | The sky ±100,000 years, and stars that brush past the Sun |
@@ -112,11 +122,11 @@ Difficulty: ★☆☆ = an afternoon · ★★☆ = a weekend · ★★★ = mul
 | C1 | Gravitational waves: the GW150914 chirp   | Compact objects| ★★☆       | ~265 MB     | See + hear two black holes merge |
 | C2 | Pulsar P–Ṗ diagram                        | Compact objects| ★☆☆       | <5 MB       | The whole neutron star zoo |
 | C3 | Fast radio bursts (CHIME)                 | Compact objects| ★☆☆       | <5 MB       | The newest mystery in astronomy |
-| C4 | GW170817: the neutron star merger         | Compact objects | ★★★       | ~0.5–1 GB   | Gravity travels at the speed of light |
-| C5 | The black hole population (GWTC-4)        | Compact objects | ★☆☆       | <50 MB      | 218 mergers and the mass gaps |
+| C4 | GW170817: the neutron star merger         | Compact objects | ★★★       | ~1.9 GB     | Gravity travels at the speed of light |
+| C5 | The black hole population (GWTC-5.0)      | Compact objects | ★☆☆       | <50 MB      | 391 candidates and the mass gaps |
 | C6 | Gamma-ray bursts (Fermi GBM)              | Compact objects | ★☆☆       | <20 MB      | Two kinds of cosmic explosion |
 | C7 | Neutrino astronomy: SN 1987A (+ IceCube)  | Compact objects | ★☆☆/★★★   | <1 MB/~100 MB | 24 particles weigh a supernova |
-| C8 | What is inside a neutron star?            | Compact objects | ★★☆       | ~0.1–1 GB   | Matter denser than an atomic nucleus |
+| C8 | What is inside a neutron star?            | Compact objects | ★★☆       | ~1.4 GB     | Matter denser than an atomic nucleus |
 | C9 | Binary pulsars                            | Compact objects | ★★☆       | <5 MB       | Gravitational waves before LIGO |
 | D1 | Supernova Hubble diagram → dark energy    | Cosmology      | ★★☆       | ~80 MB      | Reproduce the 2011 Nobel Prize |
 | D2 | The cosmic web from SDSS                  | Cosmology      | ★★☆       | ~50 MB      | Filaments and voids from real galaxies |
@@ -171,7 +181,7 @@ Difficulty: ★☆☆ = an afternoon · ★★☆ = a weekend · ★★★ = mul
 | I10 | Tidal disruption events                  | Black holes    | ★★☆       | <50 MB      | Black holes caught eating stars |
 | I11 | Dormant black holes in Gaia orbits       | Black holes    | ★★☆       | ~0.1–0.3 GB | The nearest black holes, found by a wobble |
 | I12 | A lone black hole found by microlensing  | Black holes    | ★★☆       | <10 MB      | Weigh a black hole that emits nothing |
-| I13 | An intermediate-mass black hole in ω Cen? | Black holes   | ★★☆       | ~0.5–1 GB   | The missing middle, in seven fast stars |
+| I13 | An intermediate-mass black hole in ω Cen? | Black holes   | ★★☆       | ~1.3 GB     | The missing middle, in seven fast stars |
 | I14 | Megamasers: weigh a black hole, measure H0 | Black holes   | ★★★       | <5 MB       | One disk gives a mass and a distance |
 | I15 | Quasars as backlights: the end of reionization | Black holes | ★★☆     | ~0.1–1 GB   | When the universe became transparent |
 | I16 | Faster than light? Superluminal jets      | Black holes    | ★★☆       | <100 MB     | Jet blobs that seem to outrun light |
@@ -184,13 +194,13 @@ Difficulty: ★☆☆ = an afternoon · ★★☆ = a weekend · ★★★ = mul
 | J5 | Weighing galaxies with Einstein rings     | Galaxies       | ★★☆       | <5 MB       | Lensing weighs dark matter |
 | J6 | Dwarf galaxies of the Local Group         | Galaxies       | ★☆☆       | <5 MB       | The darkest galaxies known |
 | J7 | Andromeda is coming — or is it?           | Galaxies       | ★★☆       | ~130 MB     | A coin flip for our galaxy's fate |
-| J8 | The first galaxies with JWST              | Galaxies       | ★★★       | ~0.1–1 GB   | Galaxies 300 Myr after the Big Bang |
+| J8 | The first galaxies with JWST              | Galaxies       | ★★★       | ~3.2 GB     | Galaxies 300 Myr after the Big Bang |
 | J9 | Fly into the Hubble Ultra Deep Field      | Galaxies       | ★★☆       | ~0.5–2 GB   | 2,221 galaxies placed at their true distances |
 | K1 | Why dark matter can't be atoms (BBN)      | Dark matter    | ★★☆       | <1 MB       | The first minutes weigh ordinary matter |
 | K2 | Weigh a galaxy cluster three ways         | Dark matter    | ★★☆       | ~0.3 GB     | Zwicky's missing mass, measured |
 | K3 | The Bullet Cluster                        | Dark matter    | ★★☆       | ~1 MB/~1 GB | Dark matter that passed straight through |
 | K4 | Are black holes the dark matter?          | Dark matter    | ★★☆       | <10 MB      | 16 events rule out a halo of LIGO-sized black holes |
-| K5 | Weigh the Milky Way's dark halo           | Dark matter    | ★★★       | ~0.1–1 GB   | How heavy is our galaxy, really? |
+| K5 | Weigh the Milky Way's dark halo           | Dark matter    | ★★★       | ~2.3 GB     | How heavy is our galaxy, really? |
 | K6 | Hunting dark matter particles underground | Dark matter    | ★★☆       | <5 MB       | WIMP limits, the neutrino fog and DAMA |
 | L1 | What makes a supernova shine?             | Supernovae     | ★★☆       | <100 MB     | Radioactive nickel powers the glow |
 | L2 | A census of exploding stars (ZTF)         | Supernovae     | ★★☆       | <100 MB     | The supernova zoo, and the missing big stars |
@@ -223,6 +233,81 @@ Difficulty: ★☆☆ = an afternoon · ★★☆ = a weekend · ★★★ = mul
 | P5 | Where did the antimatter go?              | Early universe | ★☆☆       | ~3 MB       | One baryon per 1.6 billion photons survived |
 | P6 | The quark–gluon plasma (ALICE)            | Early universe | ★★★       | ~9 MB       | The universe at 20 µs, recreated at the LHC |
 | P7 | The Higgs boson in CMS open data          | Early universe | ★★☆       | ~15 GB      | Find the Higgs yourself |
+| Q1 | From raw exposures to a science image (Pillars) | Images | ★★☆ | ~5.2 GB | Rebuild a famous picture, then see what moved |
+| Q2 | Watch the Moon get hit (LRO before/after) | Images | ★★☆ | ~1–10 GB | Fresh craters from the last decade |
+| Q3 | A Martian year: polar caps and the 2018 dust storm | Images | ★★☆ | ~1–10 GB | The storm that silenced Opportunity |
+| Q4 | Enceladus breathes with the tides (Cassini) | Images | ★★☆ | ~1–5 GB | Geysers that pulse with every orbit |
+| Q5 | Neptune's clouds and the solar cycle       | Images | ★★☆ | ~1–5 GB | Weather on another planet, set by the Sun? |
+| Q6 | Interstellar visitors: 3I/ATLAS            | Images | ★★☆ | ~3–10 GB | Weigh up a comet from another star |
+| Q7 | Jets from newborn stars, an explosion in Orion | Images | ★★☆ | ~3–10 GB | 25-year movies of star birth |
+| Q8 | Weigh a dark cloud: Barnard 68             | Images | ★★☆ | ~1–3 GB | A cloud on the edge of collapse |
+| Q9 | A nebula's temperature from spectral images | Images | ★★☆ | ~11 GB | Maps of 10,000-degree gas |
+| Q10 | Planetary nebulae: expansion distances vs Gaia | Images | ★★☆ | a few GB | Watch a dying star's shell grow |
+| Q11 | Light echoes: V838 Mon and RS Pup        | Images | ★★☆ | a few GB | Distances from reflected light |
+| Q12 | Eta Carinae: the Great Eruption dated     | Images | ★★☆ | a few GB | A star that nearly blew itself apart |
+| Q13 | Forty years of SN 1987A                   | Images | ★★☆/★★★ | ~2.9 GB | The ring, the debris, a hidden neutron star |
+| Q14 | Andromeda star by star (PHAT/PHAST)       | Images | ★★☆ | ~5–15 GB | A galaxy's history from 200 million stars |
+| Q15 | Cepheids in NGC 4258 (Hubble + JWST)      | Images | ★★★ | ~10–25 GB | Rebuild a rung of the Hubble-tension ladder |
+| Q16 | How spiral galaxies make stars (PHANGS)   | Images | ★★★ | ~15 GB | Clouds, clusters and bubbles, timed |
+| Q17 | M87's jet in motion                       | Images | ★★★ | ~2–5 GB | Knots that seem to outrun light |
+| Q18 | Galaxies grow up: sizes, shapes and bars  | Images | ★★★ | ~6 GB | When discs and bars appeared |
+| Q19 | Supernova Refsdal                         | Images | ★★★ | a few GB | A reappearance predicted, then seen |
+| Q20 | WASP-39 b with JWST                       | Images | ★★★ | ~10–25 GB | CO₂ and photochemistry on another world |
+| [R1](replications/README.md#r1) | GW150914's second ringdown tone | Black holes | ★★☆ | ~8 MB (~260 MB more with the long noise files) | See how firm a black hole's second tone really is |
+| [R2](replications/README.md#r2) | Echoes after black hole mergers | Black holes | ★★☆ | ~0.7 GB (~1 GB with GW170104 and GW250114) | Learn how a 2.5σ signal fades with more background data |
+| [R3](replications/README.md#r3) | The periodic quasar PG 1302-102 | Black holes | ★★☆ | < 1 MB | Test a predicted wave on ten years of newer data |
+| [R4](replications/README.md#r4) | The fundamental plane of black holes | Black holes | ★☆☆ | ~5 MB | Tell a real law from one that distance creates |
+| [R5](replications/README.md#r5) | Mass and spin of GRO J1655-40 from X-ray tones | Black holes | ★★☆ | ~90 MB (~330 MB for all five observations) | Weigh a black hole with three frequencies |
+| [R6](replications/README.md#r6) | Black hole flicker, small and giant | Black holes | ★☆☆ | ~23 MB | Compare flicker across seven powers of ten in mass |
+| [R7](replications/README.md#r7) | A hidden black hole in the LMC? | Black holes | ★★☆ | ~10 MB (+547 MB optional model) | Trace runaway stars back to a black hole nobody has seen |
+| [R8](replications/README.md#r8) | Pulsar birth kicks | Neutron stars | ★★☆ | ~1.5 MB | Find the slip behind a famous number |
+| [R9](replications/README.md#r9) | The Crab pulsar's braking index | Neutron stars | ★☆☆ | ~2 MB (+110 MB optional) | What brakes a pulsar, from 45 years of public timing |
+| [R10](replications/README.md#r10) | The first accreting millisecond pulsar | Neutron stars | ★★☆ | 18 MB to ~290 MB (a few GB with NICER) | Find a 401 Hz pulse and its two-hour orbit in raw X-rays |
+| [R11](replications/README.md#r11) | Blind search for the CTA 1 gamma-ray pulsar | Neutron stars | ★★☆ | 2 MB to start, 65 MB full file | Discover a pulsar yourself from a 2 MB photon file |
+| [R12](replications/README.md#r12) | Weighing the two-solar-mass pulsar J1614−2230 | Neutron stars | ★★☆ | 639 MB streamed, ~30 MB kept (+120 MB ephemeris) | Weigh a star from pulses delayed by microseconds |
+| [R13](replications/README.md#r13) | The maximum mass of neutron stars | Neutron stars | ★★☆ | <10 MB | See how far 74 masses can fix an upper limit |
+| [R14](replications/README.md#r14) | The 16-day cycle of a fast radio burst | Fast radio bursts | ★☆☆ | ~6 MB (+20 MB for other telescopes) | Find a hidden period and learn how sampling can fake one |
+| [R15](replications/README.md#r15) | A galaxy without dark matter? | Galaxies | ★☆☆ | ~9 MB | See what ten velocities can and cannot prove |
+| [R16](replications/README.md#r16) | One acceleration scale for all galaxies? | Galaxies | ★★☆ | ~0.3 MB | Learn how priors and error bars decide a 10σ result |
+| [R17](replications/README.md#r17) | Do galaxies feel their neighbours? | Galaxies | ★★☆ | ~5 MB | Test the strong equivalence principle with galaxies |
+| [R18](replications/README.md#r18) | Satellite galaxies in planes | Galaxies | ★★☆ | ~10 MB | Learn to correct for searching many patterns |
+| [R19](replications/README.md#r19) | Bars that spin too fast | Galaxies | ★★☆ | ~0.5 GB | Measure how fast a galaxy's bar turns |
+| [R20](replications/README.md#r20) | Do elliptical galaxies rotate? | Galaxies | ★★☆ | ~15 MB, +1.7 GB cubes | Tell face-on discs from true ellipticals |
+| [R21](replications/README.md#r21) | The true 3D shapes of galaxies | Galaxies | ★★☆ | ~100 MB (+190 MB Hubble, +400 MB JWST) | Thickness of discs, and whether young galaxies were cigars |
+| [R22](replications/README.md#r22) | Do galaxies prefer one spin direction? | Galaxies | ★☆☆ | ~50 MB | A fair test of a famous cosmic-axis claim |
+| [R23](replications/README.md#r23) | Do cosmic filaments spin? | Cosmic web | ★★☆ | ~40 MB | See whether the largest threads in space turn |
+| [R24](replications/README.md#r24) | Structures too big for the universe? | Cosmic web | ★★☆ | ~60 MB (~145 MB with DESI) | Learn how easily chance draws huge patterns |
+| [R25](replications/README.md#r25) | At what size is the universe smooth? | Cosmology | ★★★ | 140–340 MB (randoms 0.5–1.7 GB each) | Your own verdict on a live 2026 dispute |
+| [R26](replications/README.md#r26) | What are JWST's little red dots? | Black holes | ★★☆ | 2–3 GB | A census and poster of JWST's oddest objects |
+| [R27](replications/README.md#r27) | Did JWST's first galaxies break cosmology? | Galaxies | ★★☆ | ~190 MB | Watch a cosmic crisis shrink as spectra arrive |
+| [R28](replications/README.md#r28) | Are there planets around NN Serpentis? | Binary stars | ★★☆ | ~15 MB | Score every failed planet model on new eclipses |
+| [R29](replications/README.md#r29) | Is WASP-12 b spiralling into its star? | Exoplanets | ★☆☆ | ~15 MB | Watch a planet's year shrink, then judge WASP-4 b |
+| [R30](replications/README.md#r30) | How do you weigh a planet with two suns? | Exoplanets | ★★★ | ~150 MB | Weigh Kepler-16 b and test its 2018 forecast |
+| [R31](replications/README.md#r31) | Do most massive stars exchange mass? | Binary stars | ★★☆ | ~5 MB | Correct a star count for the pairs nobody could see |
+| [R32](replications/README.md#r32) | Does Betelgeuse have a hidden companion? | Giant stars | ★★☆ | ~25 MB | Tell an orbit from noise in 130 years of data |
+| [R33](replications/README.md#r33) | Has Tabby's star been fading for a century? | Variable stars | ★★☆ | ~300 MB (30 MB without the Kepler images) | See how far 100-year-old glass plates can be trusted |
+| [R34](replications/README.md#r34) | Why did Hipparcos put the Pleiades too close? | Star clusters | ★☆☆ | ~40 MB | Find the flaw in a famous star catalogue |
+| [R35](replications/README.md#r35) | How small was the star behind SN 2011fe? | Supernovae | ★☆☆ | ~27 MB | Limit a star's size with an image that shows nothing |
+| [R36](replications/README.md#r36) | Hubble's 1929 table and its 500 km/s/Mpc | Cosmology | ★☆☆ | ~44 MB | Redo the 1929 fit and see where each error came from |
+| [R37](replications/README.md#r37) | The 1998 discovery of cosmic acceleration | Cosmology | ★☆☆ | ~1 MB | Judge how strong a Nobel Prize result was in 1998 |
+| [R38](replications/README.md#r38) | Is the evidence for acceleration only marginal? | Cosmology | ★★☆ | ~145 MB | See how one assumption moves 3σ to 4σ or 11σ |
+| [R39](replications/README.md#r39) | Rebuilding the 73 km/s/Mpc Hubble constant | Cosmology | ★☆☆ | ~50 MB | Take the Hubble tension apart, one rung at a time |
+| [R40](replications/README.md#r40) | Could stellar ages fake cosmic acceleration? | Cosmology | ★★★ | <10 MB new (rest from D1, D5, D6) | Test a live challenge to dark energy yourself |
+| [R41](replications/README.md#r41) | Do distant quasars flicker in slow motion? | Quasars | ★★☆ | ~20 MB (~50 MB with the larger sample) | Cosmic time dilation, tested far beyond supernovae |
+| [R42](replications/README.md#r42) | Does the fine-structure constant vary on the sky? | Fundamental constants | ★☆☆ | <3 MB | A test of whether a constant of nature is constant |
+| [R43](replications/README.md#r43) | Can quasars measure the expansion? | Quasars | ★★☆ | <1 MB | See how a distance method passes or fails |
+| [R44](replications/README.md#r44) | CMB anomalies, taken together | Microwave background | ★★☆ | 0–25 MB on top of D3; up to ~6 GB for all methods | How to judge a coincidence noticed after the fact |
+| [R45](replications/README.md#r45) | Hawking points in the microwave sky | Microwave background | ★★☆ | 0–350 MB on top of D3 | Learn the look-elsewhere effect on a famous claim |
+| [R46](replications/README.md#r46) | The S8 tension from cosmic shear | Gravitational lensing | ★★★ | ~60 MB | Measure the clumpiness of matter from galaxy shapes |
+| [R47](replications/README.md#r47) | Shapley 1918: finding the Galaxy's centre | Milky Way | ★☆☆ | <5 MB | Redo the measurement that moved the Sun off-centre |
+| [R48](replications/README.md#r48) | The Fermi bubbles | Gamma rays | ★★☆ | ~170 MB | See the giant bubbles in raw gamma-ray data |
+| [R49](replications/README.md#r49) | The GeV excess: dark matter or pulsars? | Gamma rays | ★★★ | ~12 MB (+2 GB optional) | See how the background model decides the answer |
+| [R50](replications/README.md#r50) | How common are Earths around Sun-like stars? | Exoplanets | ★★☆ | ~1 MB (+80 MB for DR25) | Why one data set gave two answers a factor 3 apart |
+| [R51](replications/README.md#r51) | The planets next door that vanished | Exoplanets | ★★☆ | ~5 MB (+10 MB) | See a planet appear in data that contain none |
+| [R52](replications/README.md#r52) | K2-18 b: signs of life or a flat line? | Exoplanets | ★☆☆ | <1 MB | Test a famous signs-of-life claim on 29 points |
+| [R53](replications/README.md#r53) | Planet Nine: is the clustering still there? | Solar system | ★★☆ | ~3 MB | Watch a famous coincidence weaken as data arrive |
+| [R54](replications/README.md#r54) | Was ʻOumuamua being pushed? | Solar system | ★★☆ | ~35 MB | Measure a tiny push on an interstellar visitor |
+| [R55](replications/README.md#r55) | Weigh TRAPPIST-1's planets with a stopwatch | Exoplanets | ★★★ | <2 MB (plus arXiv sources) | Seven planet masses from transit times alone |
 
 \* D3 is small (~2 MB) if we only do the power spectrum; the full-resolution sky map is the heavy part. D10 reuses D3's maps.
 
@@ -267,6 +352,24 @@ Difficulty: ★☆☆ = an afternoon · ★★☆ = a weekend · ★★★ = mul
 - *The Sun from inside out:* F11 (interior) → F5 (a sunspot) → F6 (the magnetic cycle) → F10 (the corona) → F7 (flares) → F9 (CMEs) → F8 (the wind), with F12 for the Sun's brightness.
 - *The Sun as a star:* F12 → B14 (spots and cycles) → B15 (coronae) → F7 (superflares) → B16 (winds) → B13 (atmospheres).
 - *Quick win (★☆☆):* F12.
+
+**Eighth wave: images as data** (section Q, added 2026-12-10). Projects that start from pixels rather than catalogues; most follow one target through years of images or tie images to another kind of data.
+- *The workshop first:* Q1 (calibrate, align, combine), then any of the others.
+- *The Solar System changing:* Q2 (the Moon) → Q3 (Mars) → Q4 (Enceladus) → Q5 (Neptune and Uranus) → Q6 (an interstellar comet).
+- *Stars being born:* Q8 (a dark cloud) → Q7 (jets) → Q9 (the nebula they light) → Q16 (whole galaxies of them).
+- *Stars dying, and the light they leave:* Q10 (planetary nebulae) → Q12 (Eta Carinae) → Q11 (light echoes) → Q13 (SN 1987A), with L3.
+- *Distances from images:* Q11 (echo geometry) → Q10 (expansion against Gaia) → Q13 (the ring) → Q14 (the red giant tip) → Q15 (Cepheids) → Q19 (H0 from a lensed supernova).
+- *Galaxies:* Q14 (Andromeda) → Q16 (PHANGS) → Q17 (M87's jet) → Q18 (galaxies through time).
+- *Exoplanets:* Q20, after A1.
+
+**Ninth wave: replications** (section R, added 2026-12-15). Each project puts one published claim on trial with the public data behind it. The full entries are in [replications/README.md](replications/README.md).
+- *A first afternoon:* R36 (Hubble's 1929 table) → R37 (the 1998 supernovae) → R39 (the Hubble tension), or R52 alone (29 data points and a claim of life).
+- *Black holes:* R4 and R6 (★☆☆) → R5 (weighing one by its X-ray tones) → R1 (ringing) → R2 (echoes).
+- *Neutron stars:* R9 (the Crab slows down) → R11 (find a pulsar yourself) → R10 (a pulse at 401 Hz) → R12 → R13 (how heavy can they get?).
+- *Galaxies, how they turn and what shape they have:* R15 → R16 → R17, then R20 → R21.
+- *Binary stars:* R34 (a distance everyone argued about) → R31 (massive pairs) → R28 (planets or magnetism?) → R30.
+- *How surprised should we be?* R22 → R18 → R24 → R45 → R44: patterns noticed first and tested afterwards.
+- *Quick wins (★☆☆):* R4, R6, R9, R14, R15, R22, R29, R34–R37, R39, R42, R47, R52.
 
 ---
 
@@ -544,12 +647,12 @@ Red giants oscillate over hours (νmax ~ 10–200 µHz), within reach of Kepler'
 
 **Science question.** Almost everything we know about the composition, temperature and motion of stars and galaxies comes from spectra. What can we read directly from real SDSS spectra?
 
-**Background.** Cool gas in front of a hot source absorbs at specific wavelengths; hot, thin gas emits at them. Stellar spectral classes (O B A F G K M) are a temperature sequence. Hydrogen's Balmer lines peak in A stars near 9,500 K; metal lines and then molecular bands (TiO) take over in cooler stars. For galaxies, emission-line ratios such as [O III]/Hβ vs [N II]/Hα (the **BPT diagram**; Baldwin, Phillips & Terlevich 1981) tell whether the gas is lit by young stars or by an accreting black hole.
+**Background.** Cool gas in front of a hot source absorbs at specific wavelengths; hot, thin gas emits at them. Stellar spectral classes (O B A F G K M) are a temperature sequence. Hydrogen's Balmer lines peak in A stars, at 8,500–9,200 K depending on the temperature scale; metal lines and then molecular bands (TiO) take over in cooler stars. For galaxies, emission-line ratios such as [O III]/Hβ vs [N II]/Hα (the **BPT diagram**; Baldwin, Phillips & Terlevich 1981) tell whether the gas is lit by young stars or by an accreting black hole.
 
 **Data.** SDSS DR17 optical spectra (FITS per spectrum, via `astroquery.sdss` or the SAS). SEGUE stellar parameters (SSPP: Teff, log g, [Fe/H]). The MPA-JHU emission-line measurements for SDSS galaxies (tables `galSpecLine`, `galSpecInfo` via SkyServer/CasJobs). The DR16 quasar catalogue for quasar spectra.
 
 **Method + visualizations.**
-- **The stellar sequence**: SDSS stars from hot to cool, normalized and stacked, with the Balmer lines, Ca II H&K, Mg b, Na D and TiO bands labelled. Balmer line strength vs Teff, peaking near 9,500 K. The Boltzmann and Saha equations explain why.
+- **The stellar sequence**: SDSS stars from hot to cool, normalized and stacked, with the Balmer lines, Ca II H&K, Mg b, Na D and TiO bands labelled. Balmer line strength vs Teff, peaking at 8,500–9,200 K. Boltzmann's equation explains the rise; what ends it is hydrogen's own continuous opacity, not ionization (Saha), as textbooks often say.
 - **Measure redshifts ourselves**: cross-correlate a galaxy spectrum with a rest-frame template. For a quasar, identify Lyα, C IV, Mg II and Hβ by hand, compute z, and compare with the SDSS pipeline.
 - **The BPT diagram** for all galaxies with all four lines detected (S/N > 3), with the Kewley et al. (2001) and Kauffmann et al. (2003) dividing lines. Star-forming, composite, Seyfert and LINER classes, and how the AGN fraction climbs with stellar mass.
 - The 4000 Å break vs colour: old stars announce themselves.
@@ -581,7 +684,7 @@ Red giants oscillate over hours (νmax ~ 10–200 µHz), within reach of Kepler'
 
 **Watch out for.** Differential reddening smears young clusters' diagrams. Unresolved binaries form a second sequence above the main sequence (B1's twin sequence). Membership lists include some field stars. Isochrone sets disagree most after the main sequence, and rotation broadens young clusters' turnoffs. Hunt & Reffert warn that a few thousand of their "clusters" are more likely unbound moving groups.
 
-**Builds on.** B1 (HR diagram), B3 (cluster membership), B5 (giants from the inside), B6 (globular cluster ages).
+**Builds on.** B1 (HR diagram), B3 (cluster membership), B5 (giants from the inside), B6 (globular cluster ages), B9 (MIST life spans and turnoff masses: `turnoff_mass` in `82-eclipsing-binaries/relations.py`).
 
 ## B9. Weigh and measure stars: eclipsing binaries ★★☆
 
@@ -589,20 +692,20 @@ Red giants oscillate over hours (νmax ~ 10–200 µHz), within reach of Kepler'
 
 **Background.** When two stars eclipse each other, the eclipse depths and durations give their radii relative to the orbit and their surface-brightness ratio. Radial velocities of both stars give semi-amplitudes K₁ and K₂. With the inclination from the light curve (near 90°), Kepler's third law gives each mass: `M₁ sin³i = P K₂ (K₁ + K₂)² (1 − e²)^(3/2) / (2πG)`, and the same for M₂ with K₁. Masses and radii come out to 1–2%. Luminosity rises steeply with mass (roughly L ∝ M^3.5–4 for Sun-like stars), so the main-sequence lifetime, t ∝ M/L, falls as about M^(−2.5). That is why B8's clusters lose their massive stars first. DEBCat (Southworth 2015) lists 388 detached eclipsing binaries with masses and radii measured to ~2%.
 
-**Data.** DEBCat (`astro.keele.ac.uk/jkt/debcat/`): a plain-text table of 388 systems, last updated September 2026. TESS light curves via `lightkurve` (A1's pipeline). Radial velocities for the chosen system from its published paper (VizieR). Gaia DR3's ~2.2 million eclipsing-binary candidates (`gaiadr3.vari_eclipsing_binary`) for the population view.
+**Data.** DEBCat (`astro.keele.ac.uk/jkt/debcat/`): a plain-text table of 388 systems, last updated September 2026. TESS light curves via `lightkurve` (A1's pipeline). Radial velocities for the chosen system from its published paper (VizieR). Gaia DR3's ~2.2 million eclipsing-binary candidates (`gaiadr3.vari_eclipsing_binary`) for the population view. *(Corrected 2026-12-24 when B9 was built: Gaia DR4 is out and has 2,392,500 candidates (`gaiadr4.vari_eclipsing_binary`) and, through DataLink, every single position measurement (`EPOCH_ASTROMETRY`). AI Phe's velocities were measured from HARPS spectra in the ESO archive: it has a third star, so eclipses and velocities of different years cannot share one fixed clock. Keele's server refused connections; M2 holds a copy of the same DEBCat table. With VLT images and stellar models the download is ~2.8 GB, not under 50 MB.)*
 
 **Method + visualizations.**
 - One system end to end: a TESS light curve fitted with a simple model of our own (two limb-darkened spheres), plus the published radial velocities → both masses and radii, compared with DEBCat.
 - Mass–luminosity and mass–radius diagrams from DEBCat, with MIST main-sequence models at several ages and the Sun marked.
-- Main-sequence lifetime from M/L → the t ∝ M^(−2.5) relation that sets B8's turnoffs.
+- Main-sequence lifetime from M/L → the t ∝ M^(−2.5) relation that sets B8's turnoffs. *(Corrected 2026-12-24: −2.5 is only an average. MIST gives −3.6 for 0.65–1 M☉, −3.3 for 1–2, −2.6 for 2–5 and −1.3 for 10–30.)*
 - M dwarfs that are larger than models predict (the "radius inflation" problem, a few percent to ~10%).
 - The sky map and period distribution of Gaia's eclipsing-binary candidates.
 
 **Check against.** DEBCat's values for the fitted system; the mass–luminosity relations of Eker et al. (2015, 2018).
 
-**Watch out for.** Light from a third star in TESS's 21″ pixels makes eclipses shallower. Starspots distort cool stars' light curves. Eccentric orbits need e and ω from eclipse timing and velocities together. DEBCat favours bright, well-separated systems.
+**Watch out for.** Light from a third star in TESS's 21″ pixels makes eclipses shallower. Starspots distort cool stars' light curves. Eccentric orbits need e and ω from eclipse timing and velocities together. DEBCat favours bright, well-separated systems. TESS's cleaned flux (PDCSAP) is thrown off by deep eclipses: it waves by 3% in one sector of AI Phe, the raw flux (SAP) by 0.2%.
 
-**Builds on.** A1 (TESS light curves), A3 (radial velocities), B1 (HR diagram), B8 (lifetimes).
+**Builds on.** A1 (TESS light curves), A3 (radial velocities), B1 (HR diagram). B8 was planned as a base too, but was not built yet, so B9 computes the life spans itself.
 
 ## B10. White dwarfs: the cooling embers of dead stars ★★☆
 
@@ -673,7 +776,7 @@ Red giants oscillate over hours (νmax ~ 10–200 µHz), within reach of Kepler'
 
 **Science question.** A star's spectrum forms in a thin atmosphere a few hundred to a few thousand kilometres deep. Model atmospheres compute how light escapes through it, and fitting them to a spectrum gives the star's temperature, surface gravity and composition. In 1925 Cecilia Payne used the first such physics to show that stars are made mostly of hydrogen, against the consensus of the day. Can we fit model atmospheres to real spectra across the HR diagram, tell giants from dwarfs by their line shapes, and test the models' predicted limb darkening against exoplanet transits?
 
-**Background.** In a stellar atmosphere temperature falls outward, so absorption lines form where the gas is cooler than the layers below. The Saha and Boltzmann equations set which ions and energy levels are populated; B7 used them to explain why Balmer lines peak near 9,500 K. Payne's thesis showed that the huge differences between stellar spectra come from temperature, not composition, and that hydrogen and helium vastly outnumber everything else; Russell, who had first dismissed the result, confirmed it in 1929. Surface gravity sets the gas pressure: in a dwarf (log g ≈ 4.5) collisions broaden strong lines into wide wings, while a giant (log g ≈ 2) has narrow lines and stronger lines of ionized metals. Grids of model atmospheres and synthetic spectra, such as PHOENIX (Husser et al. 2013), cover 2,300–12,000 K. The same models predict limb darkening, how a star's disk dims toward its edge, which shapes every exoplanet transit (A1) and was measured for the Sun in F2.
+**Background.** In a stellar atmosphere temperature falls outward, so absorption lines form where the gas is cooler than the layers below. The Saha and Boltzmann equations set which ions and energy levels are populated; B7 used them and found that they are half the story: the Balmer lines stop growing near 9,000 K because hydrogen's continuous opacity takes over, not because hydrogen ionizes. Payne's thesis showed that the huge differences between stellar spectra come from temperature, not composition, and that hydrogen and helium vastly outnumber everything else; Russell, who had first dismissed the result, confirmed it in 1929. Surface gravity sets the gas pressure: in a dwarf (log g ≈ 4.5) collisions broaden strong lines into wide wings, while a giant (log g ≈ 2) has narrow lines and stronger lines of ionized metals. Grids of model atmospheres and synthetic spectra, such as PHOENIX (Husser et al. 2013), cover 2,300–12,000 K. The same models predict limb darkening, how a star's disk dims toward its edge, which shapes every exoplanet transit (A1) and was measured for the Sun in F2.
 
 **Data.** The X-shooter Spectral Library DR3 (Verro et al. 2022): 830 flux-calibrated spectra of 683 stars from 350 to 2,480 nm at medium resolution (`xsl.u-strasbg.fr`). The PHOENIX synthetic spectra and specific-intensity grids (`phoenix.astro.physik.uni-goettingen.de`; download only the needed temperatures). Gaia DR3 astrophysical parameters for comparison (I11's queries). Kepler transit light curves from A1, and published limb-darkening coefficients (Claret 2017 for TESS, Claret & Bloemen 2011 for Kepler).
 
@@ -805,12 +908,12 @@ strain = TimeSeries.fetch_open_data("H1", 1126259446, 1126259478)  # GPS seconds
 
 **Science question.** On 17 August 2017 LIGO and Virgo recorded two neutron stars merging. 1.7 seconds later, Fermi saw a gamma-ray burst from the same patch of sky. What can we measure by combining the two?
 
-**Background.** Neutron stars are lighter than GW150914's black holes, so the inspiral is slower. The signal sweeps through LIGO's band for ~100 s (about 3,000 cycles) instead of 0.2 s, which pins down the chirp mass very precisely. The source was 40 (+8/−14) Mpc away, in galaxy NGC 4993, identified from its kilonova glow. Three results followed:
+**Background.** Neutron stars are lighter than GW150914's black holes, so the inspiral is slower. The signal sweeps through LIGO's band for ~100 s from 24 Hz (about 3,900 cycles; the PRL's "~3000" counts from 30 Hz) instead of 0.2 s, which pins down the chirp mass very precisely. The source was 40 (+8/−14) Mpc away, in galaxy NGC 4993, identified from its kilonova glow. Three results followed:
 - The gamma rays arrived 1.74 ± 0.05 s after the merger. After travelling 130 million years, this bounds the speed of gravity to within −3×10⁻¹⁵ and +7×10⁻¹⁶ of the speed of light.
 - The signal amplitude gives distance directly, with no distance ladder. Combined with the host's recession velocity, it yields H0 = 70 (+12/−8) km/s/Mpc: a **standard siren**.
 - Short gamma-ray bursts come from neutron star mergers.
 
-**Data.** GWOSC: 4096 s of H1, L1 and V1 strain around GPS 1187008882.4. For L1, use the **glitch-subtracted** frame (`L-L1_CLEANED_HOFT_C02_T1700406_v3`): a loud instrumental glitch sat on top of the signal. GWOSC also provides the GWTC-1 parameter-estimation samples for GW170817 (distance, inclination). Fermi GBM data for trigger `bn170817529` (TTE/CTIME files, HEASARC FTP). The Hubble-flow velocity of NGC 4993 is from the standard-siren paper (Abbott et al. 2017, *Nature* 551, 85).
+**Data.** GWOSC: 4096 s of H1, L1 and V1 strain around GPS 1187008882.4. For L1, use the **glitch-subtracted** frame (`L-L1_CLEANED_HOFT_C02_T1700406_v3`): a loud instrumental glitch sat on top of the signal. GWOSC also provides the GWTC-1 parameter-estimation samples for GW170817 (distance, inclination). Fermi GBM data for trigger `bn170817529` (TTE/CTIME files, HEASARC FTP). The Hubble-flow velocity of NGC 4993 is from the standard-siren paper (Abbott et al. 2017, *Nature* 551, 85). About 1.9 GB in all: the glitch-subtracted frame alone is 1.03 GB, because it is published only at 16 kHz.
 
 **Method + visualizations.**
 1. Q-transform of each detector: a minute-long rising track. Show L1 before and after glitch removal.
@@ -826,16 +929,16 @@ strain = TimeSeries.fetch_open_data("H1", 1126259446, 1126259478)  # GPS seconds
 
 ## C5. The black hole population ★☆☆
 
-**Science question.** After ~218 detected mergers, what does the population of merging black holes look like, and where are the gaps?
+**Science question.** After 391 gravitational-wave candidates (GWTC-5.0, May 2026), what does the population of merging black holes look like, and where are the gaps?
 
 **Background.** Each gravitational-wave event yields two masses, an effective spin (χ_eff) and a distance. The population has structure:
 - a peak near 10 M☉ and a bump near 35 M☉;
 - a predicted **pair-instability gap** (roughly 50–130 M☉), where massive stars should blow themselves apart completely and leave nothing behind;
 - a lower mass gap between the heaviest neutron stars and the lightest black holes.
 
-Events that fall inside the gaps are the interesting ones. GW190521 (85 + 66 M☉) sits in the upper gap. GW230529's primary (2.5–4.5 M☉) sits in the lower one. GW231123 (~225 M☉ total) is the heaviest so far.
+Events that fall inside the gaps are the interesting ones. GW190521 (98 + 57 M☉ in the GWTC-2.1 reanalysis; 85 + 66 in the discovery paper) sits in the upper gap. GW230529's primary (2.5–4.5 M☉) sits in the lower one. GW231123 (~237 M☉ total, 222 M☉ remnant) is the heaviest so far.
 
-**Data.** The GWOSC event API (`gwosc.org/eventapi/`), cumulative GWTC-4.0: 218 candidates with p_astro ≥ 0.5, with median and 90% intervals for masses, spins and distances. The full posterior samples (Zenodo) are optional and large.
+**Data.** The GWOSC event API (`gwosc.org/eventapi/`), cumulative GWTC-5.0: 391 candidates, 282 of them with p_astro ≥ 0.5 and published masses, each with median and 90% intervals for masses, spins and distances. The full posterior samples (Zenodo) are optional and large. (As built: the project reads the full posterior samples of 265 mergers by HTTP byte range (~6 GB transferred, 1.1 GB kept) and the LVK's injection campaigns (1.8 GB), and runs the LVK's hierarchical population inference itself. A GWOSC-only version stays under 50 MB.)
 
 **Method + visualizations.**
 - The "stellar graveyard": every merger's masses with error bars, beside black holes and neutron stars known from light (I4, C2).
@@ -858,17 +961,17 @@ Events that fall inside the gaps are the interesting ones. GW190521 (85 + 66 M�
 
 Redshifts reach z ≈ 8.2 (GRB 090423).
 
-**Data.** The Fermi GBM Burst Catalog (HEASARC table `fermigbrst`, >4,000 bursts since 2008: T90 duration, fluence, peak flux, spectral fits, positions), via `astroquery.heasarc`. The Swift GRB table for redshifts. The BATSE 4B catalogue (HEASARC) for the historical comparison.
+**Data.** The Fermi GBM Burst Catalog (HEASARC table `fermigbrst`, >4,000 bursts since 2008: T90 duration, fluence, peak flux, spectral fits, positions) and Trigger Catalog (`fermigtrig`: who supplied each position, and Fermi's location at the trigger), via HEASARC's TAP service (`astroquery.heasarc` is an alternative). Redshifts from Jochen Greiner's GRB table (quality-flagged, every localized burst since 1997), with the Swift GRB table filling gaps. GBM publishes no exposure map: build one from Fermi's position history (HEASARC daily `poshist` files, sampled by HTTP byte range) and GBM's SAA polygons (GBM Data Tools). The final BATSE catalogue and 4B exposure table (MSFC) and HEASARC's `batse4b` for the historical comparison. About 10 MB in all.
 
 **Method + visualizations.**
 - log T90 histogram → two-Gaussian mixture fit and the crossover duration.
 - Hardness vs duration: short bursts are spectrally harder.
 - Sky map in Galactic coordinates + BATSE's isotropy statistics (dipole ⟨cos θ⟩ toward the Galactic centre, quadrupole ⟨sin² b − ⅓⟩), corrected for GBM's exposure.
-- Redshift distributions of long vs short bursts (Swift). GRB 221009A, the brightest burst on record, marked as the outlier it is.
+- Redshift distributions of long vs short bursts (Greiner + Swift). GRB 221009A, the brightest burst on record, marked as the outlier it is.
 
-**Check against.** Short/long crossover near ~2 s; isotropy statistics consistent with zero (as BATSE found).
+**Check against.** von Kienlin et al. (2020)'s two-Gaussian crossover for GBM's first ten years, 4.2 s (the traditional 2-s dividing line is near the fitted curve's dip, not its crossover); BATSE 4B's published isotropy table (Paciesas et al. 1999, Table 8) and ⟨V/Vmax⟩ = 0.330 ± 0.010; isotropy statistics consistent with zero (as BATSE found).
 
-**Watch out for.** GBM positions are uncertain by several degrees, which is fine for isotropy and useless for host galaxies. T90 depends on the instrument's energy band and sensitivity, so the crossover shifts between missions. Redshifts exist only for bursts with bright afterglows.
+**Watch out for.** GBM positions are uncertain by several degrees, which is fine for isotropy and useless for host galaxies. T90 depends on the instrument's energy band and sensitivity, so the crossover shifts between missions. Redshifts exist only for bursts with bright afterglows. Geometry alone (Earth + SAA) is not GBM's whole exposure: faint bursts near the Earth's limb are missed, so measure that efficiency from *all* bursts with a position, not only GBM-localized ones (the LAT and Swift localize bright bursts away from the limb more often). Greiner's and Swift's tables name some bursts differently (Greiner drops a lone burst's letter and appends S or X) and Swift flags tentative redshifts only in its comments: merge by date and position, not by name alone.
 
 **Builds on.** C3 (the same isotropy argument used for FRBs), C4.
 
@@ -898,16 +1001,16 @@ Redshifts reach z ≈ 8.2 (GRB 090423).
 
 **Background.** Given an equation of state (pressure against density), the Tolman–Oppenheimer–Volkoff (TOV) equations, which describe hydrostatic equilibrium in general relativity, give a unique mass–radius curve and a maximum mass. "Stiff" matter makes large stars and a high maximum mass; "soft" matter makes small ones. Three kinds of measurement constrain it:
 - **Maximum mass.** Radio timing gives PSR J0740+6620 2.08 ± 0.07 M☉ (Fonseca et al. 2021), which rules out equations of state that cannot hold 2 M☉.
-- **Radius.** NICER maps hot spots on spinning pulsars. Light bending makes the pulse shape depend on M/R. PSR J0030+0451 (~1.4 M☉): R ≈ 12.7 (+1.3/−1.0) km in an updated analysis. PSR J0740+6620: 12.4 km (Riley et al. 2021) or 13.7 km (Miller et al. 2021), from two teams' models of the same data. PSR J0437−4715 (1.418 ± 0.044 M☉): 11.4 km (Choudhury et al. 2024), or 11.9–15.5 km (68%) in a 2025 reanalysis (arXiv:2512.08790).
+- **Radius.** NICER maps hot spots on spinning pulsars. Light bending makes the pulse shape depend on M/R. PSR J0030+0451 (~1.4 M☉): R ≈ 12.7 (+1.3/−1.0) km in an updated analysis. PSR J0740+6620: 12.4 km (Riley et al. 2021) or 13.7 km (Miller et al. 2021), from two teams' models of the same data. PSR J0437−4715 (1.418 ± 0.044 M☉): 11.4 km (Choudhury et al. 2024), or 11.9–15.5 km (68%) in a 2025 reanalysis (arXiv:2512.08790). Since then: PSR J0614−3329 (1.44 M☉), 10.3 km (Mauviard et al. 2025) or 11.2 km (Miller et al. 2026), and PSR J1614−2230 (1.94 M☉), 10.1 km (Mauviard et al. 2026).
 - **Tidal deformability.** GW170817's waveform (C4) limits how much the two stars deformed each other before merging: R = 11.9 ± 1.4 km (LVK 2018).
 
-Glitches are sudden spin-ups when superfluid neutrons inside the crust hand angular momentum to the rest of the star. Vela's regular glitches require at least ~1.4% of the moment of inertia to be in that superfluid (Link, Epstein & Lattimer 1999).
+Glitches are sudden spin-ups when superfluid neutrons inside the crust hand angular momentum to the rest of the star. Vela's regular glitches require at least ~1.4% of the moment of inertia to be in that superfluid (Link, Epstein & Lattimer 1999; strictly I_res/I_c, the reservoir against the rest of the star, which is ~1.6% with today's 26 glitches).
 
 **Data.**
-- NICER posterior samples on Zenodo: PSR J0030+0451 (Riley et al. 2019, record 3386449, a 0.9 GB archive) and PSR J0740+6620 (Riley et al. 2021, record 4697625; Miller et al. 2021, record 4670689, with files of 29–390 MB).
-- GW170817 posterior samples with tidal deformability (GWOSC, as in C4).
-- Equation-of-state tables from CompOSE (`compose.obspm.fr`), or the piecewise polytropes of Read et al. (2009).
-- The Jodrell Bank Glitch Catalogue: 728 glitches in 223 pulsars (Basu et al. 2022; `jb.man.ac.uk/pulsar/glitches.html`).
+- NICER posterior samples on Zenodo from both teams, 16 analyses (1.37 GB): PSR J0030+0451 (Riley et al. 2019, record 7096789, a 389 MB archive; Miller et al. 2019; Kini et al. 2026), PSR J0740+6620 (Riley et al. 2021, record 7096886; Miller et al. 2021, record 4670689; Salmi et al. 2024; Dittmann et al. 2024), and the newer J0437−4715, J0614−3329 and J1614−2230. J1231−1411 and J2124−3358 cannot be used (an equation-of-state radius prior; contours only).
+- GW170817 posterior samples with tidal deformability from the LIGO DCC: the low-spin PhenomPNRT samples (LIGO-P1800061), GWTC-1's prior samples, and LIGO/Virgo's equation-of-state release (LIGO-P1800115).
+- Equation-of-state tables from LALSuite, and the piecewise polytropes of Read et al. (2009); CompOSE was not needed.
+- The Jodrell Bank Glitch Catalogue: 737 glitches in 226 pulsars by December 2026 (Basu et al. 2022; `jb.man.ac.uk/pulsar/glitches.html`), with spin-down rates from the ATNF catalogue (C2).
 
 **Method + visualizations.**
 - Integrate the TOV equations for a dozen equations of state → mass–radius curves. Start with Oppenheimer & Volkoff's 1939 free neutron gas, whose maximum mass of ~0.7 M☉ is far too low: the historical lesson that nuclear forces matter.
@@ -2010,15 +2113,15 @@ The same method has turned up ~20 neutron star candidates in wide orbits (El-Bad
 
 **Background.** ω Cen is the Milky Way's most massive globular cluster, probably the stripped nucleus of a dwarf galaxy the Milky Way swallowed. Its central escape velocity is ~62 km/s. A star moving faster would leave the core within about a thousand years unless something massive and compact holds it. Häberle et al. (2024, *Nature*) found seven such stars within 3″ (0.08 pc) of the centre in 20 years of HST astrometry; the fastest crosses the sky at 113 km/s. They imply a black hole of at least ~8,200 M☉, and models allow up to ~50,000 M☉. A 2025 analysis that adds millisecond-pulsar accelerations (Bañares-Hernández et al.) prefers an extended cluster of dark stellar remnants (~2–3 × 10⁵ M☉) instead, with an IMBH below 6,000 M☉ (3σ). The question is open.
 
-**Data.** oMEGACat II (Häberle et al. 2024, ApJ 970, 192): HST proper motions of 1,395,781 stars within ω Cen's half-light radius over a ~20-year baseline (Zenodo, DOI 10.5281/zenodo.11104046: astrometry 448 MB, plus seven photometric catalogues). The seven fast stars are listed in the *Nature* paper's Extended Data Table 1. oMEGACat I (Nitschai et al. 2023): MUSE line-of-sight velocities. Distance 5.43 kpc (Baumgardt & Vasiliev 2021).
+**Data.** oMEGACat II (Häberle et al. 2024, ApJ 970, 192): HST proper motions of 1,395,781 stars within ω Cen's half-light radius over a ~20-year baseline (Zenodo, DOI 10.5281/zenodo.11104046: astrometry 448 MB, plus seven photometric catalogues). The seven fast stars are listed in the *Nature* paper's Extended Data Table 1. oMEGACat I (Nitschai et al. 2023): MUSE line-of-sight velocities. *(Used through oMEGACat VI (Häberle et al. 2025, ApJ 983, 95; Zenodo 14978551), which matches them to the proper motions with the team's quality flags. The whole download is ~1.3 GB.)* Distance 5.43 kpc (Baumgardt & Vasiliev 2021).
 
 **Method + visualizations.**
 - Proper motions in the central 20″, converted to km/s (v = 4.74 µ d). Find the fast stars blind: speed against radius, compared with the 62 km/s escape speed, keeping only well-measured stars on the cluster's main sequence.
-- A minimum enclosed mass for each star: a bound star at projected radius R with 2D speed v needs `M > v² R / 2G`. Both projections make this a lower limit.
+- A minimum enclosed mass for each star: a bound star at projected radius R with 2D speed v needs `M > v² R / 2G`. Both projections make this a lower limit. *(That is the condition for a star bound to the black hole alone: 27,337 M☉. H24's ~8,200 uses `M > (v² − v_esc²) R / 2G`, which lets the cluster's own escape speed help; their printed equation had a typo, fixed in the Author Correction.)*
 - The velocity-dispersion profile from the whole catalogue, and Jeans models with and without a central point mass.
 - How the answer moves with the adopted cluster centre; published centres differ by arcseconds.
 
-**Check against.** Häberle et al. 2024: seven stars above 62 km/s; star A at 4.41 ± 0.08 mas/yr (113.0 ± 1.1 km/s); M ≥ ~8,200 M☉. Bañares-Hernández et al. 2025: below 6,000 M☉ (3σ).
+**Check against.** Häberle et al. 2024: seven stars above 62 km/s; star A at 4.41 ± 0.08 mas/yr (113.0 ± 1.1 km/s); M ≥ ~8,200 M☉. Bañares-Hernández et al. 2025: below 6,000 M☉ (3σ). *(Star A: Extended Data Table 1 gives 4.390 ± 0.044 mas/yr, which matches the catalogue and the 113.0 km/s; 4.41 ± 0.08 is the main text's value.)*
 
 **Watch out for.** Crowding: blends in the dense core can fake fast motions, so require many epochs and clean fits. The escape velocity depends on the unseen population of stellar-mass black holes and neutron stars, which is the 2025 counter-argument. Exclude foreground stars with the colour–magnitude diagram. Most stars have only 2D motions.
 
@@ -2286,9 +2389,9 @@ D2 mapped where galaxies are and D4 showed what holds them together. This sectio
 
 **Science question.** JWST now sees galaxies from when the universe was under 300 million years old. How far back does the record go, how do we know their distances, and are there "too many, too bright" early galaxies?
 
-**Background.** Hydrogen absorbs light blueward of the Lyman-α line (121.6 nm). At z ~ 10–14 this **Lyman break** shifts into the near-infrared, so a galaxy vanishes from JWST's bluer filters: a "dropout". Photometric candidates need spectra. A famous z ~ 16 candidate turned out to be a dusty galaxy at z = 4.9. Spectroscopic records: JADES-GS-z14-0 at z ≈ 14.2–14.3 (2024) and MoM-z14 at z = 14.44 (2025). There are more bright galaxies at z > 10 than pre-JWST models predicted. The candidate explanations (bursty star formation, little dust, efficient early star formation) do not require overturning ΛCDM.
+**Background.** Hydrogen absorbs light blueward of the Lyman-α line (121.6 nm). At z ~ 10–14 this **Lyman break** shifts into the near-infrared, so a galaxy vanishes from JWST's bluer filters: a "dropout". Photometric candidates need spectra. A famous z ~ 16 candidate turned out to be a dusty galaxy at z = 4.9. Spectroscopic records: JADES-GS-z14-0 at z = 14.18 (2024; ALMA's [O III] 88 µm line, where the break alone gave 14.32) and MoM-z14 at z = 14.44 (2025). There are more bright galaxies at z > 10 than pre-JWST models predicted. The candidate explanations (bursty star formation, little dust, efficient early star formation) do not require overturning ΛCDM.
 
-**Data.** JADES (the JWST Advanced Deep Extragalactic Survey) on MAST as High Level Science Products (`archive.stsci.edu/hlsp/jades`): NIRCam mosaics and photometric catalogues (DR5) and NIRSpec spectra with redshifts (DR3 onward).
+**Data.** JADES (the JWST Advanced Deep Extragalactic Survey) on MAST as High Level Science Products (`archive.stsci.edu/hlsp/jades`): NIRCam mosaics and photometric catalogues (DR5) and NIRSpec spectra with redshifts (DR3 onward). (As built: DR5 (Robertson et al. 2026; Johnson et al. 2026) was not on MAST yet in December 2026, only on the team's temporary server `http://slate.ucsc.edu/~brant/jades-dr5/`, over plain HTTP because its https certificate has expired. Six of the catalogues' twelve extensions (2.7 of 9.3 GB) and ~140 MB of the 38 GB mosaics are read from it by HTTP byte range. DR4's NIRSpec redshifts and spectra are on MAST. The DAWN JWST Archive (msaexp v4) adds spectra outside JADES (MoM-z14, CEERS-93316) and a second reduction of the JADES ones; its matches need vetting by position, grade and comment. Download ~3.2 GB.)
 
 **Method + visualizations.**
 - Colour–colour dropout selection at z ~ 9–15 from the catalogue, compared with JADES's photometric redshifts.
@@ -2424,13 +2527,13 @@ The CMB's acoustic peaks give Ω_b h² independently: D3 found 0.02221 ± 0.0001
 
 ## K5. Weigh the Milky Way's dark halo ★★★
 
-**Science question.** How much dark matter does our galaxy hold, and how much is passing through the Earth right now? Estimates of the Milky Way's total mass span a factor of five, and a 2023 claim of a sharply falling rotation curve would make the halo surprisingly light. Can we weigh it several ways with Gaia and see which answers agree?
+**Science question.** How much dark matter does our galaxy hold, and how much is passing through the Earth right now? Published total-mass (M₂₀₀) estimates span about 0.5–2.7 × 10¹² M☉, a factor of five (usually summarised as "uncertain by a factor of two" around 10¹² M☉), and a 2023 claim of a sharply falling rotation curve would make the halo surprisingly light. Can we weigh it several ways with Gaia and see which answers agree?
 
 **Background.** Four routes:
-- **The rotation curve** to ~25 kpc, from Jeans modelling of red giants (Eilers et al. 2019: 229 km/s at the Sun, falling slowly). Some Gaia DR3 analyses find a near-Keplerian drop beyond ~19 kpc and a total mass of only ~2 × 10¹¹ M☉ (Jiao et al. 2023). Others blame disequilibrium and a lopsided disk.
-- **The escape speed.** The fastest stars still bound near the Sun mark v_esc ≈ 500–550 km/s, which gives M₂₀₀ ≈ 10¹² M☉ (Deason et al. 2019).
+- **The rotation curve** to ~25 kpc, from Jeans modelling of red giants (Eilers et al. 2019: 229 km/s at the Sun, falling slowly). Jiao et al. (2023), re-deriving a Gaia DR3 curve, find a near-Keplerian drop beyond ~19 kpc and a dynamical mass of only ~2 × 10¹¹ M☉ (baryons plus an Einasto halo out to its virial radius, ~120 kpc); Ou et al. (2024) see a similar drop in APOGEE DR17. Others blame departures from equilibrium and a truncated tracer disc (Koop et al. 2024).
+- **The escape speed.** A fit to the high-velocity tail of halo stars near the Sun gives v_esc = 528 (+24/−25) km/s (Deason et al. 2019; Gaia DR3 analyses since give 445–525 km/s), which with v_c(R₀) gives a total M₂₀₀ ≈ 10¹² M☉.
 - **Distant tracers.** Globular clusters and satellite galaxies with Gaia proper motions, and their orbits.
-- **The local density.** The up-and-down motions of disk stars measure the total density near the Sun. Subtracting stars and gas leaves ρ_DM ≈ 0.01 M☉/pc³ ≈ 0.4 GeV/cm³, the number every dark matter detector assumes (K6).
+- **The local density.** The up-and-down motions of disk stars measure the total density near the Sun. Subtracting stars and gas leaves ρ_DM ≈ 0.01 M☉/pc³ ≈ 0.4 GeV/cm³; dark matter detectors conventionally assume 0.3 GeV/cm³ (K6).
 
 **Data.** Gaia DR3's 33.8 million stars with radial velocities (H3's queries) and Bailer-Jones distances. APOGEE DR17 + Gaia giants for the outer curve, and published curves (Eilers et al. 2019; Jiao et al. 2023; Ou et al. 2024). Globular cluster mean motions (Vasiliev & Baumgardt 2021, on Baumgardt's catalogue pages), J6's satellites and H2's 21-cm curve. A 2026 review of the debate (arXiv:2608.10189).
 
@@ -2440,9 +2543,9 @@ The CMB's acoustic peaks give Ω_b h² independently: D3 found 0.02221 ± 0.0001
 - Joint halo fits (NFW, Einasto, cored) to the rotation curve, the escape speed and the cluster and satellite motions → M₂₀₀ and concentration. Can a light halo fit everything?
 - The local density: a vertical Jeans analysis of stars within ~1 kpc of the plane → ρ_DM in M☉/pc³ and GeV/cm³.
 
-**Check against.** Eilers et al. 2019: 229.0 ± 0.2 km/s at R₀, slope −1.7 km/s/kpc. Deason et al. 2019: M₂₀₀ = 1.00 (+0.31/−0.24) × 10¹² M☉. Jiao et al. 2023: ~2 × 10¹¹ M☉. Local density ~0.3–0.6 GeV/cm³ (de Salas & Widmark 2021 review).
+**Check against.** Eilers et al. 2019: 229.0 ± 0.2 km/s at R₀ (a formal error; their systematics are 2–5%), slope −1.7 km/s/kpc. Deason et al. 2019: M₂₀₀ = 1.00 (+0.31/−0.24) × 10¹² M☉. Jiao et al. 2023: ~2 × 10¹¹ M☉ (baryons + dark matter). Local density 0.4–0.6 GeV/cm³ from local analyses and 0.3–0.5 from global ones (de Salas & Widmark 2021 review).
 
-**Watch out for.** Jeans models assume a steady, axisymmetric galaxy, but the disk is warped and still ringing (H3's phase spiral). Distances to faint giants beyond 20 kpc are uncertain. The escape-speed fit depends on the assumed shape of the tail and on unbound stars (hypervelocity stars, LMC debris). The LMC holds ~10–20% of the Milky Way's mass and drags the outer halo; ignoring it biases the outer tracers.
+**Watch out for.** Jeans models assume a steady, axisymmetric galaxy, but the disk is warped and still ringing (H3's phase spiral). Distances to faint giants beyond 20 kpc are uncertain. The escape-speed fit depends on the assumed shape of the tail and on unbound stars (hypervelocity stars, LMC debris). The LMC fell in with ~1–2 × 10¹¹ M☉ (10–20% of the Milky Way's mass) and has set the inner Galaxy moving relative to the halo beyond ~30–40 kpc; equilibrium fits that ignore it overestimate the mass from outer tracers.
 
 **Builds on.** H2 (inner rotation curve), H3 (Gaia 6D, potentials), J6 and J7 (satellites, Local Group mass), D4 (other galaxies' curves), K6 (local density).
 
@@ -3193,6 +3296,531 @@ P2 turns this timeline into numbers.
 
 ---
 
+# Q. Images as data: Hubble, JWST and the changing sky
+
+Most projects above start from catalogues, where someone has already turned the pixels into numbers. This section starts from the pixels. A calibrated image measures brightness, colour and position at every point, and when the same field is imaged again it measures change. Hubble's archive covers 36 years (launched April 1990), JWST's more than four (science since July 2022), and both make nearly all their data public after an exclusive period of a year or less; many programs (Early Release Science, Director's Discretionary, Treasury) have none. With planetary missions (LRO, Cassini, Mars orbiters) and ground surveys, that is a long baseline for watching the sky change. Most projects here tie the images to a second kind of data: spectra, light curves, X-rays, Gaia parallaxes, a rover's measurements, the solar cycle or a published model.
+
+Skills that every project here shares, set up in Q1:
+- **Data levels.** Hubble serves raw files, calibrated single exposures (`flt`, or `flc` with charge-transfer correction) and combined, distortion-corrected mosaics (`drz`/`drc`); JWST serves `uncal` ramps, `rate`/`rateints`, `cal` and `i2d`. Start from calibrated single exposures and combine them ourselves, knowing what each step did.
+- **Astrometry.** Put every epoch on Gaia (with proper motions wound back to the epoch) before measuring anything that moves; where Gaia stars are scarce, register on galaxies, globular clusters or the field itself.
+- **Photometry.** Zero points, aperture corrections and PSF fitting in crowded fields, with artificial stars to measure completeness.
+- **Change.** Difference images, cross-correlation of small patches and blink movies, the tools of L3 and E7.
+- **Honest colour.** Record which filter went into which channel and what the stretch hides (G1).
+
+The specs below were researched on 2026-12-10. Q5–Q20 were fact-checked against papers and live archive queries that day. Q1–Q4 were written from the literature but not web-checked (the checking run hit a usage limit). Q1 was checked when it was built, in December 2026; the data routes and numbers of Q2–Q4 still need checking.
+
+**Suggested image arc:** Q1 (the workshop) → Q11 (light echoes) → Q13 (SN 1987A) → Q14 (Andromeda) → Q19 (Refsdal). See the eighth-wave arcs under the index for the rest.
+
+## Q1. From raw exposures to a science image: the Pillars of Creation, 1995 → 2014 → 2022 ★★☆
+
+**Science question.** The Pillars of Creation in the Eagle Nebula (M16) were photographed by Hubble in 1995, again in 2014, and by JWST in 2022. Each famous picture is the end of a long chain of processing. Can we rebuild those images ourselves from the archived exposures, put all three epochs on one astrometric grid, and measure what changed in 27 years?
+
+**Background.** The pillars are columns of cold gas and dust a few light-years tall, eroded by ultraviolet light from the young cluster NGC 6611. Hester et al. (1996) showed in the 1995 WFPC2 images that their surfaces are being photoevaporated, and found dozens of small dense knots at their tips ("evaporating gaseous globules", EGGs), some of which may hold forming stars. Hubble's 2014 WFC3 images, in visible and near-infrared light, see through some of the dust; JWST's NIRCam and MIRI images see young stars inside the pillars. The cluster lies ~1.7 kpc away, where 1″ is ~1,700 au and 100 km/s moves 0.012″ a year. Hubble's archive serves each exposure at several levels: raw counts, calibrated single exposures (`flt`/`flc`, with cosmic rays still in), and combined ("drizzled") mosaics; JWST's are `uncal` ramps, `rate`, `cal` and combined `i2d` mosaics.
+
+**Data.** The 1995 WFPC2 narrow-band exposures (program 5773: F502N [O III], F656N Hα, F673N [S II]), the 2014 WFC3 UVIS + IR exposures (13926), a WFC3 visit of 2021 to part of the field (16359: F502N, F656N), and the 2022 JWST NIRCam + MIRI exposures (2739), all public in MAST. Gaia DR4 for the reference frame: its positions for 1995 are good to 1.0 mas, DR3's to 2.2. 5.2 GB.
+
+**Method + visualizations.**
+- From calibrated exposures to mosaics ourselves: cosmic-ray rejection, sky matching, alignment on Gaia stars wound back to each epoch, drizzling onto a common grid (`drizzlepac` for Hubble, the `jwst` pipeline for JWST). Compare with MAST's own drizzled products.
+- Photometric calibration: zero points from the headers, aperture corrections, our own fluxes for a few stars checked against Gaia.
+- The keeper: the three epochs blinked on one grid, then a JWST–Hubble "slider" of the same pillar tip.
+- Change detection: difference images after PSF matching; cross-correlation of small patches between 1995 and 2014 → motions of the photoevaporation flow and of jets from young stars. Use [S II]: the Hα filters differ (F656N in 1995, the wider F657N in 2014, which takes in [N II]).
+- Honest colour: which filter became which channel in each famous release, and how the stretch changes what the eye sees (G1).
+
+**Check against.** Hester et al. 1996's description of the photoevaporative flow and EGGs; STScI's published 1995, 2014 and 2022 images (our mosaics should match them in geometry, not necessarily in colour).
+
+**Watch out for.** WFPC2's four chips have different scales and a geometric distortion; its narrow-band throughputs differ from WFC3's, and [N II] leaks into Hα filters, so compare like with like. JWST's NIRCam mosaics have 1/f striping and detector-edge effects. Gaia stars embedded in the nebula may be few and faint; use all of them with proper motions. Changes of a few pixels over 19 years are near the limit: estimate the noise from patches with no expected motion.
+
+**Builds on.** G1 (colour composites), L3 (registering epochs and measuring motions), H6 (interstellar dust).
+
+*Checked when built (December 2026): program IDs as above; distance 1,706 ± 7 pc from Gaia EDR3 (Stoop et al. 2023).*
+
+## Q2. Watch the Moon get hit: new craters in before-and-after images ★★☆
+
+**Science question.** The Moon is still being hit today. The Lunar Reconnaissance Orbiter's narrow-angle camera (LROC NAC) has photographed the same places years apart under the same lighting. Can we find new craters in those before-and-after pairs, measure today's impact rate, and compare it with the flashes of impacts seen from Earth and with the cratering clock used to date planetary surfaces (E5)?
+
+**Background.** Speyerer et al. (2016) compared thousands of NAC "temporal pairs" and found 222 new impact craters, about a third more than models of the present impactor population predicted, plus tens of thousands of fainter surface changes ("splotches"), mostly from secondary debris. Their rate implies the top ~2 cm of the regolith is churned in ~80,000 years, much faster than once thought. On 17 March 2013 NASA's lunar impact monitoring saw a bright flash; LROC later found the fresh crater, ~18 m across (Robinson et al. 2015). Telescopes on Earth see such flashes on the Moon's night side: NASA's Meteoroid Environment Office and ESA/NOA's NELIOTA project publish flash lists. On Mars, orbital cameras have found hundreds of new dated craters (Daubar et al. 2013, 2022), and NASA's InSight lander heard some impacts as marsquakes, including two that made ~150 m craters in 2021 (Posiolova et al. 2022; Garcia et al. 2022).
+
+**Data.** LROC NAC images on PDS (Lunar Reconnaissance Orbiter Camera archive at ASU, `lroc.sese.asu.edu`), calibrated (CDR) frames; the published list of new craters (Speyerer et al. 2016 supplementary data) for the target areas. Lunar impact-flash lists from NELIOTA and NASA MEO. Optional: HiRISE before/after images of Mars's new craters (PDS). ~1–10 GB depending on area.
+
+**Method + visualizations.**
+- Co-register pairs taken under similar Sun angles; ratio images (after / before) to show changes; confirm candidates by eye on both frames.
+- Start with known craters (the 2013 one, Speyerer's list) to learn what a detection looks like, then search blind in a set of pairs and measure the completeness with injected synthetic craters.
+- The keeper: a gallery of fresh craters with their bright and dark ejecta rays blinking on, and a map of all detections.
+- Impact rate per km² per year against crater size → compare with E5's chronology (the linear term) and with the flash rate converted to crater sizes.
+- Mars: a few HiRISE new craters and the two InSight impacts beside the Moon's.
+
+**Check against.** Speyerer et al. 2016: 222 new craters and a rate ~33% above predictions. Robinson et al. 2015: the 17 March 2013 crater. Daubar et al. 2022's Mars rate.
+
+**Watch out for.** Different illumination or viewing angle creates false "changes": match lighting carefully. A ratio image highlights brightness changes, not topography; small craters are found by their bright halos, not by their pits. Completeness falls quickly below a few metres. The size of a crater depends on impactor speed and angle, so converting flashes to craters needs a scaling law (as in E5).
+
+**Builds on.** E5 (crater chronology), E3 (today's impactors), E4 (meteoroid streams cause flash showers), Q1 (registration).
+
+*Not yet web-checked (2026-12-10): crater counts, data routes; confirm before building.*
+
+## Q3. A Martian year from orbit: polar caps and the 2018 global dust storm ★★☆
+
+**Science question.** Mars has seasons, carbon-dioxide frost caps that grow and shrink by hundreds of kilometres, and dust storms that can wrap the whole planet. In June 2018 a planet-encircling dust storm darkened the sky so much that the solar-powered Opportunity rover fell silent forever. Can we watch a Martian year in daily global images, measure the caps and the storm, and tie them to what rovers measured on the ground?
+
+**Background.** Mars's year lasts 687 days; seasons are measured by the solar longitude L_s. In winter about a quarter of the atmosphere's CO₂ freezes onto the pole, and the cap's edge retreats in spring at a rate that repeats from year to year (James & Cantor 2001; Piqueux et al. 2015). Global dust storms start near southern summer (L_s ~ 180–300°). The 2018 storm (Mars Year 34) began around the end of May; Opportunity's last contact was on 10 June 2018, with a measured optical depth near 11, the highest recorded on Mars. Curiosity, powered by a nuclear battery, kept measuring through it.
+
+**Data.** Mars Reconnaissance Orbiter MARCI daily global images (PDS Imaging Node; locate the daily global map product); Hubble images of Mars at the 2016 and 2018 oppositions (MAST); rover optical depths from Opportunity's Pancam and Curiosity's Mastcam (PDS Atmospheres Node; Lemmon et al. 2015); the gridded dust climatology of Montabone et al. (2015, 2020), covering Mars Years 24–35 (LMD Mars Climate Database site). ~1–10 GB.
+
+**Method + visualizations.**
+- Map-project daily images onto a common grid; cap edge by thresholding brightness at each longitude → cap latitude against L_s, compared with earlier Mars years.
+- Dust: a brightness/contrast index per region per day → the storm's spread in time-longitude ("Hovmöller") diagrams, compared with Montabone's opacity maps.
+- The keeper: a movie of MY34 from orbit with a dial for L_s and an inset of Opportunity's optical depth and its last days.
+- Correlate orbital dust index and ground optical depth at the rover sites.
+- Hubble's 2016 and 2018 views side by side: a clear Mars and a dust-covered one.
+
+**Check against.** Published cap-recession curves (James & Cantor 2001; Piqueux et al. 2015); Montabone et al. 2020's MY34 opacity maps; Opportunity's final optical depths.
+
+**Watch out for.** Brightness changes with lighting and viewing angle (photometric correction), so a "bright" region may just be near the limb. Seasonal frost and clouds both look white. Dust index from images is relative; calibrate it against rover measurements. MY numbering starts in April 1955 (Clancy et al. 2000 convention).
+
+**Builds on.** E2 (orbits and seasons), A4 (a planet as seen from space), Q1 (image registration and mosaics).
+
+*Not yet web-checked (2026-12-10): MARCI product location, rover data routes, exact storm dates.*
+
+## Q4. Enceladus breathes with the tides: plume brightness through its orbit ★★☆
+
+**Science question.** Saturn's small moon Enceladus sprays water from cracks near its south pole, the "tiger stripes", fed by an ocean under the ice. Its slightly eccentric orbit squeezes and stretches the moon every 1.37 days. Do the cracks open and the plumes brighten when tides pull them apart, as models predict? Can we measure it from Cassini's images?
+
+**Background.** Enceladus's orbit (period 1.370 days, eccentricity 0.0047) changes Saturn's tidal pull on it through each orbit. Hurford et al. (2007) predicted that tension opens the tiger stripes near apocentre, the far point of the orbit. Hedman et al. (2013), with Cassini's VIMS spectrometer, found the plume several times brighter near apocentre than near pericentre; Nimmo et al. (2014) confirmed it with Cassini's ISS cameras and found the peak delayed relative to simple tidal models; Ingersoll et al. (2020) followed the variations over years. The plumes are seen best in forward-scattered sunlight, when the moon is backlit.
+
+**Data.** Cassini ISS images of Enceladus's plume (PDS Ring-Moon Systems Node; search with OPUS by target and phase angle), calibrated with CISSCAL; optionally VIMS cubes. Orbital geometry from SPICE kernels (NAIF) or JPL Horizons. ~1–5 GB.
+
+**Method + visualizations.**
+- Select high-phase images that show the plume; calibrate; measure integrated plume brightness in a fixed altitude band above the limb, corrected for phase angle and distance.
+- Brightness against mean anomaly → the tidal cycle; fit a model with phase lag.
+- The keeper: a phase-folded "movie" of the plume over one orbit, built from images taken years apart.
+- Compare with a simple tidal-stress model of the tiger stripes (normal stress against mean anomaly).
+- Long-term trend over 2005–2017.
+
+**Check against.** Hedman et al. 2013 (brightness ratio between apocentre and pericentre); Nimmo et al. 2014 (phase lag).
+
+**Watch out for.** Phase angle dominates brightness: compare only like geometries or model the scattering. Saturn's E ring and stray light make the background. Plume brightness depends on particle size, so "brighter" can mean more or bigger particles. Images in a given orbit are not independent.
+
+**Builds on.** E6 (Saturn's rings), Q1 (calibration).
+
+*Not yet web-checked (2026-12-10): brightness ratio, lag, data routes.*
+
+## Q5. Weather on the ice giants: Neptune's clouds and the solar cycle, Uranus's seasons ★★☆
+
+**Science question.** Neptune's bright methane clouds come and go, and from late 2019 to 2022 its mid-latitude clouds almost vanished. Uranus changes colour and brightness over its 84-year orbit. Do Neptune's clouds follow the Sun's 11-year cycle, and can we measure both planets' changes ourselves from three decades of Hubble and Keck images?
+
+**Background.** Chavez et al. (2023) measured Neptune's cloud activity in Hubble images (WFPC2 1994–2008, WFC3 F845M 2009–2021) and Keck near-infrared images (2002–2022): maxima in 2002 and 2015, minima in 2007 and 2020. Cloud activity correlates with the solar Lyman-α flux (Pearson r = 0.72 with no lag; 0.56 with a 2-year shift), and they propose that solar ultraviolet drives the photochemistry that makes cloud and haze particles. The "two-year lag" often quoted comes from the press release, not the paper. Neptune's brightness in Lowell photometry since 1972 also tracks solar activity and cosmic rays (Lockwood & Thompson 2002; Aplin & Harrison 2016). Uranus is tilted 98°, so its seasons are extreme: Irwin et al. (2024) explained its colour and brightness changes since 1950 by lower methane at the poles and a seasonal "hood" of aerosols. Hubble's OPAL program has mapped Uranus every year since 2014 and Neptune since 2015 (no Neptune epoch in 2024).
+
+**Data.** OPAL maps (MAST High Level Science Product `opal`, `archive.stsci.edu/hlsps/opal/`; ~1 MB per global map, including F845M, the filter of Chavez et al.'s WFC3 series; all of Neptune <0.3 GB). Archival WFPC2 and WFC3 images of both planets (MAST). Keck NIRC2 images from the Keck Observatory Archive (public, no login, after an 18-month exclusive period). Lowell Strömgren b,y photometry 1972–2016 (Lockwood 2019; PDS, doi:10.17189/1518957) and Johnson B,V 1950–1966 (Lockwood & Jerzykiewicz 2006). Solar Lyman-α composite from LISIRD (`lasp.colorado.edu/lisird/latis/dap/composite_lyman_alpha.csv`) and F1's sunspot numbers. ~1–5 GB.
+
+**Method + visualizations.**
+- A cloud index for every epoch: area and brightness of bright features in the methane-band image (F845M), normalized to the disc.
+- The keeper: Neptune and Uranus year by year side by side, with the solar cycle running underneath.
+- Neptune's cloud index against Lyman-α and sunspot number: cross-correlation against lag, with a significance test by random phase shifts.
+- Extend Chavez et al.'s series with OPAL 2022–2026 and ask whether the clouds came back with Solar Cycle 25's maximum, and with or without a lag.
+- Uranus: the brightness of the polar region against season, beside Lowell's photometry.
+- Neptune's dark spots in OPAL: positions and drift.
+
+**Check against.** Chavez et al. 2023: maxima 2002/2015, minima 2007/2020, r = 0.72 with Lyman-α. Irwin et al. 2024's seasonal model. Aplin & Harrison 2016.
+
+**Watch out for.** Most Keck frames are not flux-calibrated; Chavez et al. rescaled them to a yearly background. Hubble has a gap in 2012–14, and the filters change from WFPC2 to WFC3. Three solar cycles give few independent points, and Uranus's seasons and the solar cycle both change over decades. Joining Lowell's two photometric systems needs offsets (b − B = −0.326, y − V = +0.002) across a 1967–71 gap; its magnitudes are already reduced to zero phase angle and fixed distance.
+
+**Builds on.** F1 (the solar cycle), F12 (solar ultraviolet), E7 (OPAL and Jupiter), Q1.
+
+## Q6. Interstellar visitors in Hubble and JWST images: 3I/ATLAS ★★☆
+
+**Science question.** Three objects from other planetary systems have passed through ours: ʻOumuamua in 2017, comet Borisov in 2019, and comet 3I/ATLAS in 2025. Can we measure the third from Hubble and JWST images ourselves: how big its nucleus can be, how much dust it makes, and how it compares with the comets of our own Solar System?
+
+**Background.** 3I/ATLAS was discovered on 1 July 2025 by the ATLAS telescope at Río Hurtado, Chile (Seligman et al. 2025), and TESS had caught it unknowingly in May–June. Its orbit has eccentricity 6.12, so it arrived at 58.0 km/s and will leave forever; perihelion was on 29 October 2025 at 1.356 au. Hubble imaged it on 21 July 2025: the coma's brightness profile limits the nucleus to 0.22–2.8 km in radius, with dust loss of ~12–120 kg/s (Jewitt et al. 2025); later Hubble images detect the nucleus at 1.3 ± 0.2 km (Hui et al. 2026). JWST found a coma dominated by carbon dioxide, CO₂/H₂O = 7.6 ± 0.3 at 3.3 au (Cordiner et al. 2025), unlike most Solar System comets at that distance. Nickel emission without iron appeared far from the Sun (Rahatgaonkar et al. 2025). Borisov's nucleus was 0.2–0.5 km (Jewitt et al. 2020). ʻOumuamua had no coma but a non-gravitational acceleration of (4.92 ± 0.16) × 10⁻⁶ m/s² at 1 au, falling as r⁻² (Micheli et al. 2018), and a tumbling spin (Belton et al. 2018).
+
+**Data.** All public in MAST: Hubble GO 17830 (Jewitt, July–December 2025), GO 18152 (Hui, November 2025–April 2026) and GO 17780 (ultraviolet spectra); JWST 5094 (Cordiner; NIRSpec, NIRCam, MIRI), 9442 and 13145. Target names vary ("3I-ATLAS", "3IATLAS", "3I_ATLAS"). One Hubble visit of calibrated frames is ~1 GB. Orbits from JPL Horizons/SBDB. Borisov: Hubble images 2019–20. ʻOumuamua: Hubble GO 15405/15447 and VLT FORS2 frames. ~3–10 GB.
+
+**Method + visualizations.**
+- Stack on the moving comet using Horizons ephemerides; mask the trailed stars.
+- Surface-brightness profile of the coma → fit a point-source nucleus plus a 1/ρ coma → nucleus size or limit for an assumed albedo; repeat on every epoch.
+- Dust production (Afρ) against distance from the Sun, before and after perihelion.
+- The keeper: 3I's path through the inner Solar System with its Hubble images placed along it, and a size–activity chart of 3I, Borisov and ordinary comets.
+- JWST spectra: the CO₂ and H₂O bands, and the ratio against distance.
+
+**Check against.** Jewitt et al. 2025: 0.22 ≤ r ≤ 2.8 km; Hui et al. 2026: 1.3 ± 0.2 km; Cordiner et al. 2025: CO₂/H₂O = 7.6 ± 0.3; Jewitt et al. 2020: Borisov 0.2–0.5 km.
+
+**Watch out for.** Numbers changed between arXiv versions (Jewitt's lower limit 0.16 → 0.22 km, dust 6–60 → 12–120 kg/s; Cordiner's ratio 8.0 ± 1.0 → 7.6 ± 0.3): cite the journal versions. The nucleus hides in the coma, so a size from one epoch is a limit. Albedo is assumed. ʻOumuamua's single "7.3-hour period" is superseded by tumbling.
+
+**Builds on.** E10 (comets), E2 (orbits), Q1.
+
+## Q7. Jets from newborn stars, and an explosion in Orion ★★☆
+
+**Science question.** Young stars launch jets that ram into their surroundings at hundreds of km/s, making glowing Herbig–Haro (HH) objects. Five centuries ago a group of young stars in Orion broke apart and sprayed gas "fingers" across the nebula. Can we measure both from Hubble and JWST images taken years apart, as proper motions turned into speeds and ages?
+
+**Background.** Hartigan et al. (2011) made movies of HH 1/2, HH 34 and HH 47 from WFPC2 images taken in 1994, 1997–99 and 2007–08: knots move at ~200–350 km/s, shocks form and fade where fast gas catches slow gas, and jets wobble. In the Orion BN/KL region, three runaway stars (BN, source I and source x) and a fan of H₂ fingers trace back to a dynamical breakup of a young multiple system ~500–550 years ago (Bally et al. 2015, 2017, 2020; Luhman et al. 2017: ~540 yr). The Orion Nebula Cluster is at 390 ± 2 pc (Gaia EDR3, Maíz Apellániz et al. 2022; VLBA 388 ± 5 pc, Kounkel et al. 2017), where 1″ per century is ~18 km/s. JWST imaged the very young outflow HH 211 (Ray et al. 2023) twice, in 2023 and 2025.
+
+**Data.** All public in MAST. Hubble WFPC2 F656N/F673N for Hartigan's objects (GO 5114, 5504, 6794, 11179), WFC3 epochs of HH 1/2 in 2014 (GO 13484) and of HH 1, 34, 46 in 2019 (GO 15178); JWST NIRCam of HH 46/47 (program 4441, 2023) and HH 211 (1257 and 4531). HH 30's variable disc shadow: Hubble GO 6754 … 11867 (Watson & Stapelfeldt 2007), JWST 2562. Orion: the ACS Orion Treasury (GO 10246; Robberto et al. 2013; `archive.stsci.edu/prepds/orion/`, ~1 GB per filter) and JWST 1256 (McCaughrean & Pearson 2023); BN/KL needs infrared (NICMOS 1998, WFC3-IR 2015, JWST F212N). Gaia DR3 for registration. ~3–10 GB. (Gemini's GSAOI images of the fingers need a free login.)
+
+**Method + visualizations.**
+- Register epochs on Gaia stars (never on jet knots); cross-correlate each knot → proper motions → speeds at 390 pc.
+- The keeper: blink movies of HH 1/2, HH 34 and HH 47 over 25 years with velocity arrows, and HH 211 in JWST's two epochs.
+- Shock physics: brightening and fading knots against their relative speeds.
+- The Orion explosion: finger tips and runaway stars traced back → origin and date, with errors.
+- JWST's Orion images: a look at the "JuMBO" planetary-mass pairs (Pearson & McCaughrean 2023) and Luhman's (2024) argument that most are background sources.
+
+**Check against.** Hartigan et al. 2011: HH 1 200–350 km/s, HH 34 200–300, HH 47 180–300. Bally et al. 2020: ~550 yr; Luhman et al. 2017: ~540 yr.
+
+**Watch out for.** Hartigan et al. assumed 414 and 450 pc: rescale speeds to 390 pc (−6% for 414). Shocks are patterns, not material (as in Q10), and knots change shape between epochs. Use the same filter. BN/KL is invisible in optical images.
+
+**Builds on.** L3 and Q10 (proper motions), B3 (young clusters), Q1.
+
+## Q8. Weigh a dark cloud by the stars behind it: Barnard 68 ★★☆
+
+**Science question.** Barnard 68 looks like a hole in the Milky Way: a small cloud of gas and dust that blocks all the visible light of the stars behind it. In the infrared some of that light gets through, reddened. Can we measure the dust column star by star, map the cloud, weigh it, and test whether it is a sphere of gas balanced on the edge of collapse?
+
+**Background.** Dust reddens starlight in a known way, so the near-infrared colour excess of each background star measures the extinction along its line of sight (the NICE, NICER and NICEST methods). Alves, Lada & Lada (2001) mapped B68 with ESO's NTT/SOFI (JHKs, ~3,700 background stars, peak A_V ≈ 30 mag) and VLT/FORS1, and found a radial profile matching a pressure-confined isothermal (Bonnor–Ebert) sphere with ξ_max = 6.9 ± 0.2, just past the critical 6.5: ~2.1 M☉ at 125 pc, at ~16 K. The distance has since grown: 145 ± 16 pc (Alves & Franco 2007), and Gaia puts the neighbouring B59 at 163 ± 5 pc (Dzib et al. 2018); the mass scales as d². Herschel's far-infrared maps show the dust cooling from 16.7 K at the edge to 8.2 K at the centre (Nielbock et al. 2012: 3.1 M☉ at 150 pc). Lombardi, Alves & Lada (2006) mapped the whole Pipe Nebula from 4.5 million 2MASS stars.
+
+**Data.** All public: ESO archive SOFI frames from program 62.I-0866(A) (targets B68ON/B68OFF, March 1999, the Nature data, ~1 GB; use `mjd_obs`, as `date_obs` is empty), later ISAAC and SOFI programs; VISTA VVVX (B68 is covered, with J, H, Ks and 26 Ks epochs) and VHS tiles (~0.2 GB each); JWST 1187 (NIRCam imaging and grism of B68 as "LDN-57", July 2022), the deepest data; Herschel SPIRE 1342191191 and PACS 1342193055/56 (ESA Herschel Science Archive); 2MASS and Gaia DR3 (IRSA, ESA). ~1–3 GB.
+
+**Method + visualizations.**
+- Colour excess for each background star against the intrinsic colours of a control field → a smoothed A_V map (NICEST, which corrects the bias of unresolved structure).
+- The keeper: the optical image (a hole) beside the infrared extinction map (a cloud), and the radial profile with the Bonnor–Ebert fit.
+- Mass from the map; Bonnor–Ebert fit → ξ_max, temperature and outside pressure; stability against distance.
+- Extinction against Herschel dust emission → dust opacity and temperature profile.
+- 2MASS against VVVX against SOFI against JWST: how deep each survey sees into the core.
+- The Pipe Nebula from 2MASS: dozens of cores and their mass function.
+
+**Check against.** Alves et al. 2001: ξ_max = 6.9 ± 0.2, 2.1 M☉ at 125 pc. Nielbock et al. 2012: 16.7 → 8.2 K. Lombardi et al. 2006's Pipe map.
+
+**Watch out for.** 2MASS reaches only A_V ≈ 24 at 20″ resolution, against ~30 with SOFI (Racca et al. 2009), which truncates the profile. NICER underestimates peaks (unresolved structure, missing stars), and foreground stars bias the core: remove them with Gaia distances. B68 lies toward the bulge, where red giants and OH/IR stars mimic reddening. The Pipe's reddening law is E(J−H)/E(H−K) = 1.85. "CB 68" is a different globule (B68 = LDN 57 = CB 82).
+
+**Builds on.** H6 (3D dust), B1 (stellar colours), Q1.
+## Q9. Take a nebula's temperature: spectral images of the Orion Nebula and the Ring Nebula ★★☆
+
+**Science question.** An integral-field spectrograph takes a spectrum at every pixel, so a nebula becomes a cube: two sky coordinates and wavelength. From ratios of emission lines we can map the gas's temperature, density, dust and chemical make-up across the whole nebula. Can we turn public cubes of the Orion Nebula, a planetary nebula and JWST's Ring Nebula into such maps, and find where the textbook assumption of a uniform nebula breaks?
+
+**Background.** Ultraviolet light from hot stars ionizes the gas, and electrons collide with ions and excite "forbidden" lines that are strong only in thin gas. Two lines from one ion with very different excitation energies measure the electron temperature T_e: [N II] 5755/6584, [S III] 6312/9069, [O III] 4363/5007. Two lines from nearly the same energy but different collision rates measure the electron density n_e: [S II] 6716/6731, [Cl III] 5518/5538. The Balmer decrement (Hα/Hβ against its theoretical 2.86) measures the dust in front. Orion's ionized gas is at ~8,000–10,000 K with densities from ~500 cm⁻³ in the outskirts to more than 10⁴ cm⁻³ near the Trapezium (Esteban et al. 2004; Weilbacher et al. 2015). In planetary nebulae, abundances from faint recombination lines typically come out two to three times higher than from the bright forbidden lines: the abundance discrepancy problem. Tsamis et al. (2008) mapped it in a field of 11.5″ × 7.2″ in NGC 7009 (a factor of about five); Walsh et al. (2018) mapped that nebula's temperatures, densities and helium with MUSE.
+
+**Data.**
+- The MUSE mosaic of the Orion Nebula (Weilbacher et al. 2015): 5.88′ × 4.92′, 4595–9366 Å. It is not an ESO Phase 3 product: the MUSE team serves it from AIP (`data.aip.de/projects/musescience.html`, DOI 10.17876/data/2023_3). The low-resolution cube is 79.7 GB, but the server accepts byte ranges and each wavelength plane is a contiguous 10.4 MB, so a line map costs ~200 MB (4.4 GB for 21 lines, over an hour; the server can be down for long). The team's own T_e and n_e maps are ~10 MB each. For [O III] 4363, which MUSE misses, use the 8,281 fibre spectra of Sánchez et al. 2007 (140 MB, now only in the Internet Archive; positions up to 17″ and colours 13% off, and mercury light from street lamps beside the line).
+- NGC 7009 (the Saturn Nebula): public MUSE cubes of 3–5.6 GB in the ESO archive (programs 60.A-9347(A), 097.D-0241(A)); its cut-out service (SODA) returns only the wavelengths and the circle asked for, 3.5 GB for all lines of four cubes. Compare with the published maps of Walsh et al. 2018.
+- The Ring Nebula (NGC 6720): JWST GO 1558 (PI Barlow; NIRCam and MIRI images, MIRI MRS and NIRSpec IFU at two positions, July–September 2022), all public; Hubble WFC3 narrow-band images (O'Dell et al. 2013). No MUSE data exist: from Chile it never rises high.
+- Tools: PyNeb (Luridiana et al. 2015) for line ratios to physical conditions.
+
+**Method + visualizations.**
+- Line maps: fit or integrate each line in every spaxel with a local continuum.
+- The keeper: Orion as maps of temperature, density, extinction and ionization ([O III]/Hβ), side by side with a true-colour image built from the same cube.
+- Diagnostic diagrams spaxel by spaxel: where the ionization front sits (the Orion Bar seen edge on), and how temperature changes across it.
+- NGC 7009: our own T_e maps against Walsh et al.'s, and the abundance discrepancy factor against Tsamis et al.'s field.
+- The Ring: the MIRI MRS H₂ and PAH emission against the ionized gas; the shell's knots in JWST images.
+- Temperature fluctuations: the spread of T_e within the nebula (Peimbert's t²) and what it would do to abundances.
+
+**Check against.** Weilbacher et al. 2015: T_e[N II] 8,500–13,000 K, T_e[S III] 7,800–9,200 K, n_e[S II] from ~500 to >10⁴ cm⁻³. Esteban et al. 2004: T[N II] = 10,150 ± 350 K, T[O III] = 8,300 ± 40 K, n_e = 8,900 ± 200 cm⁻³; compare raw lines too, because their T[S III] of 10,400 K hangs on a dust law of 1970 and older atomic data. Walsh et al. 2018's and Tsamis et al. 2008's maps of NGC 7009. Ring Nebula: T_e[O III] 11,300 ± 100 K, T_e[N II] 10,100 ± 100 K (Wesson et al. 2026, WEAVE).
+
+**Watch out for.** MUSE starts at 4600–4800 Å, so [O III] 4363 is out of reach: use [N II] and [S III] temperatures. The Orion cube was taken in extended mode, which has second-order contamination above 8,000 Å (as built: no effect at 9069 Å, but hydrogen shows the far red 6–10% too faint, and water vapour in our air cuts P10 at 9015 Å). [N II] 5755 is a treacherous line: recombining N⁺⁺ feeds it too (the "hot core" of NGC 7009), dense gas brightens it (Orion's hot spots are evaporating discs), and where it is faint a free fit reads it too strong (the published N⁺ map of Orion is ~8% too hot). Noise makes any temperature map look uneven: measure t² only as the product of two maps that share the sky but not the noise. AO modes have a notch at the sodium laser wavelength (5780–6050 Å) that removes He I 5876 and can clip [N II] 5755. [O III] 5007 saturates in long exposures. The extinction correction matters for line pairs far apart in wavelength.
+
+**Builds on.** B7 (spectroscopy), B13 (atmospheres; here nebulae instead), F4 (spectral lines), Q16 (PHANGS's MUSE maps), Q10 (planetary nebulae).
+
+## Q10. Planetary nebulae: distances from watching them grow, checked against Gaia ★★☆
+
+**Science question.** A planetary nebula is the shell a dying Sun-like star throws off, expanding at tens of km/s. Images taken years apart show it growing by milliarcseconds; spectra give its expansion speed in km/s; together they give a distance. Gaia now measures the central stars' parallaxes directly. Can we redo the expansion distances from Hubble's images and test them against Gaia?
+
+**Background.** If a nebula grows by an angle θ̇ per year while its gas expands at v (from the Doppler splitting of its emission lines), its distance is d = v/θ̇ (4.74 km/s at 1 kpc for 1 mas/yr). Reed et al. (1999) measured the Cat's Eye Nebula (NGC 6543) this way from Hubble images taken in 1994 and 1997: 1,001 ± 269 pc. The catch is that the bright rim seen in images is a pattern (an ionization or shock front) that moves faster than the gas, so a naive distance is too small. Schönberner, Balick & Jacob (2018) computed correction factors from hydrodynamical models: ~1.25 for the shell, up to ~3 for slow rims, raising distances by 30–100%. Schönberner & Steffen (2019) found that corrected expansion distances for 9 of 11 nebulae agree with Gaia DR2 (D_exp = 0.912 ± 0.059 × D_DR2). Gaia DR3 now gives parallaxes for ~1,700 central stars (González-Santamaría et al. 2021; Chornay & Walton 2021). It puts NGC 6543's central star at 0.764 mas after the zero-point correction, 1.31 kpc, which is ~3.5σ from Schönberner et al.'s corrected 1.86 ± 0.15 kpc but close to Reed et al.'s distance multiplied by the rim factor (~1.3 kpc).
+
+**Data.**
+- Hubble narrow-band images ([N II], Hα, [O III]): NGC 6543 in 1994 (GO 5403), 1997 (6943), 2000 (8390), 2002 (ACS, 9026) and 2008 (11122), a 14-year baseline; NGC 7027 in 1995 (6280), 2008 (11122) and 2019 (WFC3, 15953), 24 years; NGC 6302 (WFPC2 2000 against WFC3 2009). A few GB.
+- Expansion velocities from published high-resolution spectra (the papers above), or our own from archival echelle spectra.
+- Gaia DR3 central-star parallaxes and the published central-star catalogues (González-Santamaría et al. 2021, A&A 656, A51; Chornay & Walton 2021, A&A 656, A110); Gaia's parallax zero-point correction (Lindegren et al. 2021).
+- Schönberner & Steffen 2019's Table 1 as the ready-made comparison set.
+
+**Method + visualizations.**
+- Register epochs on field stars (Gaia), subtract, and see the nebula grow: a "difference ring" at the leading edge.
+- Measure expansion by magnifying the early image until it matches the later one (Reed et al.'s method), position angle by position angle → θ̇ around the rim.
+- Distances: naive and corrected with Schönberner et al.'s factors, against Gaia DR3.
+- The keeper: blink movies of NGC 6543 and NGC 7027 over 14 and 24 years, with the expansion vectors overlaid.
+- Kinematic ages (radius / expansion rate), and the nebulae placed on the HR diagram (B1, B10) by their central stars.
+- Redo Schönberner & Steffen 2019's comparison with DR3 instead of DR2.
+
+**Check against.** Reed et al. 1999: 1,001 ± 269 pc for NGC 6543. Schönberner & Steffen 2019: 0.912 ± 0.059. Meaburn et al. 2008: NGC 6302 at 1.17 ± 0.14 kpc; Szyszka et al. 2011: its age 2,250 ± 35 yr. Zijlstra et al. 2008: NGC 7027 at 980 ± 100 pc from radio expansion.
+
+**Watch out for.** Keep the same filter and emission line across epochs: different ions sit at different radii, and [N II] leaks into Hubble's F656N Hα filter. Pattern speed is not matter speed; that is the whole correction. Central stars are sometimes misidentified, and faint ones in bright nebulae may have poor Gaia solutions (check for six-parameter solutions and RUWE). Gaia DR2 and DR3 have different parallax zero points.
+
+**Builds on.** B10 (white dwarfs: what the central stars become), B1 (HR diagram), L3 (proper motions of expanding debris), Q9 (nebular diagnostics), Q1 (image registration).
+
+## Q11. Light echoes: distances from the geometry of reflected light ★★☆
+
+**Science question.** In 2002 the star V838 Monocerotis flared to 600,000 times the Sun's luminosity for a few weeks. Its flash then lit up the dust around it, and Hubble watched the illuminated shell appear to expand at several times the speed of light for years: a light echo. Can we use Hubble's image series to map the dust in 3D and measure the star's distance from geometry alone, and do the same with the echo of a pulsating star, RS Puppis?
+
+**Background.** Light scattered by dust at distance z in front of the star (toward us) at projected radius ρ arrives later than the direct light by t, so the dust lit up at time t lies on a paraboloid: z = ρ²/(2ct) − ct/2. As t grows the paraboloid sweeps outward through the dust, so the echo seems to expand faster than light without anything moving. Dust at 90° scattering (z = 0, ρ = ct) polarizes the light most strongly, which pins the scale: Sparks et al. (2008) used Hubble's polarimetry to find V838 Mon at 6.1 ± 0.6 kpc. V838 Mon peaked in early February 2002 at V ≈ 6.7, M_V ≈ −9.8; it is now thought to be the merger of two stars (Tylenda & Soker 2006; ALMA: Kamiński et al. 2021), like V1309 Sco in M5. RS Pup is a 41.4-day Cepheid inside a dusty nebula: its pulsations ripple outward through the nebula, and matching the phase lag at each dust knot gives the distance: 1,992 ± 28 pc (Kervella et al. 2008) and 1,910 ± 80 pc with Hubble polarimetry (Kervella et al. 2014). Bond & Sparks (2009) argued that forward scattering puts the knots in front of the sky plane, which would invalidate the 2008 method.
+
+**Data.**
+- V838 Mon, Hubble ACS: 2002 April 30 and May 20 (GO 9587, a DD program with polarimetry, and 9588), September 2, October 28, December 17 (9694), 2004 February 8 (10089), October 2004 (10392), seven epochs in 2005–06 (10618), then 10913, 11217, 11713, 11968, 12297, 12599 to 2012. All public; a few GB.
+- RS Pup: Hubble GO 11715, eight polarimetric epochs, March–April 2010.
+- The outburst light curve of V838 Mon from AAVSO (searchable without an account; bulk downloads may need a free login).
+- Distances to compare: Afşar & Bond 2007 (V838 Mon's cluster, 6.2 ± 1.2 kpc); Ortiz-León et al. 2020's VLBA maser parallax (0.166 ± 0.060 mas; combined distance 5.9 ± 0.4 kpc); Gaia DR3 for RS Pup (0.581 mas after zero-point correction, 1.72 kpc). Gaia's V838 Mon parallax (−0.005 ± 0.062 mas) is useless.
+
+**Method + visualizations.**
+- The keeper: the V838 Mon echo as a movie over ten years, registered on Gaia stars, on one brightness scale.
+- Echo radius against time on each image: fit the paraboloid relation with the distance free (Bond et al. 2003's lower limit, then the full fit).
+- Polarization maps from the 2002 and 2005 polarimetry: find the ring of maximum polarization → ρ = ct → distance.
+- Tomography: invert each image at its delay to the dust's position along the line of sight → a 3D map of the dust around V838 Mon.
+- The echo as a convolution of the multi-peaked 2002 light curve with the dust geometry.
+- RS Pup: phase lags of dust knots from the 2010 epochs → distance, against Gaia DR3's 1.72 kpc (~2σ shorter than the echo distance).
+
+**Check against.** Sparks et al. 2008: 6.1 ± 0.6 kpc. Kervella et al. 2014: 1,910 ± 80 pc. Afşar & Bond 2007: 6.2 ± 1.2 kpc.
+
+**Watch out for.** The 2002 light curve had several peaks, which smears each echo ring. The polarization method assumes maximum polarization at 90° (± 5°), which dominates its error. MAST's filter field leaves out the polarizer for programs 10618 and 11715: read the FILTER1/FILTER2 headers. Dust is not a thin sheet: the paraboloid crosses a thick, clumpy cloud.
+
+**Builds on.** M5 (stellar mergers: V1309 Sco), B4 (Cepheids), L3 (light echoes of supernovae), H6 (interstellar dust), Q1 (image registration).
+
+## Q12. Eta Carinae: date the Great Eruption, time the binary ★★☆
+
+**Science question.** In the 1840s Eta Carinae, a star of ~100 M☉, briefly became the second-brightest star in the night sky and threw off more than 10 M☉ of gas that now forms the Homunculus, a dusty double bubble. Can we date the eruption by running the Homunculus's expansion backward in thirty years of Hubble images, compare it with the historical light curve, and time the 5.5-year orbit of the hidden companion star from its X-rays?
+
+**Background.** Eta Car brightened erratically from the 1820s, with brief spikes in 1838 and March 1843 and a true peak around December 1844–1845 at V ≈ −1.0 ± 0.3 (Smith & Frew 2011). It then faded behind its own dust. Proper motions of the Homunculus in Hubble images give ejection dates of 1847.4 ± 5 (Morse et al. 2001) and 1847.1 ± 0.8 (Smith 2017), later than the 1838 and 1843 spikes; ground-based work gave 1841.2 ± 0.8 (Currie et al. 1996). Combining proper motions with Doppler velocities gives the distance: 2,350 ± 50 pc (Smith 2006), matching the Carina cluster distances from Gaia (2.35–2.36 kpc). Fainter outer knots were ejected in earlier eruptions around 1250 and 1550 AD (Kiminki, Reiter & Smith 2016). Eta Car is a binary: every 5.54 years the companion dives through the primary's dense wind and the X-rays collapse for weeks to months, with a period of 2022.7 ± 0.3 d from He II 4686 (Teodoro et al. 2016) and 2023.7 ± 0.7 d from X-rays (Corcoran et al. 2017). The central star has brightened ~10× since the 1990s as a dusty clump in front of it dissolves (Martin et al. 2006; Damineli et al. 2019).
+
+**Data.**
+- Hubble WFPC2 F631N images from 1993 (pre-COSTAR) to 2009 (GO 6041, 6501, 8178, 9226, 9420/9973/9775, 11291/11500/11612); ACS/HRC 2002–07 (Treasury 9420, 9973, 10844, PI Davidson); WFC3 2018 and 2020 (15596, 15823). The 2026 epoch (GO 17419) is still exclusive. A few GB.
+- X-ray light curves: RXTE PCA (1996–2011) and Swift XRT from HEASARC; Corcoran's page shows plots only. NICER for the 2020 minimum.
+- Historical light curve: Smith & Frew 2011's Table 1 (short enough to transcribe), Frew 2004's full compilation.
+- Carina distances from Gaia: Shull et al. 2021 (2.35 ± 0.08 kpc), Göppl & Preibisch 2022 (2.36 ± 0.05 kpc). Eta Car itself has no Gaia parallax.
+
+**Method + visualizations.**
+- Register epochs on field stars; trace the Homunculus's edge and dust features; measure expansion by scaling one epoch onto another.
+- Ejection date: proper motion against distance from the star → the date when every feature was at the centre, with its spread.
+- The keeper: the Homunculus over thirty years as a blink, beside the 1820–1900 light curve with our ejection date marked on it.
+- The distance: proper motions with published Doppler velocities and the Homunculus's tilt → kpc, against Gaia's Carina distance.
+- X-rays: fold RXTE and Swift light curves on the period, measure the period from the timing of successive minima, and see how each minimum repeats.
+- The central star's brightening, measured on the Hubble images, against Damineli et al.'s prediction that the dust clears by ~2032 ± 4.
+
+**Check against.** Morse et al. 2001: 1847.4 ± 5; Smith 2017: 1847.1 ± 0.8. Smith 2006: 2,350 ± 50 pc. Teodoro et al. 2016: 2022.7 ± 0.3 d; Corcoran et al. 2017: 2023.7 ± 0.7 d. Kiminki et al. 2016: older eruptions ~1250 and ~1550.
+
+**Watch out for.** The 1993 pre-COSTAR images (before Hubble's optics were corrected) bias the ejection date early if used naively. The central star brightened ~10×, so measure the expansion by tracing the nebula, not by registering on the star. Keep the same filter across epochs. The Homunculus is a 3D bipolar shape seen at 41°, so proper motions alone mix speed and geometry.
+
+**Builds on.** B11 and B16 (massive stars and their winds), M1 and M4 (binaries), L2 (how massive stars end), Q11 (light echoes: Eta Car's eruption has its own), Q1.
+## Q13. Forty years of SN 1987A: the ring, the debris and a hidden neutron star ★★☆ (JWST extension ★★★)
+
+**Science question.** On 23 February 1987 a blue supergiant in the Large Magellanic Cloud exploded: the nearest supernova seen since 1604. Hubble has photographed it almost every year since 1994. Can we turn three decades of images into light curves of the blast wave hitting a ring of old gas, watch the debris expand, use the ring as a ruler for the distance to the LMC, and find JWST's evidence for the neutron star that should sit at the centre?
+
+**Background.** About 20,000 years before it exploded, the star shed a slow equatorial ring of gas. The supernova's ultraviolet flash lit the ring up, and because light reached its near side before its far side, the ring's narrow emission lines rose and fell over months in the IUE satellite's spectra. That delay and the ring's angular size in Hubble's images give a geometric distance: 51.2 ± 3.1 kpc (Panagia et al. 1991), refined to 51.4 ± 1.2 kpc (Panagia 1999), with a ring radius of 808 ± 17 mas. The blast wave reached the ring in the 1990s. The first "hotspot" appears in Hubble images from March 1995 (Lawrence et al. 2000), and by the early 2000s the ring was a necklace of them. The ring's optical brightness peaked around day 8,000 (2009) and has faded since, as the shock shreds the clumps (Fransson et al. 2015; Rosu et al. 2024). Since day ~9,500 new spots have appeared outside the ring, and the spots move outward at 680 ± 50 km/s (Larsson et al. 2019). The inner debris was powered by radioactivity at first; since about 2001 the ring's X-rays have heated it, and it brightened again (Larsson et al. 2011). Chandra's soft X-rays levelled off around 2013, declined by ~4.5% a year in 2016–2020 and have held roughly steady since (Frank et al. 2016; Ravi et al. 2024). The neutrinos of 1987 (C7) say a neutron star was born, but it has never been seen directly. In 2022 JWST found narrow argon and sulphur lines at the centre that need a source of ionizing radiation there: a cooling neutron star or a pulsar wind nebula (Fransson et al. 2024). The lines are blueshifted by ~260 km/s, and a second JWST epoch implies a kick of 510 ± 55 km/s (Larsson et al. 2025).
+
+**Data.**
+- Hubble: yearly monitoring programs since 1994 (SAINTS, PI Kirshner: GO 5753 … 14333; continued under Fransson, GO 14753–15928, and Larsson, GO 16265–17996). WFPC2 in 1994–2009 (plus ACS/HRC in 2003–06), WFC3/UVIS since 2009; the yearly filter pair is F438W + F625W, with full filter sets in 2009 and 2022. A few GB of calibrated images. The August 2026 epoch (GO 17996) stays exclusive until about February 2027.
+- IUE: ~880 ultraviolet spectra from February 1987 to 1994 in MAST, <100 MB: the ring-line light curves for the distance.
+- Chandra ACIS: about two observations a year since 1999 (Chandra Data Archive), tens of MB of event files each.
+- JWST: GTO 1232 (NIRSpec IFU + MIRI MRS, 16 July 2022; Fransson et al. 2024, Larsson et al. 2023), and a second epoch from NIRSpec GO 3131 (February 2024) and MIRI GTO 2763 (Larsson et al. 2025). All public.
+
+**Method + visualizations.**
+- The keeper: thirty years of the ring as an aligned movie, every frame on one flux scale, with a light curve of the ring running alongside.
+- Photometry of the ring, of individual hotspots and of the ejecta on every epoch: the ring's rise, peak and fade; spots switching on outside it; the ring's expansion speed.
+- The ejecta: size against time → expansion speed; brightness against time, compared with radioactive ⁴⁴Ti decay (L1) and with the X-ray heating.
+- The distance: fit the IUE line light curves with a tilted-ring light-travel model, combine with the ring's size measured on our own early Hubble images → distance, compared with the eclipsing-binary LMC distance of 49.59 ± 0.09 (stat) ± 0.54 (sys) kpc (Pietrzyński et al. 2019) and with B4's Cepheids.
+- Chandra's soft X-ray light curve over the optical ring light curve: the same shock in two bands.
+- JWST: line maps of [Ar II] 6.985 µm and [Ar VI] 4.529 µm from the IFU cubes → the compact central source, its blueshift, and the kick it implies.
+
+**Check against.** Panagia 1999: 51.4 ± 1.2 kpc. Fransson et al. 2015 and Rosu et al. 2024: ring peak at day ~8,000–8,200. Larsson et al. 2019: 680 ± 50 km/s. Fransson et al. 2024: central [Ar II] and [Ar VI], blueshifted ~260 km/s. Larsson et al. 2025: kick 510 ± 55 km/s.
+
+**Watch out for.** The ring distance depends on method: Gould (1995) got less than 47 kpc from the same light curves. The choice of lines and of ring radius drives the answer; the ring grows with time, so a radius measured on later images (Plait et al. 1995 averaged 858 ± 11 mas over 1990–93) must be extrapolated back. SN 1987A lies ~0.6 kpc in front of the LMC's centre (Panagia 1999: 51.4 vs 52.0 kpc), so compare like with like. Later Chandra epochs suffer pile-up, and the ACIS contamination model changed: a 2013 recalibration reversed an earlier claim that the soft X-rays had flattened. WFPC2 and WFC3 filters differ, so cross-calibrate across the 2009 switch.
+
+**Builds on.** C7 (the neutrinos), L1 (what powers the light), L3 (expanding debris), C8 (neutron stars), B4 (the LMC distance), Q1 (image handling).
+
+*Checked when built (December 2026): JWST came back in autumn 2025 (program 7806, NIRSpec and MIRI, public). Hubble's pictures of 2026 open on 28 February and 11 March 2027. WFPC2 and WFC3 never observed the ring in the same season, so stars and a smooth light curve have to join them. X-ray fluxes come from Chandra's gratings, which avoid most of the pile-up.*
+
+## Q14. Andromeda star by star ★★☆
+
+**Science question.** Hubble has measured more than 200 million individual stars in the disc of the Andromeda Galaxy. Can we read the galaxy's history from them: where and when it formed stars, how far away it is, and how its young stars line up with its gas and dust?
+
+**Background.** In a colour–magnitude diagram (CMD) each stellar population leaves a fingerprint: the upper main sequence for young stars, the red clump and red giant branch for old ones. Fitting a CMD with isochrones (B6, B8) gives a star-formation history (SFH). PHAT (the Panchromatic Hubble Andromeda Treasury; Dalcanton et al. 2012) imaged about a third of M31's star-forming disc in 23 "bricks" and six filters from the ultraviolet to the near-infrared (F275W, F336W, F475W, F814W, F110W, F160W). Its final catalogue holds 138 million stars (Williams et al. 2023). PHAST (Chen et al. 2025) added ~91 million stars to the south in four filters (no infrared); together they cover about two thirds of the disc. Lewis et al. (2015) fitted SFHs to ~9,000 regions of ~100 pc: the 10-kpc star-forming ring is at least 400 Myr old. Most of the disc's stars formed more than 8 Gyr ago, with a later burst about 2 Gyr ago (Williams et al. 2015, 2017). The tip of the red giant branch (TRGB), where old stars ignite helium in their cores, has a nearly fixed brightness in the I band (M_I ≈ −4.05), so it is a standard candle: the one Freedman's group uses for H0 (Q15).
+
+**Data.**
+- PHAT: MAST High Level Science Product `phat` (`archive.stsci.edu/hlsp/phat`), per-brick catalogues (`_gst.fits`, ~1 GB each). Skip the 99 GB merged v3 catalogue; the PHAT XXI tables are on Zenodo (record 8147574, 7.1 GB).
+- PHAST: MAST HLSP `phast`, 13 bricks of 0.4–1.2 GB.
+- Comparison maps: Draine et al. 2014's Herschel/Spitzer dust maps, with Braun et al. 2009's HI and Nieten et al. 2006's CO regridded to match, at `astro.princeton.edu/~draine/m31dust` (a few MB each).
+- Isochrones: MIST or PARSEC, as in B6 and B8.
+- ~5–15 GB for a handful of bricks.
+
+**Method + visualizations.**
+- The keeper: a map of M31's disc drawn from star counts alone, young main-sequence stars in blue and red giants in red; the ring and spiral arms appear without a single image.
+- Hess diagrams (density-coded CMDs) brick by brick, from the crowded bulge to the outer disc.
+- Our own SFH fits for a handful of regions (isochrones, a simple Poisson likelihood), compared with Lewis et al.'s.
+- An age map: where stars of 10, 100 and 500 Myr live; the ring's age.
+- A TRGB distance from the outer bricks: edge detection (a Sobel filter) on the colour-corrected F814W luminosity function → distance modulus, compared with Cepheids and RR Lyrae.
+- Young stars against dust, HI and CO: the star-formation law inside one galaxy at 100-pc scales; dust from the spread of red-giant colours.
+
+**Check against.** Lewis et al. 2015's SFH maps; Williams et al. 2017. M31's distance: 761 ± 11 kpc from Cepheids (Li et al. 2021), 785 ± 25 kpc (McConnachie et al. 2005) and 779 (+19/−18) kpc (Conn et al. 2012) from the TRGB, μ = 24.45 ± 0.06 from RR Lyrae (Savino et al. 2022).
+
+**Watch out for.** Use the `gst` ("good star") catalogues, not `st`. Crowding limits depth in the bulge and inner disc, so completeness changes from brick to brick; PHAT's artificial-star tests measure it. Published distances differ by ~0.05 mag (761 against 776–785 kpc): pick one and say which. A TRGB in a disc is contaminated by AGB stars, dust and metallicity, so use outer bricks and a colour-corrected tip. Draine's gas maps are in unusual units; read the headers. PHAST has no infrared filters.
+
+**Builds on.** B1, B6, B8 (CMDs and isochrones), B4 (Cepheid distances), J3 (star formation), J7 (Andromeda's approach), Q15 (the TRGB in the H0 debate).
+
+## Q15. Cepheids in another galaxy, from Hubble's own images ★★★
+
+**Science question.** The SH0ES team's H0 ≈ 73 km/s/Mpc rests on Cepheids that Hubble measured in galaxies tied to geometric distances. One anchor, NGC 4258, has its distance from water masers orbiting its black hole (I14). Can we find Cepheids ourselves in Hubble's time series of NGC 4258, calibrate the Leavitt law with the maser distance, carry it to the LMC (B4), and check with JWST whether crowded Hubble photometry is biased?
+
+**Background.** At 7.6 Mpc a Cepheid is a faint point of light among many. Macri et al. (2006) imaged two fields in NGC 4258 with ACS on 12 epochs (5 December 2003 – 19 January 2004) in F435W, F555W and F814W, and found 281 Cepheids: the distance modulus relative to the LMC is 10.88 ± 0.04 (random) ± 0.05 (systematic) mag. The masers give 7.576 ± 0.082 (stat) ± 0.076 (sys) Mpc (Reid, Pesce & Riess 2019), μ = 29.397. SH0ES now uses 443 NGC 4258 Cepheids with WFC3 near-infrared photometry (Riess et al. 2022; 669 in Yuan et al. 2022). The worry has been crowding: in Hubble's ~0.1″ resolution, and more so in the near-infrared, a Cepheid's light blends with its neighbours'. JWST's sharper NIRCam images cut the scatter of the period–luminosity relation from 0.45 to 0.17 mag and agree with Hubble's distances to 0.02 ± 0.04 mag (Riess et al. 2023), and to −0.01 ± 0.03 mag with five supernova hosts added (Riess et al. 2024). The CCHP team's JWST tip-of-the-red-giant-branch and J-region AGB distances give H0 = 70.4 ± 1.2 (stat) ± 1.3 (sys) ± 0.7 (Freedman et al. 2025), so the argument has moved from crowding to the supernova calibration samples.
+
+**Data.**
+- Hubble GO-9810 (PI Greenhill): Macri et al.'s two ACS/WFC fields, 12 epochs, three filters. ACS calibrated exposures (`flc`) are ~170 MB each, so ~10–25 GB.
+- Later Hubble programs: GO-11570, 15640, 16198 (PI Riess; WFC3 F555W/F814W/F160W; Yuan et al. 2022), and GO-17743 (2024–25).
+- JWST GO 1685 (PI Riess): NIRCam F090W, F150W and F277W of NGC 4258 and five supernova hosts; public since 2024.
+- Published Cepheid lists (Macri et al. 2006; Yuan et al. 2022; Riess et al. 2022) to compare star by star; B4's OGLE LMC Cepheids.
+- A historic alternative: the Hubble Key Project's WFPC2 time series of M100 (GO-5397, 1994), which gave 17.1 ± 1.8 Mpc (Freedman et al. 1994).
+
+**Method + visualizations.**
+- Register the epochs on each other (few Gaia stars lie in the field), then PSF photometry on every epoch with STScI's empirical PSFs (`photutils`; DOLPHOT is the standard cross-check).
+- Variable-star search: a variability index (Welch–Stetson), periodograms, Cepheid template fits → periods and mean magnitudes.
+- The keeper: a gallery of Cepheids blinking in the galaxy beside their light curves, and the period–luminosity relation in F555W, F814W and the reddening-free Wesenheit magnitude.
+- Anchor with the masers → absolute P–L zero point → LMC distance, compared with B4 and with the eclipsing binaries' 18.477.
+- Crowding test: the same Cepheids in JWST F150W and Hubble F160W, star by star; artificial stars injected into our own images.
+
+**Check against.** Macri et al. 2006: 281 Cepheids, Δμ = 10.88 ± 0.04 ± 0.05. Reid et al. 2019: 7.576 Mpc. Riess et al. 2023: HST − JWST = 0.02 ± 0.04 mag. Pietrzyński et al. 2019: LMC μ = 18.477.
+
+**Watch out for.** Crowding and blending need artificial-star corrections. The inner field is more metal-rich than the outer one (the basis of Macri et al.'s metallicity term). ACS F555W/F814W are not Johnson V/I. Short-period Cepheids near the detection limit are lost, and a period cut that ignores this biases the P–L intercept. The maser distance itself has been questioned: van der Boom & Kushnir (2026) get 7.54 ± 0.17 Mpc.
+
+**Builds on.** B4 (the Leavitt law), I14 (the maser distance), D1 and D6 (H0), Q1 (image handling), Q14 (the TRGB).
+
+## Q16. How spiral galaxies turn gas into stars (PHANGS) ★★★
+
+**Science question.** A spiral galaxy turns its cold gas into stars in clouds that live only a few tens of millions of years. PHANGS has mapped the same nearby galaxies in molecular gas (ALMA), ionized gas (MUSE), star clusters (Hubble) and warm dust (JWST), all at ~100 pc. Can we line the layers up and time the life cycle: clouds form, collapse, make stars and are blown apart?
+
+**Background.** Averaged over kiloparsecs, star formation follows molecular gas: the gas would be used up in ~2 Gyr at the present rate (Leroy et al. 2013: 2.2 Gyr, 0.3 dex scatter; Sun et al. 2023: median 2.0 (+1.7/−1.0) Gyr across 80 galaxies). At ~100 pc the relation breaks down: a patch of galaxy shows a gas cloud or a young cluster, rarely both. How often they are offset measures how long each phase lasts (the "tuning fork"; Kruijssen & Longmore 2014): clouds live 10–30 Myr (Chevance et al. 2020), and stars disperse their parent cloud within 1–5 Myr of emerging (Kim et al. 2022). PHANGS observed 90 galaxies with ALMA in CO(2–1) at ~1.3″ (≤150 pc; Leroy et al. 2021), 19 with MUSE (Emsellem et al. 2022), 38 with Hubble from the ultraviolet to the I band with star-cluster catalogues (Lee et al. 2022), and 19 with JWST NIRCam and MIRI (Lee et al. 2023), plus 55 more in JWST Cycle 2 (GO 3707). JWST's 7.7 and 11.3 µm bands trace PAH molecules in dust warmed by young stars and show the galaxies as webs of bubbles and filaments.
+
+**Data.**
+- ALMA CO: PHANGS releases on the CANFAR vault, `ws-cadc.canfar.net/vault/files/phangs/RELEASES/PHANGS-ALMA/by_galaxy/` (NGC 628: moment-0 map 10 MB, cube 1.0 GB).
+- MUSE: the ESO archive's Phase 3 collection "PHANGS" (DR1.0 2021; nebular catalogue DR1.1 2025, 31,399 regions). Use the maps: cubes are 45–68 GB each.
+- Hubble and JWST: the MAST High Level Science Product `phangs`, with sub-collections `phangs-hst` (GO 15654, ~3 GB per galaxy), `phangs-cat` (cluster catalogues) and `phangs-jwst` (GO 2107, release v1p1, Williams et al. 2024; 1.5–1.6 GB per galaxy).
+- Two galaxies, such as the face-on spiral NGC 628 and the barred NGC 1365, take ~15 GB without the MUSE cubes.
+
+**Method + visualizations.**
+- The keeper: one galaxy in four layers (CO gas, Hα, star clusters, PAH dust) on one pixel grid, with a slider between them.
+- The resolved Kennicutt–Schmidt relation and depletion times, and how the scatter grows as the averaging scale shrinks from kpc to 100 pc (the tuning fork).
+- Our own cloud lifetime and feedback time for one galaxy with Kruijssen et al.'s (2018) statistical method.
+- Clusters by age against spiral arms: do young clusters sit downstream of the gas, as a density wave predicts?
+- Bubbles in JWST's 7.7 µm maps, measured and compared with the ages of the clusters inside them.
+- Gas flowing in along NGC 1365's bar.
+
+**Check against.** Sun et al. 2023: depletion time 2.0 (+1.7/−1.0) Gyr. Chevance et al. 2020: cloud lifetimes 10–30 Myr. Kim et al. 2022: feedback 1–5 Myr. For arms, Shabani et al. 2018 (LEGUS, not PHANGS) found a cluster age gradient in NGC 1566 but not in M51 or NGC 628.
+
+**Watch out for.** The CO-to-H₂ conversion factor moves every gas mass by 0.1–0.2 dex and depends on metallicity. Compare maps at matched resolution: PHANGS supplies fixed-parsec products. Variances in the MUSE convolved ("copt") cubes are unreliable after rebinning. F335M's PAH emission needs the starlight removed with F300M and F360M. MAST's landing pages for `hlsp/phangs-hst` and `hlsp/phangs-jwst` return 404; start from `hlsp/phangs`.
+
+**Builds on.** J3 (star formation through cosmic time), J1 (galaxy rotation), Q9 (emission-line diagnostics), Q1 (image handling).
+## Q17. M87's jet in motion: faster-than-light knots in 30 years of Hubble images ★★★
+
+**Science question.** M87's jet, launched by the black hole that the Event Horizon Telescope imaged (I5), runs 1.5 kpc across the galaxy as a string of bright knots. In Hubble's images some knots move across the sky at several times the speed of light. Can we measure the motions ourselves over three decades of images, and follow the 2005 outburst of knot HST-1 across X-rays, ultraviolet and TeV gamma rays?
+
+**Background.** Apparent superluminal motion is a light-travel-time effect (I16): a blob moving near light speed close to our line of sight almost catches up with its own light. At M87's 16.7 Mpc (Blakeslee et al. 2009), 1 mas/yr across the sky is 0.264c. Biretta, Sparks & Macchetto (1999) followed the jet in five years of Hubble FOC images and found ten superluminal features, eight of them at 4–6c, with HST-1, 0.8″ from the core, shedding components at ~6c; the innermost arcsecond moves at only 0.6–0.8c. Meyer et al. (2013) tied 13 years of F814W images to 1,378 globular clusters and found speeds up to 4.5c in the inner 6″, superluminal motion out to knot C and sideways motion of ~0.6c. In X-rays, Chandra measures HST-1 at 6.3 ± 0.4c (Snios et al. 2019). In 2005 HST-1 flared: up more than 50× in X-rays (Harris et al. 2006) and 90× in the near-ultraviolet, peaking on 9 May 2005 (Madrid 2009), while H.E.S.S. saw day-scale TeV variability (Aharonian et al. 2006). A 2026 Hubble analysis finds HST-1 moving at only 1.04 ± 0.04c in 2002–05 and ~2.1c after (Thimmappa et al. 2026), so which sub-component you follow matters.
+
+**Data.**
+- Hubble programs, from the MAST archive: FOC/WFPC2 1994–99 (GO 5477, 5941, 6775, 7274); STIS and WFPC2 1999–2002 (8048, 8140, 8780, 9461); the ACS/HRC monitoring of HST-1, 2002–07 (9705, PI Perlman; 9829, 10133, 10617, 10910, PI Biretta); WFPC2 2007–08 (11216); STIS ultraviolet 2010s (12293 … 15358); WFC3/UVIS 2016–26 (14256, 14618, 16894, 17592, 17902, 18187); ACS/WFC 2006, 2016 and 2026 (10543, 13731, 17919). ACS/WFC and WFC3 files are ~170 MB each, HRC and WFPC2 ~10 MB: one filter over 5–6 epochs is ~2–5 GB.
+- The MAST HLSP `m87-hst-uv` (Tamhane et al. 2025): deep galaxy-subtracted mosaics and a point-source catalogue, a ready reference frame of globular clusters.
+- Chandra HRC and ACIS observations of M87 (Chandra Data Archive) for the X-ray light curve of HST-1.
+- JWST GO 3055 (June 2024; Röder et al. 2025): near-infrared images that show the counter-jet.
+
+**Method + visualizations.**
+- Register every epoch on M87's globular clusters (Gaia has too few stars here), after subtracting a smooth model of the galaxy.
+- Knot positions by cross-correlating jet profiles epoch to epoch → proper motions → apparent speeds; a speed map along the jet.
+- The keeper: thirty years of the jet as a movie with the knots labelled and their speeds overlaid.
+- HST-1's 2005 flare: ultraviolet light curve from the HRC images against Chandra's X-ray light curve and the published TeV flares.
+- From apparent speed to true speed and angle: the β_app–θ relation (I16) for each knot, and the limit it puts on the jet's angle to our line of sight.
+
+**Check against.** Biretta et al. 1999: 4–6c features, HST-1 ~6c. Meyer et al. 2013: up to 4.5c (D-Middle 4.27 ± 0.30c). Snios et al. 2019: HST-1 6.3 ± 0.4c, knot D 2.4 ± 0.6c in X-rays. Thimmappa et al. 2026: HST-1 1.04c (2002–05) and ~2.1c (2005–22) in Hubble images.
+
+**Watch out for.** HST-1's speed depends on which sub-component is tracked and on blending (~6c against 1–2c). Knot positions shift with wavelength, so measure in one filter. ACS/HRC failed in January 2007, leaving 2009–15 to STIS's ultraviolet camera. Speeds scale with the distance adopted (16.3–16.8 Mpc in the literature). The link between HST-1 and the TeV flares is disputed: the 2008 and 2010 TeV flares were traced to the core.
+
+**Builds on.** I16 (superluminal motion in radio), I5 (M87's black hole), Q1 (image registration), L3 (proper motions of filaments).
+
+## Q18. Galaxies grow up: sizes, shapes and bars from Hubble to JWST ★★★
+
+**Science question.** Galaxies ten billion years ago were smaller and clumpier than today's. When did discs settle, when did bars (the stellar bars that feed gas to the centre) appear, and how fast did galaxies grow? Can we measure shapes and sizes ourselves from Hubble's CANDELS and JWST's deep images, for thousands of galaxies with known redshifts?
+
+**Background.** A galaxy's light profile is usually fitted with a Sérsic law, `I(r) ∝ exp(−b_n [(r/R_e)^(1/n) − 1])`, where R_e is the radius containing half the light and n measures how centrally concentrated it is (n ≈ 1 for discs, ≈ 4 for ellipticals). Van der Wel et al. (2014) fitted 3D-HST and CANDELS galaxies to z = 3: at fixed mass, sizes grow as (1+z)^−0.75 for star-forming galaxies and (1+z)^−1.48 for quiescent ones. JWST sees farther: in COSMOS-Web star-forming galaxies follow (1+z)^−1.21 ± 0.05 from z = 2 to 10 (Yang et al. 2025), and discs dominate the population up to z ~ 6 (Ferreira et al. 2022, 2023). Bars were thought to be rare before z ~ 1, but JWST finds them at z ~ 1–3 (Guo et al. 2023: six spectroscopic bars up to z = 2.31; Costantin et al. 2023: a barred spiral at z ≈ 3). Bar fractions are at least ~18% at 1 ≤ z ≤ 2 and ~14% at 2 < z ≤ 3 (Le Conte et al. 2024; 8% there in their larger 2025 sample), and Galaxy Zoo volunteers' corrected fraction falls from 25% at z = 0.5–1 to 3% at z = 3–4 (Géron et al. 2025).
+
+**Data.**
+- CANDELS mosaics: MAST HLSP `candels`. 3D-HST photometric catalogues, redshifts and masses (v4.1.5): the old Yale site now redirects to `archive.stsci.edu/prepds/3d-hst` (140–190 MB per field, master catalogue 96 MB).
+- Van der Wel et al. 2012's GALFIT catalogue: the MPIA page is gone; VizieR `J/ApJS/203/24`, or all fields with 3D-HST IDs at `users.ugent.be/~avdrwel/data/allfields.tar`.
+- JWST: CEERS (MAST HLSP `ceers`; a single mosaic is 1.36 GB, so work from cutouts, or take the DAWN JWST Archive's v7.4 mosaics of the whole field, 0.8–0.9 GB per filter, with a catalogue whose photometric redshifts are better than CEERS DR1's: 6% against 11% far off); JADES (as in J8); COSMOS2025 mosaics and catalogue with Sérsic fits (Shuntov et al. 2025, `cosmos2025.iap.fr`); McGrath et al. 2026's public CEERS GALFIT catalogue of 53,885 galaxies (`github.com/ejmcgrath/ceers-galfit`); Géron et al. 2025's bar fractions (`github.com/tobiasgeron/gz_ceers_bar_fractions`).
+- Tools: `statmorph` (Rodriguez-Gomez et al. 2019) for non-parametric shapes, `pysersic` (Pasha & Miller 2023) for Sérsic fits; PSFs from the surveys or STPSF. (The finished project fits with its own code and takes the PSFs from stars in the images.)
+- ~6 GB for the CEERS field alone, plus 11 GB unpacked.
+
+**Method + visualizations.**
+- Our own Sérsic fits for a few thousand galaxies, compared object by object with van der Wel et al. and McGrath et al.
+- The keeper: a "family tree" mosaic, galaxies of the Milky Way's progenitor mass (abundance-matched) at z = 0.5, 1, 2, 3, 5, from Hubble and JWST images in the same rest-frame band.
+- The size–mass relation in redshift slices → growth exponents for star-forming and quiescent galaxies.
+- Concentration, asymmetry and Gini–M20 (statmorph) against redshift: when do galaxies become smooth?
+- Bars: ellipse fits (the bar shows as a plateau in ellipticity with a constant position angle) → bar fraction against redshift, compared with Galaxy Zoo's.
+- The same galaxies in CANDELS and JWST: what Hubble's resolution and red limit missed.
+
+**Check against.** Van der Wel et al. 2014: (1+z)^−0.75 and (1+z)^−1.48. Yang et al. 2025: (1+z)^−1.21 ± 0.05. Le Conte et al. 2024 and Géron et al. 2025 bar fractions.
+
+**Watch out for.** Measure sizes at a fixed rest-frame wavelength: a galaxy looks smaller and smoother in redder light. Van der Wel et al. quote semi-major-axis R_e, not circularized radii. Bars shorter than ~3 kpc are unresolved at z > 1, so bar fractions are lower limits. Surface brightness dims as (1+z)⁴ (D7), so faint outer discs vanish at high redshift. Photometric redshifts and stellar masses carry their own errors, and the masses matter most: another mass code moves the growth exponent by up to 0.24, three times its error bar. Blur and dimming alone make distant galaxies look smooth and unbarred, so compare them with nearer galaxies moved out by computer.
+
+**Builds on.** J2 (Galaxy Zoo morphology), J8 (JWST deep fields), J9 (the Ultra Deep Field), J3 (galaxy growth), D7 (surface-brightness dimming), Q1.
+
+## Q19. Supernova Refsdal: a supernova seen five times, and a reappearance predicted in advance ★★★
+
+**Science question.** In November 2014 Hubble caught a supernova appearing four times around a galaxy in the cluster MACS J1149.5+2223: an Einstein cross made by gravitational lensing. Lens models predicted a fifth image would appear about a year later elsewhere in the cluster, and it did. Can we find the images ourselves by difference imaging, measure their light curves, and turn the delay into the expansion rate H0?
+
+**Background.** Light from a lensed source travels different paths, and the travel times differ by days to years (D9). The delay scales as 1/H0 for a given mass model, so a measured delay with a good model gives H0 without a distance ladder (the idea Refsdal proposed in 1964, with supernovae in mind). SN Refsdal (Kelly et al. 2015) exploded in a spiral galaxy at z = 1.49 behind the cluster (lens galaxy z = 0.54). Teams published blind predictions for the fifth image, SX (Treu et al. 2016), and it was seen on 11 December 2015 (Kelly et al. 2016). Its delay behind image S1 is 376.0 (+5.6/−5.5) days (Kelly et al. 2023a), giving H0 = 64.8 (+4.4/−4.3) km/s/Mpc with all lens models weighted, or 66.6 (+4.1/−3.3) with the two best (Kelly et al. 2023b); Grillo et al. (2024) get 65.1 (+3.5/−3.4). JWST has since found more: SN H0pe gives 75.7 (+8.1/−5.5) (Pascale et al. 2025), and the supernovae Encore and Requiem in MACS J0138 together give 69.2 (+9.6/−8.0) (Bazzanini et al. 2026), with their next images expected around 2030.
+
+**Data.**
+- Hubble imaging of MACS J1149: CLASH (GO 12068) for templates before the explosion, GLASS (GO 13459, the discovery), the Hubble Frontier Fields (GO 13504; HLSP `frontier`), and the Refsdal follow-up (GO 13790, 14041, 14199, 14208, 14528), with late templates (14872, 14922).
+- The Frontier Fields lens models for MACS J1149 on MAST (CATS, Diego, GLAFIC, Keeton, Sharon, Williams, Zitrin).
+- Published photometry for comparison: Rodney et al. 2016 (Table 4, S1–S4) and Kelly et al. 2023a (all five images).
+- SN H0pe: JWST programs 1176, DDT 4446 and 4744.
+- A few GB for the Refsdal field.
+
+**Method + visualizations.**
+- Difference imaging: align each epoch to the template and subtract → the four images of the Einstein cross and, a year later, SX.
+- PSF photometry on the differences → five light curves; fit them with one shared light-curve shape (a spline or SN 1987A-like template) shifted in time and scaled in brightness → delays and magnification ratios.
+- The keeper: the cluster with the five images blinking on in the order the lens predicts, and a map of the lens's arrival-time surface showing why.
+- H0 from each public lens model: predicted delay × (H0_model / H0) against our measured delay → an H0 per model and the spread between models.
+- The lensed-supernova H0s (Refsdal, H0pe, Encore/Requiem) beside D9's quasars and D1's ladder.
+
+**Check against.** Kelly et al. 2023: 376.0 (+5.6/−5.5) days and H0 = 64.8 (+4.4/−4.3) or 66.6 (+4.1/−3.3). Grillo et al. 2024: 65.1 (+3.5/−3.4). Pascale et al. 2025: 75.7 (+8.1/−5.5).
+
+**Watch out for.** The Frontier Fields model maps are normalized to D_ds/D_s = 1 and must be rescaled to each source redshift; not every model supplies the lensing potential needed for delays. SX is faint on top of cluster light, so difference imaging is essential. The choice of lens model dominates H0; that is why the blind test mattered. SN H0pe's earlier 75.4 is the preprint value; the published one is 75.7.
+
+**Builds on.** D9 (time delays of lensed quasars), J5 (Einstein rings), D1 and D6 (H0), Q1 (image alignment).
+
+## Q20. Taste an exoplanet's air: WASP-39 b with JWST ★★★
+
+**Science question.** When a planet crosses its star, a thin ring of its atmosphere filters the starlight. Molecules absorb at their own wavelengths, so the planet looks slightly bigger there. JWST's first exoplanet program watched WASP-39 b, a hot Saturn, with four instrument modes. Can we go from JWST's time-series data to the planet's spectrum, find the carbon dioxide and sulphur dioxide, and compare the planet's morning and evening sides?
+
+**Background.** WASP-39 b orbits its star every 4.055 days; it has 0.28 Jupiter masses and 1.27 Jupiter radii, and its equilibrium temperature is ~1,120–1,170 K. Its low density gives it a puffy atmosphere: a scale height of ~1,000 km makes features of a few hundred parts per million in transit depth. The JWST Transiting Exoplanet Community Early Release Science program (ERS 1366) observed four transits in July 2022. The first result was carbon dioxide at 4.3 µm at 26σ (JWST Transiting Exoplanet Community ERS Team 2023), the first clear CO₂ in an exoplanet. Sulphur dioxide at 4.05 µm followed (Rustamkulov et al. 2023; Alderson et al. 2023): it can only come from photochemistry, starlight breaking molecules apart (Tsai et al. 2023), the first photochemistry seen on an exoplanet. MIRI added SO₂ at 7.7 and 8.5 µm (Powell et al. 2024). The planet's evening limb is 177 (+65/−57) K hotter than its morning limb (Espinoza et al. 2024).
+
+**Data.**
+- JWST ERS 1366, all public within days: NIRSpec PRISM (10 July 2022), NIRCam F322W2 (22–23 July), NIRISS SOSS (26–27 July), NIRSpec G395H (30–31 July). Search MAST by program number: its PI field oddly reads "Meech". Per visit: PRISM uncal 3.5 GB, rateints 7.1 GB, x1dints 2.6 GB; G395H uncal 8.5 GB.
+- MIRI LRS: GO 2783 (14 February 2023). Newer: GO 5634 (G395H, 2025) and GO 8017 (G140H, G235H, 2025–26).
+- The published spectra to compare: the ERS papers (Nature 614, 649–670) and Carter et al. 2024's joint spectrum.
+- Tools: the `jwst` pipeline, `Eureka!` (Bell et al. 2022) or `exoTEDRF`, `batman` for transit models.
+
+**Method + visualizations.**
+- From `rateints` (or `uncal` with our own ramp fitting) to 1D spectra for every integration: background and 1/f-noise removal, trace extraction.
+- The white light curve: a transit fit (`batman`) with limb darkening and a systematics model → depth, timing, a check on the orbit.
+- Spectroscopic light curves in wavelength bins → the transmission spectrum, depth against wavelength.
+- The keeper: the transmission spectrum from 0.6 to 5 µm with the CO₂ and SO₂ bands marked, and a "waterfall" of light curves in each bin.
+- A simple isothermal atmosphere (scale height, absorption cross-sections) to show which molecules and roughly how much.
+- Morning against evening: fit the two limbs separately (the `catwoman` model of an asymmetric planet) → the temperature difference.
+
+**Check against.** ERS Team 2023: CO₂ at 26σ. Tsai et al. 2023: SO₂ at 2.7σ in PRISM and 4.5σ in G395H. Espinoza et al. 2024: evening 177 (+65/−57) K hotter. Carter et al. 2024's joint spectrum.
+
+**Watch out for.** PRISM partly saturates between ~0.7 and 2.3 µm for this bright star. The four modes need relative depth offsets before they are combined. Expect 1/f detector noise and, in SOSS, contamination from field stars' traces. The first integrations of each visit show a detector settling ramp.
+
+**Builds on.** A1 (transits), A2 (the planet population), B7 (spectroscopy), B13 (atmospheres from spectra), Q1 (JWST data levels).
+
+---
+
+# R. Replicating published research
+
+**The full section is in its own file: [replications/README.md](replications/README.md).** It has 55 projects, R1–R55, a map of all the papers, and a reserve list of 11 more.
+
+Other sections start from a question about the sky. This one starts from a published paper. We get the public data behind one claim, repeat the analysis on one computer, compare our numbers with the printed ones, and work out why they agree or differ. Each entry gives the claim, who disputes it, the data with addresses and sizes, the steps, and the numbers to hit.
+
+- [Black holes](replications/README.md#g1) (R1–R7): ringing and echoes after mergers, a periodic quasar, X-ray tones, a hidden black hole in the Large Magellanic Cloud.
+- [Neutron stars](replications/README.md#g2) (R8–R14): birth kicks, the Crab's braking, pulsars found in raw photons, the heaviest neutron stars, a repeating radio burst.
+- [How galaxies rotate](replications/README.md#g3) (R15–R20): a galaxy said to lack dark matter, one acceleration scale for all, satellite planes, bars.
+- [Galaxy shapes and the cosmic web](replications/README.md#g4) (R21–R27): true 3D shapes, spin directions, giant structures, little red dots.
+- [Stars and binaries](replications/README.md#g5) (R28–R34): planets around double stars, a decaying orbit, massive pairs, Betelgeuse, Tabby's star, the Pleiades distance.
+- [Supernovae and the expansion](replications/README.md#g6) (R35–R40): from Hubble's 1929 table to the 1998 discovery, the Hubble tension and today's dispute about stellar ages.
+- [Cosmology](replications/README.md#g7) (R41–R46), [the Milky Way](replications/README.md#g8) (R47–R49) and [planets](replications/README.md#g9) (R50–R55).
+
+[Where to start](replications/README.md#start) suggests an order, and finished replications are listed under [Status](replications/README.md#status) there.
+
+---
+
 ## Output formats
 
 Every project produces at least one **publication-quality static figure** (matplotlib, saved as PNG + SVG into `figures/`). Where interactivity earns its keep (B2's 3D star map, E2's orbits, zoomable light curves), we add a **self-contained interactive HTML** file (plotly) — openable in any browser, shareable as-is. Interactive pages must embed their (downsampled) data inline; keep embedded data well under ~5 MB for smooth loading.
@@ -3220,9 +3848,9 @@ Every project produces at least one **publication-quality static figure** (matpl
 | B4 Cepheids / Leavitt law | **done** — [47-cepheids/](47-cepheids/). All 9,667 OGLE-IV Magellanic Cepheids, periods and intensity means measured blind from the raw light curves (OGLE's period recovered for 99.9%, means to 0.0004 mag). LMC Wesenheit law −3.316 log P + 15.890, scatter 0.078 mag (0.207 in V); all twelve OGLE fits (Soszyński et al. 2015) reproduced. Leavitt's 1912 table transcribed from the scan: her slope −2.03 ± 0.10 (Breuval et al. 2025: same); all 25 stars found in OGLE, three of her periods aliases of one cycle per year or per lunar month. LMC tilted disk i = 25.8° ± 1.0°, line of nodes 148° ± 2°, north-east nearer; SMC 3.2 kpc deep, SMC − LMC 0.537 ± 0.006 mag. Zero point from 630 Milky Way Cepheids with Gaia DR3 parallaxes and spectroscopic [Fe/H] in a parallax-space fit with the LMC distance as a parameter: **μ_LMC = 18.495 ± 0.041 ± 0.053 (50.0 ± 1.5 kpc)** vs eclipsing binaries 18.477 ± 0.026; metallicity term −0.32 ± 0.07 (SMC − LMC test in Gaia bands: −0.26 ± 0.05), residual parallax offset 22 ± 3 µas, dust coefficient 1.76 (not 1.90), Gaia parallax errors ×1.8. Found and corrected a 0.036 mag regression-dilution bias in the standard method (100 injection simulations). SH0ES with our LMC alone: H0 = 73.0 ± 2.2; Planck would need the LMC at 54 kpc (2.6σ). Plus a Petersen-diagram metallicity sequence and an offline 3D map of 9,365 Cepheids. |
 | B5 Asteroseismology | **done** — [48-asteroseismology/](48-asteroseismology/). Our own pipeline (Parseval-calibrated spectra, blind maximum-likelihood background + envelope fit, autocorrelation Δν refined with the universal pattern) on 4 years of Kepler photometry of 104 red giants (νmax 6–211 µHz): νmax +0.23% and Δν −0.12% from APOKASC-3 with 1.0% and 0.6% scatter, mid-pack among their ten pipelines; masses on APOKASC-3's scale +1.5% (scatter 3.3%), radii +0.5% (1.4%). The Sun through the same code (SOHO/VIRGO, 26 years): νmax☉ 3142.6 ± 3.1 µHz (SYD uses 3090), rising 27 ± 7 µHz with activity (Howe et al. 2020: ~25). Uncorrected radii vs Gaia: +1.9% (RGB) / −1.8% (clump) with our Sun, +4.8% on the RGB with 3090. Own stretched-period ΔΠ₁ for 41 giants: shell- vs core-burning classification 41/41 with APOKASC-3, 28 of 29 values within 2% of Vrard et al. 2016. 16 Cyg A/B radii within 1–2% of CHARA interferometry. Sound files of the real light curves and an interactive échelle page. Spec's download estimate corrected (~1.1 GB incl. 0.23 GB of VIRGO). |
 | B6 Oldest stars | **done** — [49-oldest-stars/](49-oldest-stars/). HUGS photometry of M92, NGC 6397, M15 and 47 Tuc fitted with three α-enhanced isochrone sets (MIST v2.5, BaSTI-IAC, DSED). Distances from Baumgardt & Vasiliev (2021) with a 0.025 mag systematic floor; 1,000-draw Monte Carlo over distance, reddening, [Fe/H] and [α/Fe] per set. Ages: M92 13.42 ± 0.76 Gyr, NGC 6397 13.98 ± 1.01, M15 12.84 ± 0.72, 47 Tuc 11.36 ± 0.90, which formed 2.0 Gyr after the metal-poor three. M92 matches Ying et al. 2023 (13.80 ± 0.75) once their 0.07 mag larger distance modulus is used (Dartmouth models: 13.4–13.8). No single error term dominates: distance, reddening, composition and model set are each 0.2–0.6 Gyr. DSED runs 0.6–1 Gyr older than MIST/BaSTI for the same diagram. The oldest clusters plus formation time need a universe ≥ 13.6 ± 0.8 Gyr old: consistent with D3 (13.83) and D8 (13.45), 1.3σ above D1's 12.46 (H0 = 73.5); H0 < 75.5 km/s/Mpc (95%) for D3's Ωm, < 48 without dark energy (the 1990s age crisis). Chromosome maps split every cluster into two generations; first-generation fractions agree with Milone et al. 2017 to ~0.1. Extension, all 56 HUGS clusters (29 clean): ages 0.6–0.7 Gyr older than VandenBerg 2013 and Valcin 2025; in-situ clusters 1.1 Gyr older than accreted ones at [Fe/H] −1.7 to −1.0; fitted colour shifts grow with reddening (4σ), so either MIST's E(F606W−F814W)/E(B−V) = 1.17 should be ~1.0–1.1 or the Harris reddenings are ~10% high. Traps found: the recommended HUGS quality cut deletes every single-exposure (bright) star, whose RMS is 0; MIST v2.5's ACS link is broken. Offline fit-it-yourself page. Download ~2.1 GB, +2.6 GB for the survey (spec said ~100–300 MB). |
-| B7 Spectroscopy | not started |
+| B7 Spectroscopy | **done** — [83-reading-starlight/](83-reading-starlight/). All from SDSS DR17 (~3 GB, not the 50–500 MB first estimated). **Stars:** 10,252 MaStar spectra, O5.5 to M6. Temperature alone explains 75% of the differences between their lines, metal content alone 3% (Payne's point of 1925 in numbers). Hβ is strongest at 8,540–9,210 K, depending on whose temperature scale is used, not at 9,500 K. Our own Saha–Boltzmann model atmosphere shows that the textbook reason is only half right: a hydrogen line that never loses atoms to ionization looks the same (0% change at the maximum, 4% at 20,000 K); the rise ends because hydrogen's own continuous opacity takes over (12× the Sun's at 9,000 K, 55× at 11,000 K). Twelve O stars found that the library lists at 15,800–30,100 K, typed to 0.25 subclass of the literature; a kink in the Balmer curve turned out to be horizontal-branch stars. **Redshifts:** seven randomly drawn plates read blind with a method frozen on an eighth: 4,152 of 4,178 agree with SDSS (99.4%); of the 26 disagreements 19 are our errors and in 4 both are wrong (quasar 1739-53050-574 is at z = 1.84, not 2.56). 303 quasars checked outside the pipeline (DR16Q): SDSS right for 300, we for 291. **Quasars, line by line** (4,446 spectra): C IV − Mg II = −637 ± 45 km/s, growing by −641 ± 117 per factor of ten in luminosity (Shen et al. 2016: −438 ± 71); the −697 km/s of C III] is a blend (−69 ± 21 with its neighbours fitted). **Galaxies:** stars and gas taken apart in 3,500 spectra ([N II]/Hα within 0.010 dex of MPA-JHU); in the typical galaxy only 40% of the gas's Hβ shows above the stars' own absorption, and forgetting that raises the share above Kauffmann's curve from 37 to 56%. BPT diagram of 302,440 galaxies: 37.6% above that curve (Kauffmann et al. 2003: about 40%), 84% above 10¹¹ M☉ (over 80%). The Kewley et al. (2006) shares do not match fully (69/13/3/4/10% against 75/7/3/7/8%; reason not found). 4000 Å break: 2.06 at 10 Gyr with solar metals, 1.51 with a tenth, so it is a clock only at known metallicity (matters for D8). 101 self-checks, one of which exposed Hβ profiles 30% too narrow (electrons and ions both broaden). Interactive offline page: drag from O to M, switch off causes, find twelve redshifts by hand, walk around the BPT diagram. |
 | B8 Cluster time-lapse | not started |
-| B9 Eclipsing binaries | not started |
+| B9 Eclipsing binaries | **done** — [82-eclipsing-binaries/](82-eclipsing-binaries/). AI Phe from raw data: our own two-sphere eclipse model on 8 TESS sectors (14 eclipses) and our own disentangling of 36 HARPS spectra give 1.1942 ± 0.0001 and 1.2445 ± 0.0002 M☉, 1.8015 ± 0.0036 and 2.9328 ± 0.0032 R☉ (all within 1σ of Maxted et al. 2020) and MIST ages of 4.41 ± 0.20 and 4.47 ± 0.18 Gyr. The third body that earlier papers had noticed gets an orbit from one three-star fit to eclipse times, velocities, Gaia DR4's 110 single passes, Hipparcos and VLTI positions (χ² 274 for 283 degrees of freedom): 0.412 ± 0.007 M☉, 87 ± 3 yr, e = 0.79, closest in October 2012 at 5.8 AU, circling backward (139.0 ± 0.8° to the pair's orbit). We wrote down its 2018 position before opening any image; VLT/SPHERE archive exposures of three nights show 0.53 ± 0.11% of the pair's H-band light there (a red dwarf of 0.41 M☉ should give 0.58%; none of 300,000 random trios of other stars' nights shows as much), so it is a red dwarf and not a white dwarf. The images do not fix its distance from the pair. It tips the pair's orbit by 0.06° at each close pass: last total eclipse ~2096, eclipses at all only from ~9200 BC to ~AD 8300. CM Dra (25 TESS sectors, 768 eclipses): 0.2304 and 0.2135 M☉, 0.2509 and 0.2404 R☉; the published masses differ by up to 2.6% because the same 1980s velocities were weighted differently; its "slow ellipse" hangs on e sin ω, which the light curves barely fix; its clock slows by 1.9 ± 0.4 × 10⁻⁹ per year, and its motion across the sky predicts 3.0 ± 1.0, so no planet is needed. DEBCat's 776 stars: L ∝ M^p with p = 1.8, 5.0, 5.5, 4.2, 3.8 and 3.1 in six ranges from 0.18 to 31 M☉, each within 1.6σ of Eker et al. (2018). MIST life spans fall as M^−3.6 just below the Sun's mass and M^−1.3 above 10 M☉: the textbook −2.5 is only an average. 84 red dwarfs are typically 4.5% larger than MIST computes (5.0% for BHAC15), 9% in pairs below 0.6 d and 1% above 12 d. Gaia's candidates counted by sky and period: 2,184,477 (DR3) and 2,392,500 (DR4), 53% below half a day. Spec corrected (Gaia DR4, own velocities, PDCSAP trap, M^−2.5, 2.8 GB). Calendar of coming eclipses and an offline explorer. |
 | B10 White dwarfs | not started |
 | B11 MESA to core collapse | not started |
 | B12 Constellations in motion | not started |
@@ -3233,11 +3861,11 @@ Every project produces at least one **publication-quality static figure** (matpl
 | C1 GW150914 chirp | **done** — [02-gravitational-waves/](02-gravitational-waves/). An hour of H1/L1 strain from GWOSC, processed from raw with our own whitening, matched filter and Q-transform (plus WAV audio). The discovery paper's Figure 1 reproduced at correlation 0.995 (H1) / 0.983 (L1); network SNR 23.8 (published 23.6–25.2); Hanford 7.10 ± 0.19 ms after Livingston (published 6.9), inverted as the arm geometry predicts. Zero-crossing chirp mass 35.2 M☉ (the LIGO authors' same method: ~37); calibrated by 461 injections into real noise, 31.8 M☉ (68%: 28.3–36.0) vs GWTC-1's 31.2 detector-frame — which leaves only black holes compact enough. Louder than all 4,015 time slides (187 days of background): FAR < 2/yr from one hour of data. |
 | C2 Pulsar P–Ṗ | **done** — [03-pulsar-ppdot/](03-pulsar-ppdot/). 2,764 neutron stars from ATNF catalogue v2.8.1 (plus an interactive version). Recycling: 81% of millisecond pulsars have a companion vs 2.7% of ordinary ones, and spin tracks companion type (He white dwarf 4.1 ms → CO white dwarf 19.5 ms → neutron star 62.5 ms). 47 radio pulsars shine beyond the death valley. The 716 Hz record holder implies density > 7×10¹³ g/cm³ and radius < 14.4 km. Crab's characteristic age is 34% too old against SN 1054, implying a 17–20 ms birth spin. Pulsar heights grow from 29 to 374 pc above the plane with age. 40% of cluster pulsars appear to spin *up*. The sky map is partly survey footprint: one FAST survey found 32% of field millisecond pulsars. |
 | C3 Fast radio bursts | **done** — [04-fast-radio-bursts/](04-fast-radio-bursts/). The Second CHIME/FRB Catalog (Jan 2026; 4,539 bursts from 3,641 sources) plus 80 host-localized FRBs, with ATNF pulsars as a control sample inside the Galaxy. Dispersion law measured on single bursts: delay ∝ ν^−2 to within 0.0003 in the index, timing residuals 0.05–0.1 ms over 4–10 s sweeps. The median FRB has 10× the DM that the whole Milky Way disk holds in its direction; 99.4% exceed disk plus a generous halo. FRBs mildly *avoid* the Galactic plane (12% within 10° vs 17% isotropic; pulsars 73%). Repeater bursts are 2.2× wider with half the bandwidth (p ~ 10⁻⁸). Macquart relation: diffuse baryon fraction f_d = 1.04 (+0.16/−0.12), so the "missing" baryons are there; run with Macquart et al.'s own set-up, the same data give Ω_b h₇₀ = 0.051, matching the published values. |
-| C4 GW170817 | not started |
-| C5 Black hole population | not started |
-| C6 Gamma-ray bursts | not started |
+| C4 GW170817 | **done** — [74-neutron-star-merger/](74-neutron-star-merger/). 1.9 GB: GWOSC strain in two calibrations, the 16 kHz glitch-subtracted Livingston frame (read with our own GWF reader), LIGO/Virgo samples and noise spectra, every Fermi GBM photon. Own TaylorF2 (3.5PN, spins, 6PN tides; matches LALSuite to 10⁻¹³), template bank and dynesty parameter estimation. Network SNR 33.2 (32.6 with LIGO/Virgo's BayesWave spectra; PRL 32.4); detector-frame chirp mass 1.19755 ± 0.00013 M☉ (a Newtonian template gives 1.1824, 1PN 1.2175). The Livingston glitch leaves the SNR alone but fails the χ² test (505/30; gated 76, subtracted 38). Gamma rays start 1.73 ± 0.06 s after the merger (published 1.74 ± 0.05), so −3.1 × 10⁻¹⁵ < Δv/c < +6.7 × 10⁻¹⁶ and −2.6 × 10⁻⁷ < Δγ < +1.2 × 10⁻⁶. H0 = 69.0 +18.0/−8.2 from our own posterior (distances ÷ 1.028 for TaylorF2's amplitude), 66.9 +4.8/−4.5 with the jet's viewing angle; the paper's samples give 69.7 +12.8/−7.5 (published 70 +12/−8). Odds D1 : D3 are 1.05 : 1, or 0.44 : 1 with the jet. Virgo's |F| = 0.30 (worse than at 90% of the sky) predicts its SNR of 3; the 90% sky area is 24 deg² with Virgo and 188 deg² without (PRL 28, 190). Found: GWOSC's 4 kHz files carry an 8th-order Chebyshev ripple (amplitudes up to 1.1% low); TaylorF2 puts the source 2.8% too far; one full-sky LIGO-only nested-sampling run collapsed onto a mode holding 3% of the probability, with the evidence still right (fixed by sampling the two hemispheres separately). Interactive explorer (artifact https://claude.ai/artifact/SM3Q1ExM5N4ozWiB5AqXc4). |
+| C5 Black hole population | **done** — [75-black-hole-population/](75-black-hole-population/). Posterior samples of 265 mergers read by HTTP byte range out of the LVK's HDF5 releases, the O1–O4b injection campaigns and the GWTC-4.0/5.0 population releases; about 8 GB transferred, 3.3 GB kept (the spec's <50 MB is the GWOSC-only version). Own hierarchical likelihood (numba) for the LVK's 20-parameter default model, checked against their 3962 GWTC-4.0 hyperposterior samples: ln L scatter 0.70 (O1–O3 events at the Monte Carlo noise, 0.21 vs 0.22; the O4a excess partly explained by a PE-likelihood correction GWTC-4.0 did not yet have), ξ to 0.17%, population curves to 0.02%. Sampling: emcee gave 90% intervals 20–50% too narrow; sequential Monte Carlo from the prior left a broad tail over-weighted (24% vs 9.4%); 240 cross-fitted exact Metropolis–Hastings sweeps bring it within 0.11 half-widths of the LVK's samples reweighted to our likelihood, a reference that itself drifts by similar amounts under our exact moves (and stops short of our variance wall: our variances run 2% below theirs). GWTC-5.0 (259 BBHs): a peak at 9.9 M☉ only 0.8 M☉ wide; 70% of primaries in 8–15 M☉ (paper 72%; 18% of detections); a low bump near 33 M☉ (5%); α₂ = 5.3 above m_break = 38 M☉ (paper 5.4, 37.5); 0.8% of primaries above 50 M☉ and 99% below 48 M☉; spins 80% below 0.5 and 54% aligned (as published); R(0.2) = 31.0 (25.5–37.0) Gpc⁻³ yr⁻¹ (paper 30.4), κ = 2.50 (2.5); every published median within a quarter of its 90% half-width. Half of all merging black holes are below 9.6 M☉ (9.1–10.0) after the correction, against 28 M☉ in the catalogue and 8.2 M☉ for those weighed by light, so that difference is almost all selection. The ~35 M☉ feature measured as PixelPop is: p(30)/p(40) = 2.2 in both, but from 40 to 60 M☉ the default model falls as m^−6.4 against PixelPop's m^−3.8, the model's doing (the LVK's own samples: −5.7). Selection: VT grows 19-fold from M_c = 10 to 60 M☉ (textbook 88; the same inspiral law in an expanding universe 39; the rest is the merger leaving the band); Σ 1/VT = 37 Gpc⁻³ yr⁻¹. Gaps: GW230529's primary and GW190814's companion in the lower gap at >90%; in the pair-instability gap the count depends on the prior: 48 primaries more likely inside than not with the LVK's default prior, 23 with the fitted population as the prior (surest: GW190521, 80 + 64 M☉, whose two small posterior islands then vanish). The fit predicts 26 (19–34) detected primaries above 50 M☉; the events add up to 24. O4 reaches a third farther than O3a with both LIGO detectors on, but they were on together for only 38% of O4b. Found: GWTC-4.0 used pre-correction O4a samples; its appendix misdescribes the m₁,low prior; a mixture proposal fitted to the particles it moves drains sparse modes (9% → 4% in 30 sweeps on a test problem; fixed by cross-fitting). Interactive explorer (artifact https://claude.ai/artifact/2SaXKi7xj3SQ2FYwPPPXCH). |
+| C6 Gamma-ray bursts | **done** — [76-gamma-ray-bursts/](76-gamma-ray-bursts/). Fermi GBM's 4,433 bursts (to 2026-11-30), BATSE's final 2,702, and the Swift and Greiner tables; about 10 MB. Durations form two log-normal humps in all four samples: equal odds 4.0 s for GBM's first ten years (von Kienlin et al. 2020's own fit, read correctly, gives 4.16 s against their quoted 4.2 s), 3.6 s for all of GBM, 5.1 s BATSE, 4.1 s Swift; the traditional 2 s sits near the dip (1.9 s), and skewed humps move the crossover to 0.65–5.8 s. Short bursts are harder (HR32 3.6 vs 2.1). GBM's exposure built from Fermi's position history (sky mean 0.59, SAA 13%) plus a limb efficiency measured from every burst with a position (faint bursts at 100–110°: 0.54–0.68, the range set by position errors); GBM is isotropic within 1.8σ on eight statistics, and BATSE 4B's Table 8 is reproduced exactly with two triggers the final list dropped. Bright long bursts follow N(>P) ∝ P^−1.41±0.13, falling to 0.71; ⟨V/Vmax⟩ 0.328 ± 0.010 (published 0.330). MODEL: 19 of 3,321 Galactic halos pass all four BATSE tests. 690 spectroscopic redshifts: long median 1.75, short 0.55 (KS p = 3 × 10⁻¹⁷); GRB 221009A is nearer than all but 2.2% of long bursts. E_iso from 3.2 × 10⁴⁶ (GRB 170817A) to 5.5 × 10⁵⁴ erg (3.1 times the Sun's mc²); Amati slope 0.27 ± 0.04 with intrinsic scatter, 0.58 ± 0.06 as a bisector. About 1.3 bursts a day over the whole sky. Found: von Kienlin's "σ" column holds variances; seven (0, 0) placeholder spacecraft positions; who localized a burst depends on its zenith angle (LAT, Swift), faking a rising limb efficiency in GBM-only samples; Swift's Sun constraint imprints the ecliptic on GBM-only positions (−3.3σ); Greiner and Swift name bursts differently (25 doubled by a name join). |
 | C7 Neutrinos | not started |
-| C8 Neutron star interior | not started |
+| C8 Neutron star interior | **done** — [77-neutron-star-interior/](77-neutron-star-interior/). Our own TOV solver (tidal Love numbers, moments of inertia, the crust's share) is exact against Schwarzschild's uniform-density star and matches Read et al. (2009) Table III to 0.07% in maximum mass for all 34 models. Oppenheimer & Volkoff's free neutron gas: 0.710 M☉ at 9.16 km (their Table I: 0.71, 9.5 km). Of 22 named equations of state, J0740's 2.08 M☉ rules out 5 and GW170817's tides 8 (Λ̃ 70–720, rebuilt as 80–724 from the released samples); the 11 survivors have R1.4 = 10.4–12.6 km, and 6 of them let sound outrun light near the centre of their heaviest star (ALF2's LALSuite table even has a 58% pressure jump in one row). Piecewise-polytrope fits by nested sampling in eight scenarios, using both NICER teams' released samples for J0030, J0740, J0437, J0614 and J1614 plus GW170817: R1.4 = 11.32 +0.85/−0.53 km with the X-PSI team's analyses and 12.39 +0.96/−1.16 km with Illinois–Maryland's (90%; only 0.3 km apart in 2021), M_TOV = 2.14 and 2.21 M☉, within 0.05–0.33 km of the seven published fits on the same data. GW170817 alone gives 11.14 km against LIGO/Virgo's 11.9 ± 1.4; their own spectral prior under our likelihood gives 12.03, so the difference is the prior. Sound beats c/√3 in every posterior draw. Glitches (737 in 226 pulsars): two size populations (3.5 × 10⁻⁹ and 9.8 × 10⁻⁷); Vela glitches every 2.76 ± 1.02 yr and gives back 1.63% of its spin-down (Link et al.'s 1969–1996 window comes out 9% more active than their 6.44 × 10⁻⁷/yr, unexplained); J0537−6910 waits 5.21 days per µHz of glitch; 1.29 ± 0.19% across 82 pulsars. The crust's superfluid is enough for Vela at 1.4 M☉ (probability 0.93 and 0.99) but not with entrainment (8.2% needed: only stars below 0.55–0.68 M☉). Plus an interactive page to build a neutron star, its JavaScript solver equal to the Python one to 10⁻⁹. Download 1.4 GB (spec said 0.1–1 GB). |
 | C9 Binary pulsars | not started |
 | D1 SN Hubble diagram | **done** — [05-supernova-cosmology/](05-supernova-cosmology/). All 1,701 Pantheon+ light curves (z = 0.001–2.26) fitted with our own full-covariance likelihood, which matches the Pantheon+ team's published chains to within 0.05σ on every parameter. Dark energy and present-day acceleration both at 7.0σ (Δχ² = 49; the 1998 papers had 3–4σ): Ωm = 0.295 ± 0.054, ΩΛ = 0.609 ± 0.081 with curvature free, flat Ωm = 0.332 ± 0.018, w = −0.91 ± 0.15 (consistent with a cosmological constant). Cepheid-calibrated H0 = 73.55 ± 1.02 km/s/Mpc (73.53 ± 1.05 from SH0ES's 277 supernovae with no cosmological model), 5.4σ from Planck's 67.4. Acceleration began at z = 0.59, 5.3 Gyr ago; implied age 12.5 Gyr. Also found that the release's per-supernova error column is ~1.4× the covariance diagonal (χ² 698 vs 1403 for 1588 dof); the figures use the covariance. |
 | D2 SDSS cosmic web | **done** — [07-cosmic-web/](07-cosmic-web/). All 656,795 galaxies of the SDSS DR17 Main Galaxy Sample. The classic 4°-slice wedge map (33,899 galaxies) with the Sloan Great Wall outlined (densest connected stretch 254 Mpc end to end, RA 168°–208°, z = 0.081; Gott et al. traced 450 Mpc by eye), a 49 Mpc void, and a finger-of-God zoom on Abell 1750. The web tested against randomness on a volume-limited sample (134,975 galaxies with Mr − 5 log h < −20, verified complete to z = 0.106): ~5 billion pair counts give a projected correlation function within 96–100% of Zehavi et al. (2011) point by point at 0.4–10 h⁻¹ Mpc, with r₀ = 5.55 ± 0.24 h⁻¹ Mpc, γ = 1.85 (published 5.54 ± 0.14, 1.83); a galaxy is ~50× more likely than chance to have a neighbour 1 Mpc away. ξ(r_p, π) shows both fingers of God and Kaiser squashing. The red fraction rises from 51% to 81% with local density, at fixed luminosity too. 711 clusters found by friends-of-friends and named from the Abell catalogue; Coma's velocity dispersion 963 ± 28 km/s (Colless & Dunn: 1015 ± 59). Plus an offline interactive 3D map with one-slab-at-a-time views. |
@@ -3292,7 +3920,7 @@ Every project produces at least one **publication-quality static figure** (matpl
 | I10 Tidal disruption events | not started |
 | I11 Gaia dormant black holes | not started |
 | I12 Microlensing black hole | not started |
-| I13 ω Cen black hole | not started |
+| I13 ω Cen black hole | **done** — [80-omega-centauri-black-hole/](80-omega-centauri-black-hole/). oMEGACat II's 1,482,835 rows (row = ID, 7,739 empty) searched blind with Häberle et al. (2024, H24)'s cuts rebuilt from their papers (colour–magnitude envelope read off their Fig. 2): exactly their seven fast stars A–G within 3″, every proper motion, error, speed and radius equal to their Extended Data Table 1, the same five more than 3σ above the 62 km/s escape speed, star A at 113.0 ± 1.1 km/s. Chance 1.6 × 10⁻⁸ (H24 1.7 × 10⁻⁸); in the 3–10″ ring 2 of 2,088 stars are fast (H24 1 of 2,090; the extra is ID 474150 at 63.8 km/s), where no escape speed would give 17–23. Least mass 8,086 M☉ (H24, corrected: ~8,200), 0.011″ from their position and set by A and C (4,068 without them; H24 4,100); bound to the black hole alone, 27,337. Hénault-Brunet et al. (2026, HB26)'s Kepler-orbit grid posterior rebuilt: 4.48 (+1.23 −0.74) × 10⁴ M☉, 99% above 3.17 × 10⁴ (HB26 4.5, 3.2), and all 18 variants of their Table C1 at the printed digits in median, 99% bound and position; their radial-orbit row needs β = +0.5 in the prior, because they quote the anisotropy at the stars, which their e < 0.99 cut lowers to +0.30 (+0.3 gives only +0.16). Own dispersion profiles (ratio to oMEGACat VI 0.9992; kinematic distance 5,504 ± 61 pc, VI 5,494) and Jeans models: with mass following light the profile needs ~38,000–50,000 M☉, as HB26 and Noyola et al. found, but an extended dark cluster of remnants (8.6 × 10⁴ M☉, Plummer scale 0.81 pc) fits better (χ² 62 for 72 degrees of freedom, against 84) and then the best black hole is 18,900 M☉, < 36,000 at 3σ: HB26's 45,000 is Δχ² 23 worse, H24's 8,200 and 21,100 are allowed (BH25, with pulsar accelerations: < 6,000). The models' escape speed of 67–77 km/s would lower the least mass to 5,300–7,100. Alternatives fail: a companion needs 230–39,000 M☉; ejection needs 0.004 per year and 117 more fast stars at 20–90″ than are seen, and four of the five stars move inward; a compact remnant cluster must be smaller than 0.035 pc and would evaporate within 5–100 Myr. Centres within 0.8″ need 8,000–28,000 M☉, Noyola et al. (2010)'s 124,000; M–σ predicts 5,500. Found: H24's printed binding condition was a typo (fixed in their Author Correction, whose text still says 0.3″ where the coordinates give 0.41″); star A's 4.41 ± 0.08 mas/yr is the main text's, their Extended Data Table 1 has 4.390 ± 0.044; oMEGACat VI's 210.51 should be 210.95. 41 self-checks; comparing HB26's positions as well as their masses caught a quadrature of ours that missed E's and F's narrow line-of-sight likelihoods (four variants moved by up to 17 mas). Plus an interactive page to weigh the black hole yourself, its JavaScript equal to the Python in 33 cases. Download 1.3 GB (spec said 0.5–1 GB). |
 | I14 Megamasers | not started |
 | I15 Reionization from quasar spectra | not started |
 | I16 Superluminal jets | not started |
@@ -3305,13 +3933,13 @@ Every project produces at least one **publication-quality static figure** (matpl
 | J5 Einstein rings | **done** — [26-einstein-rings/](26-einstein-rings/). All 85 SLACS definite lenses: SDSS DR17 spectra of the 131 candidates Hubble imaged, and Hubble cutouts (MAST mosaics) of 77. A blind search of the spectra recovers the background galaxy's redshift in 130 of 131 (after masking the lens's own emission lines); confirmation rises from 25% for predicted rings < 0.8″ to 86% above 1.2″. Ring masses (2.6 × 10¹⁰–5.4 × 10¹¹ M☉ inside 1.1–7.2 kpc) reproduce SLACS IX to 0.0006 dex. Our own lens modeller (SIE + Sérsic source + multi-Gaussian lens light; deflections match lenstronomy to 10⁻⁹″; an injected lens recovered exactly) re-measures 67 published Einstein radii: median −0.7%, robust scatter 2.9%, 2.0% for the 42 fits that pass their own checks (SLACS adopted 2%), but 16 off by >10%, mostly disc and spiral lenses; external shear moves radii by 2.5% lens to lens. Isothermal test on Bolton et al.'s 53 lenses: σ★ = 0.948 ± 0.008 σ_SIE in the fibre, 1.016 ± 0.008 at R_e/8 (published 0.948, 1.019), intrinsic scatter 7.5% (published 7.5%); 1.008 ± 0.010 with our own radii. Lensing + Jeans dynamics: ⟨γ′⟩ = 2.097 ± 0.029, intrinsic scatter 0.17 (Auger et al. 2010: 2.078 ± 0.027, 0.16); lens by lens 0.020 rms from their table. Inside the ring stars are 43% of the mass with a Chabrier IMF, 76% with Salpeter; stars + NFW halo need log α = +0.024 ± 0.016 relative to Salpeter (Treu et al. 2010: 0.00 ± 0.03), 17σ above Chabrier, rising with σ; the two components sum to slope 2.15 ± 0.20, the bulge–halo conspiracy. Plus an offline explorer for dragging a galaxy behind a real lens. |
 | J6 Local Group dwarfs | not started |
 | J7 Andromeda collision | **done** — [81-andromeda-collision/](81-andromeda-collision/). Sawala et al. (2025)'s model re-implemented from their notebook (numba): all 20 of their stored runs replayed with the Milky Way–M31 outcome identical in all 145,000 futures (their 50,000-future run 0.52404 = 0.52404), and the paper's 44/63/37/54% (two-body, +M33, +LMC, all four) exact. Their code's "10 Gyr" is 9.78 Gyr (time unit kpc/(km/s)); over a true 10 Gyr their inputs give 53.5%. Wu et al. 2026 (Gaia DR3, 90.1%) and Wu, Huang & Zhang 2026 (Gaia DR4, 9,431 of 10,000) reproduced exactly. Gaia DR4 leaves M31 17 km/s of sideways motion (16–84%: 10–25; EDR3 gave 76): with it and the 1.3% Cepheid distance to M33, 95.3% merge within 10 Gyr, a median 4.9 Gyr from now, 72% of them at the first close passage (Sawala's inputs: 26%). M31's proper motion alone moves the odds from 10% (DR2) to 88% (DR3 5-parameter); with DR4 the model decides instead (no friction 60%, a 10 kpc merger distance 72%, the Milky Way halo's concentration 88–100%). Found: the model's Coulomb logarithm ln(r/ε_sat) turns negative inside ε_sat (median 28.5 kpc), so "friction" pushes and 1.4% of the DR4 futures fly apart after a close pass just outside 20 kpc; with ln Λ ≥ 0 the odds are 98.0% (Sawala's inputs 55.8%). Forces are also not recomputed after a merger (< 0.1 points). M31's target is the centre of mass of the Milky Way and the LMC, not the Milky Way itself: that rule gives the best-aimed proper motion to 0.2 μas/yr and explains why the LMC lowers the odds with the EDR3 and DR4 motions but raises them with the 2025 DR3 value. Sawala's code books M33 as merged with M31 whoever swallowed it: 6 of Wu et al.'s 21% fell into the Milky Way. Timing argument (D3 age): 4.36 × 10¹² M☉ radial, 4.93 with Λ, 3.06 about the Milky Way–LMC barycentre, against 2.30 ± 0.45 in the model's haloes; Kahn & Woltjer 1959 (1.816 vs > 1.8), Li & White 2008 (5.32, apocentre 1,103 kpc), van der Marel 2012a (4.23/4.27) and Partridge 2013 (5.30 → 5.95, 4.17 → 4.73) exact. The "<2% head-on" was press-release wording for the next 5 Gyr (ours: 1.5%). Paper slips: SMC μα\* printed 722 (code 772); M33's proper motion is van der Marel 2019's DR2-only value, not "HST + DR2"; ±3.0 km/s on M33's velocity in the 2,500-sample runs; X = v/(2σ) in the text vs v/(√2σ) in the code. 104 input quotes checked against the papers' own text; 27 self-checks. Plus a movie of 100 futures and an interactive page whose JavaScript engine equals the Python one future by future. No own DR4 proper motion and no restricted N-body run (optional). Download 130 MB (spec said <1 MB). |
-| J8 First galaxies (JWST) | not started |
+| J8 First galaxies (JWST) | **done** — [78-first-galaxies/](78-first-galaxies/). JADES DR5's 485,510 GOODS-S/N sources (catalogue extensions and mosaic pixels read by HTTP byte range from the team's server; DR5 is not on MAST yet), DR4 NIRSpec from MAST and DAWN JWST Archive spectra. Survey areas 148.2/84.4 arcmin² (published 151/89), 5σ depths within 0.08/0.12 mag. Whitler et al. (2025)'s dropout cuts reproduced for F115W (415 vs 417), not for F150W/F200W (72 vs 124, 10 vs 90; they used an internal 2024 catalogue). All 21 selected dropouts with spectra are at z > 7; photometric z good to +0.030 (NMAD 0.027, 2% outliers) for 59 at z > 8; but without visual inspection the cuts recover only 17 of 33 confirmed z ≈ 9–12 galaxies, and reject GS-z14-0 itself (a z = 3.48 neighbour 0.35″ away puts a 2.2σ signal in F115W). Completeness from 2 million fake galaxies per field; assuming point sources overstates V_eff by 27–89% at M_UV = −19. UV luminosity function at z ≈ 9.7: 1.67 × 10⁻⁴ at −19.4 (Whitler 1.70), within 10–35% of Donnan et al. (2024); the bright end is short (18 galaxies at −20.4 where 28.9 were expected). Against a halo model calibrated on Hubble's z ≈ 8 luminosity function (Bouwens et al. 2021; Yung et al. 2024 halos, fixed efficiency), published M_UV ≈ −20 densities exceed it by a median 1.9×, 4.3×, 14× and ~100× at z ≈ 9.5, 11, 12.5 and 14.5 (1.3×, 2.1×, 3.0×, 13× with 1 mag bursty scatter); studies differ by up to 36×, but none needs more than 2.6% of the every-baryon-a-star ceiling. Prism Lyman-break fits (135 spectra of 67 galaxies) run high against line redshifts by a median Δz = +0.13 (23 galaxies, 83% high), tracking the damped-absorber column the fit needs (r = 0.75): GS-z14-0 +0.37 with log N_HI ≈ 22.1 (Carniani et al. 2024: 22.23). Masking Lyman-α, as for metal lines, hides the break itself at prism resolution (±0.7 in z). GN-z11 in Bunker et al.'s exposures: z = 10.60127 ± 0.00035 (theirs 10.6034 ± 0.0013), N III] at 10σ and N IV] at 7σ, fluxes 0.86× theirs over 11 lines. Seven DJA spectra excluded (neighbour blends; COSMOS-107634 has a secure DJA z = 1.80, not the published 10.10). Light left MoM-z14 281 Myr and GS-z14-0 288.5 Myr after the Big Bang (D3; Planck 2018 ~2 Myr more); none of six z ≈ 16–22 candidates is credible. 68 self-checks; they caught an age-integral tail that added 20,000 years to every age. Literature compiled with sources: 30 JWST LF papers, 11 pre-JWST model papers, 78 redshifts of 70 objects above z = 9.5, with the conflicts between papers. Download 3.2 GB (spec said 0.1–1 GB). |
 | J9 Hubble Ultra Deep Field in 3D | not started |
 | K1 Big Bang nucleosynthesis | not started |
 | K2 Cluster masses | not started |
 | K3 Bullet Cluster | not started |
 | K4 MACHOs and primordial black holes | not started |
-| K5 Milky Way dark halo | not started |
+| K5 Milky Way dark halo | **done** — [79-milky-way-halo/](79-milky-way-halo/). Four routes with Gaia DR3 and APOGEE DR17, then one halo for all four. Rotation curve from 37,369 red giants (radial Jeans, 11 systematic terms): 229.8 ± 1.0 (stat) ± 5.9 (sys) km/s at R0, falling 1.68 ± 0.42 km/s/kpc to 20 kpc (Eilers et al. 2019: 229.0, −1.7; their ±0.2 is formal); Eilers et al. rebuilt from their own 21,202 stars to a median 0.23 km/s, exposing a slope-term slip in their code worth +0.9–1.9 km/s. Escape speed from 1,326 counter-rotating stars (errors folded into the Leonard–Tremaine tail): 491 ± 4 km/s with Deason et al.'s k prior, 524 (+15/−12) with k free; the radial-velocity S/N ≥ 5 cut of earlier work lets spurious 600–800 km/s stars in (545; no cuts 741). Deason et al. (2019) rebuilt on their own DR2 stars (their five quality flags leave 237; they had ~240): 521–574 km/s with their recipe over four distance treatments (published 528 +24/−25), but 470–500 with our likelihood, because their fit takes the speeds as exact and the redraws add the errors again (+20 km/s on mock tails). Tracers (32 globular clusters, 38 satellites; spherical Jeans, the LMC's pull fitted as 58 ± 14 km/s northward): M(<50 kpc) = 0.43 ± 0.05 and M(<100 kpc) = 0.71 (+0.10/−0.09) × 10¹² M☉. Local density from 165,412 giants (vertical Jeans with tilt and rotation-curve terms): Σ(1.1 kpc) = 74.7 ± 2.3 (N), 75.7 ± 2.2 (S) M☉/pc², ρ_DM = 0.0143 ± 0.0007 ± 0.0042 M☉/pc³ = 0.54 ± 0.16 GeV/cm³. Joint MCMC with McMillan (2017) baryons: NFW M200 = 0.84 (+0.05/−0.06) × 10¹² M☉ (Einasto and gNFW 0.83–0.85; with k free 1.04 +0.13/−0.10), passing every route. The 2023 light halo (Ou and Jiao curves refitted: 0.20–0.21 × 10¹²) fails: v_esc ~20σ low, 54 halo stars and 40 of 70 tracers unbound, M(<50/100 kpc) 4σ/6σ low. About 1 kg of dark matter inside the Earth, 42 g/s streaming through it. 18 self-checks pass; runs offline. |
 | K6 Direct detection | not started |
 | L1 Supernova nickel | **done** — [27-supernova-nickel/](27-supernova-nickel/). Bolometric light curves integrated from UV, optical and infrared photometry of SN 2011fe, SN 2014J and SN 2023ixf, plus SN 1987A's published UVOIR. Nickel-56: SN 2011fe 0.58 ± 0.03 Msun from Arnett's model, which also gives the gamma-ray escape time T0 = 33.7 ± 1.6 d (published 34.5); SN 2014J 0.60 ± 0.09 from its light and 0.65 ± 0.17 from INTEGRAL's cobalt-56 lines (Churazov et al. 2014: 0.6 ± 0.1); SN 2023ixf 0.064 ± 0.003 (T0 = 210 ± 5 d); SN 1987A 0.066 ± 0.002 (textbook ~0.07). Arnett's rule for 90 low-dust ZTF Type Ia: median 0.52 Msun, and more nickel goes with slower fading (r = −0.44). After day ~150 part of SN 2011fe's light goes missing (far infrared or escaping positrons). Plus an offline page for building a light curve from nickel. |
 | L2 Supernova census | **done** — [30-supernova-census/](30-supernova-census/). The ZTF Bright Transient Survey catalogue (20,599 candidates; 5,168 in the statistical sample, June 2018 - October 2025, 95% classified), its packed quality bits decoded and its absolute magnitudes reproduced to 0.0007 mag; Cosmicflows-4 distances for the 154 nearest (SN 2023ixf: −15.7 → −17.3). What the survey sees, Ia/Ibc/II = 77/5/18%, matches Li et al. 2011's magnitude-limited prediction (79/4/17); per unit volume (1/V_max, M < −14) the mix is 30/16/54% (LOSS: 24/19/57). Perley et al.'s rates re-run on their window: Ia 2.20 (2.03-2.41) × 10⁴ Gpc⁻³ yr⁻¹ vs 2.35 ± 0.24, CC 9.4 vs 10.1, recovery 414/691 vs 412/690. Season by season the survey is stable from June 2019 (5% rms) but its first season found 24% fewer; 2019-25: Ia 3.14 × 10⁴ (20-30% above PTF/ASAS-SN: the sky coverage is borrowed from 2018-20 because IRSA's exposure log was down), CC 9.4 × 10⁴; the coverage-free ratio CC/Ia = 3.00 ± 0.3 gives 7.3-7.7 × 10⁴ with PTF's or ASAS-SN's Ia rate, i.e. 7.8-8.7 core-collapse SNe per 1,000 M☉ of stars formed (Kroupa, 8-25 M☉: 8.8). Hosts (SDSS + MPA-JHU, 1,050): per unit stellar mass Type Ia rise 16× from quenched to strongly star-forming hosts (Mannucci et al. 2005: ~20×), core collapse 300×; Perley et al.'s host table reproduced (red sequence 32.8 / 12.3% vs 31 / 11%); six of the eight 'dead' core-collapse hosts are spirals whose bulge filled SDSS's 3″ fibre. Type II plateaus from ALeRCE light curves: 65 complete; the fall begins at 87 ± 16 d (Anderson et al. 2014: 83.7 ± 16.7), ⁵⁶Ni 0.065 M☉ median, E ≈ 1 × 10⁵¹ erg and M_ej ≈ 7 M☉ for a 500 R☉ star (12 M☉ for 300 R☉: Goldberg et al.'s scalings leave the radius free). Red supergiant problem from the tables of Smartt (2015) and Davies & Beasor (2018), parsed from arXiv: Smartt's '13 expected, p = 3 × 10⁻⁵' reproduced (13.6, 1.8 × 10⁻⁵); his likelihood gives M_hi = 15-16 M☉ (published 16.5), Davies & Beasor's late-M luminosities 19.9 (< 26.4; published 19.0, < 27); luminosity limit log L = 5.27 (theirs 5.28), 5.5 disfavoured at 1.5σ; a 24-SN sample would show nothing brighter than seen 11% of the time (1.2σ), and Beasor et al.'s extra scatter does not help (7%). Plus an offline explorer: click any supernova for its light curve and host. |
@@ -3344,3 +3972,24 @@ Every project produces at least one **publication-quality static figure** (matpl
 | P5 Antimatter | **done** — [71-antimatter/](71-antimatter/). **η two ways.** We ran PRyMordial ourselves (both rate compilations, 60-draw Monte Carlos of the key rates) on the PDG's 12 quasar D/H systems (2.508 ± 0.029 × 10⁻⁵; the PDG and Cooke et al. means reproduced exactly). η = (6.03 ± 0.06) × 10⁻¹⁰ with PRIMAT rates (Pitrou et al.'s Ω_b h² = 0.02195 reproduced at 0.02194) and (6.11 ± 0.16) × 10⁻¹⁰ with NACRE-II, against the CMB's 6.08 (D3) to 6.16 (ACT): 0.1–1.9σ, the spread set by the d + d rates. **In numbers:** 410.7 photons per cm³ against 0.2515 baryons per m³ (1.63 billion photons per baryon); above 1 GeV, one extra quark per 273 million quark–antiquark pairs (the spec's "billion" corrected). A symmetric universe would freeze out at 21 MeV with η = 3 × 10⁻¹⁹, two billion times too little matter. **Domains.** Cohen, De Rújula & Glashow 1998 reproduced with our own 1D fluid solution of their equations, their curves read exactly from the arXiv PostScript: J within 2–31% and T within 0–17% for 1 + z ≥ 30, spectrum within 3–9%. Redone for Planck 2018 with 3.93 photons per annihilation (Crystal Barrel channels; the Backenstoss spectrum matched to 1–4%) against COMPTEL's MeV background: domains must exceed d₀ = 178 Gpc. The other cases give 346 Gpc with full heating, 11 with annihilation ending at z = 49 and 3.5 with no heating; CDG's own curve against the final COMPTEL data gives 9.5. A single boundary within 11.8 Gpc of us would outshine the MeV sky. **Cosmic rays.** One leaky-box grammage fitted to AMS-02 B/C (7.60 g/cm² × (R/10 GV)^−0.503) predicts AMS-02's p̄/p at 0.96–0.99 above 20 GV with no free parameter; antihelium < 6.9 × 10⁻⁸ (BESS). **Bullet Cluster** antimatter fraction < 5.6 × 10⁻⁷ with Fermi-LAT (Steigman 2008 with EGRET: 3 × 10⁻⁶). **Sakharov.** J = 3.158 × 10⁻⁵ from the PDG 2026 fit; Jarlskog's measure is 1.2 × 10⁻¹⁹ at 100 GeV down to 7 × 10⁻²⁴, 9–13 orders short of Y_B = 8.7 × 10⁻¹¹. Sphalerons freeze out at 131.5 GeV (lattice paper: 131.7); v/T = 0.17 at 125 GeV, and the lattice finds a crossover. **Found:** Korsmeier et al. 2018's eq. 14 prints (10 − √s)², but only the first power reproduces their own Fig. 4; the square fakes a 2.5× p̄/p bump at 9 GV. CDG's Fig. 4 lower curve is the upper one shifted 1.58 decades, not 1.70. Spec corrected: quark ratio, COMPTEL needed for the domain test, PRyMordial standing in for K1, Jarlskog range, ~3 MB. Plus an offline domain explorer (also a private artifact). |
 | P6 Quark–gluon plasma | **done** — [72-quark-gluon-plasma/](72-quark-gluon-plasma/). Our own hadron resonance gas (459 PDG 2025 hadrons and nuclei from Thermal-FIST's tables, quantum statistics by Gauss–Laguerre quadrature equal to the Bessel series to 10⁻⁹, Breit–Wigner widths, feed-down by ALICE's and STAR's conventions, charm-decay pions and kaons) fitted to 21 ALICE yields from π to anti-⁴He (Pb–Pb 2.76 TeV, 0–10%): **T = 155.7 ± 1.4 (fit) ± 0.7 (model) MeV** (1.81 × 10¹² K), μ_B = 1.9 ± 4.2 MeV, V = 5,440 ± 470 fm³ with Andronic's excluded volume; χ² 40/18, protons −2.8σ (the proton anomaly), K* −3.1σ (rescattering, not fitted). Andronic et al. 2018 (156.5 ± 1.5, 0.7 ± 3.8, 5,280 ± 410) reproduced on their own data (155.9, 0.8, 5,470; their Fig. 1 read back from the vector PDF): at their best fit our Ω and nuclei equal their model to < 1%, Λ and φ differ by 15%/9% through feed-down. Nuclei alone 161.4 ± 4.3 (Andronic 159 ± 5), p+d+³He 157.6 ± 2.9 (ALICE 156 ± 4). STAR's GCE fits reproduced (7.7 GeV 142.9/398 vs 143.8/400; 39 GeV 157.9/104 vs 159.9/105, THERMUS yields within 2%); own fits at 39–7.7 GeV trace freeze-out from (106, 159) to (410, 144) MeV on the lattice crossover line. T independent of centrality (155.4–159.3). Hadron gas = lattice EoS (HotQCD 2014, WB 2014) below T_pc, then overshoots; χ₂^B parts from the lattice just above T_pc. The universe passed our T at 19.8 ± 0.5 µs (P2's calendar; own Friedmann integration 19.9) with μ_B/T = 1.1 × 10⁻⁸ (≈ 2 eV); antibaryons gone at 36 MeV (0.52 ms). Direct photons: T_eff = 304 ± 11 ± 45 MeV (ALICE 304 ± 11 unsubtracted), the universe at 3.7 µs. 18 self-checks; offline. Spec corrected (photon slope wording, data routes, excluded-volume/charm/feed-down watch-outs). Plus the Freeze-out Thermometer page (the gas runs in the browser; offline, and a private artifact). |
 | P7 Higgs in CMS open data | **done** — [73-higgs-boson/](73-higgs-boson/). 15 GB of 2012 CMS open data, verified against CERN's checksums. Dimuon spectrum: 24.1 M pairs (cut flow identical to ROOT's df102), nine particles from η to Z; φ, J/ψ, ψ(2S), ϒ(1S–3S) come out 0.9–1.3‰ light and Z → μμ 0.16% light against the simulation, electrons 0.4–1.0% heavy (the files are uncalibrated); A_FB changes sign at the Z (photon–Z interference). The CMS outreach Higgs analysis (record 12360) reproduced in all 9 plots × 36 bins, read back from its vector PDFs, including its `int` pairing quirk; found a double count in it: 54 of the 94 2e2μ collisions are in both data streams (3 of them in the two peak bins), so the published histogram's 4.3σ is 3.1σ with each collision counted once. Our selection (any number of leptons, lepton momenta calibrated on the Z peaks, misidentified-lepton background from same-sign data): 12 events at 121.5–130.5 GeV (3.7 ZZ + 6.7 Higgs expected); m_H = 125.08 +1.10 −2.77 (stat) ± 0.12 (syst) GeV (PDG 2026: 125.13), μ = 0.81 +0.48 −0.39, local 2.5σ at the known mass (20,000 toys: 2.51σ; a Standard Model Higgs gives 3.0σ on average), global 1.1σ over 110–160 GeV; on-shell ZZ 170 events vs 186 simulated. Theory: our matching and three-loop running reproduce Buttazzo et al.'s tables (λ(M_Pl) −0.01435 vs −0.0143), and SMDR (built from source) agrees on the running to 10⁻⁵. PDG 2026: λ < 0 above 4.9 × 10¹⁰ GeV (one-loop running: 2.4 × 10⁸); absolute stability needs M_t < 171.05 GeV, 3.3σ below the measured 172.60; leading-order probability of decay in our past light cone 10⁻⁸⁵², (Γ/V)^−¼ = 10²²³ yr (Andreassen et al. 10¹⁶¹ at M_t = 173.1). The Higgs field switched on at 159.6 GeV, 9.4 ps after the Big Bang (lattice data + P2). Also found: a g_Y typo in Buttazzo et al. and their g₃(M_t) 0.0018 high, their quoted 171.53 GeV bound inconsistent with their own formula (171.12), and a past-light-cone volume of 0.123/H₀⁴ (not 0.15). Offline vacuum-stability explorer (three-loop RGEs in the browser). Spec corrected (PDG 2026, ~15 GB, efficiencies, duplicates, calibration). |
+| Q1 Raw exposures to science images (Pillars) | **done** — [84-pillars-of-creation/](84-pillars-of-creation/). 229 archive exposures (Hubble 5773, 13926 and 16359, Webb 2739) rebuilt into 20 mosaics on one 0.04″ grid, tied to Gaia DR4 at each date. Our stars lie 0.5–3 mas from Gaia on average (official mosaics 7–48 mas, the 2014 Heritage mosaic 1.64″, because it kept the telescope's own pointing); brightness within 1% of three of five official mosaics (the other two do not keep the nebula's light). **Jet** in the left pillar: its tip moved at 100 ± 11 km/s from 1995 to 2014, half of NASA's 2015 figure; Webb's image of 2022 as a referee gives 94 ± 14. **Two hidden sources** that only Webb sees, from 4.4 μm on, both longer than a star is wide (0.26″ against 0.16″) and stretched along their flows. One lies 0.2″ from the globule E23, where McCaughrean & Andersen (2002) suspected a deeply embedded protostar that they could not see (chance 0.4%). The other lies 0.1″ from the water maser of Healy et al. (2004), who concluded that a "previously unseen protostar" must excite it (chance 0.1%); it may drive the outflow HH 1176, whose ring drifts at 15 ± 2 km/s. Both are candidates without a spectrum, and we found no publication that makes either link. **Retreat** of the pillars' surfaces −0.3 ± 0.6 km/s from 154 edges, so a pillar lasts at least 71,000 years (0.03 km/s or more expected from the mass loss). **Layers** of Hester et al. (1996) found again: Hα 0.05″ outside [S II], [O III] further out. A_V 2.5 mag; to the eye a pale pink glow of 0.0007 cd/m². **Traps measured:** [N II] in the wide Hα filter of 2014 fakes a retreat of 2.2 ± 0.4 km/s, unequal [S II] filters fake a glow that flares up, a round blur fakes a 9 mas drift, averages of weak patches fake a wind, because each fit stays near its starting value (trying every common shift instead gives 4 ± 6 km/s, so no answer), and one of 30 simulated knots came out wrong with an error as small as the others'. |
+| Q2 New lunar craters | not started |
+| Q3 A Martian year and the 2018 dust storm | not started |
+| Q4 Enceladus plumes and tides | not started |
+| Q5 Ice giants and the solar cycle | not started |
+| Q6 Interstellar comet 3I/ATLAS | not started |
+| Q7 Young-star jets and the Orion explosion | not started |
+| Q8 Barnard 68 extinction map | not started |
+| Q9 Nebula temperature maps | **done** — [86-nebula-temperatures/](86-nebula-temperatures/). None of the three nebulae has one temperature. **Orion** (4.4 GB cut from the 80 GB MUSE mosaic, 643,199 spectra, 21 lines; [O III] 4363 from 8,281 fibre spectra of 2004): N⁺ 9,250 K, S⁺⁺ 8,380 K, O⁺⁺ 8,480 K, and N⁺ falls from 9,800 K at the Trapezium to 8,710 K at the edge. In the slit of Esteban et al. 2004 we get 9,850/8,630/8,530 K; their raw lines through our sums give 9,920/8,530/8,380 K, so their 10,400 K for S⁺⁺ comes from the dust law of 1970 and older atomic data. The N⁺ map of Weilbacher et al. 2015 reads ~8% high, because their fits of [N II] 5755 run free where the line is faint. **The hottest spots are dense, not hot** (known for three discs since Mesa-Delgado et al. 2012): 40 of 76 evaporating discs read hotter than 95% of random places (4 expected by chance); read as density, 23 discs give n ∝ d^(−1.33 ± 0.14), with −4/3 expected if all lose gas at the same rate (Boyden et al. 2025 saw this first, in radio lines). **NGC 7009:** the hot core in N⁺ (16,600 K) is light of recombining N⁺⁺ (57% of the line), without it 10,400 K. Five thermometers read 5,900–10,300 K, and two counts of oxygen differ by 4.3 (4.9 in the field of Tsamis et al. 2008, who found 5.1). Uneven temperature would need a spread of 28% and still gives only 2.1; the sky shows 1.8%. Half a percent of the mass at 2,000 K, with 190 times the heavy atoms, does fit; Fang & Liu 2013 and Richer et al. 2013 found other signs of such gas. **The Ring** from Hubble's filters: 11,200 K inside, 9,460 K at the rim, within 3% of O'Dell et al. 2013. **Published unevenness is mostly noise:** the Ring's finest structure is not shared by two parts of Hubble's detector (t² grows by 0.0003, published 0.0043), and in the four Orion slits of Rubin et al. 2003, read back from the paper's vector figures, neighbouring points and MUSE share only 0–0.009 of the published 0.007–0.018, and the jumps grow where the light is faint (its power −2.0 ± 0.2 for N⁺, −1.8 ± 0.2 for O⁺⁺; a camera's read-out noise gives −2). Rubin et al. judged most of it real; MUSE puts the real part of the jumps at 1 ± 9%. What is left hides 1–2% of the oxygen, not the 36% that some explanations need. **Webb's Ring:** H₂ at 616 ± 55 and 591 ± 48 K beside gas of 9,100–11,000 K; layers at 17″ (S³⁺), 26″ (Ne⁺⁺), 27″ (H₂) and 28″ (warm dust and PAH); the published 17,500 knots cannot be pinned down (a scrambled image has more peaks). 16 figures, an offline page (read the spectrum at any spot of Orion, build your own gas, peel the Ring), 106 self-checks. 11 GB downloaded, 7.6 GB kept. |
+| Q10 Planetary nebula expansion distances | not started |
+| Q11 Light echoes | not started |
+| Q12 Eta Carinae's Great Eruption | not started |
+| Q13 SN 1987A in images | **done** — [87-supernova-1987a/](87-supernova-1987a/). 441 Hubble exposures of 1994–2025 tied to Gaia DR4 and stacked into 113 pictures from 41 dates (stars to 0.71, 0.46 and 0.30 mas for WFPC2, HRC and UVIS; the archive's pointing of one visit in 1996 was wrong by 1.45″), with Chandra, IUE, JWST (1232, 2763, 3131, 7806) and VLT data. The ring's brightness on 12 visits is within 1% (red) and 3% (blue) of Rosu et al. 2024. **Ring:** brightest on day 7,300 in [O III], 8,185 (8,010–8,370) in red, 8,505 in blue, 10,320 in soft X-rays, while hard X-rays have not turned down; 41% of the red light was left in August 2025. A smooth curve places a lopsided peak ~200 days late. 26 hot spots, the eastern half lit two years before the western. **Growth** 675 ± 33 km/s with the broad Gaussian of Larsson et al. 2019 (680 ± 50), but 408 ± 25 for the crest: on a made-up ring that stands still, new light outside fakes 330 km/s in the first and 70 in the second. **Southwest:** one stretch grew 2.5 times brighter in [O III] from August 2021 to August 2025, the rest lost 17%. UVES and MUSE spectra show three oxygen knots with little or no hydrogen, receding at 1,870, 2,300 and 3,490 km/s and flying at about 5,000 in all; JWST shows ten lines of S, Ca, Ar, Mg and Si that lit up at the third knot between 2023/24 and autumn 2025 ([S IV] 25 times). That is debris from inside the star reaching the ring, first seen here and in the northeast by Larsson et al. and Jones et al. in 2023; we found no paper on the oxygen knots, the brightening in Hubble's pictures or the lines of 2025. Forecast for Hubble's picture of 28 August 2026 (public on 28 February 2027): 1.8 times the new light of August 2025. **Debris:** free flight (size ∝ age^(1.05 ± 0.01) in red, 0.94 ± 0.02 in blue), 3.8 times brighter in red since 2001, titanium-44 at most 21% of that; the X-ray recipe of Larsson et al. 2011, fixed before 2009, now predicts 1.9 times too much. **Centre:** the argon that JWST sees comes towards us at 265 ± 5 km/s, kick 433 ± 64 km/s (Larsson et al. 2025: 510 ± 55). **Distance** from the light echo in 122 IUE spectra and a ring radius of 842 ± 15 mas: 49.9 ± 1.2 kpc if the gas shone at once, 44.7 ± 1.5 if the delay is left free, which is the old dispute between Panagia and Gould; the free fit is the better one and yet wrong, for with the double stars' 49.59 kpc put in, the delay is 25 days (< 41). 12 figures, a film, an offline page (move through the visits, tune through the speeds of the gas), 95 self-checks. 2.9 GB. |
+| Q14 Andromeda star by star | not started |
+| Q15 Cepheids in NGC 4258 | not started |
+| Q16 PHANGS star formation | not started |
+| Q17 M87 jet proper motions | not started |
+| Q18 Galaxy sizes, shapes and bars | **done** — [85-galaxies-grow-up/](85-galaxies-grow-up/). 6,888 galaxies above 10⁹ M☉ at z = 0.5–9 in the CEERS field (98 arcmin²), with PSFs from stars and our own Sérsic fitter in six JWST filters. Our sizes agree with McGrath et al. 2026's to 1.5% (scatter 7–11%), and our fits of Hubble's F160W image with van der Wel et al.'s to 0.3% (scatter 5%). At 5 × 10¹⁰ M☉ and a fixed rest-frame 0.5 μm: **star-forming R_e ∝ (1+z)^(−0.97 ± 0.08)** (−0.92 ± 0.14 below z = 3, −1.11 ± 0.19 above z = 2; van der Wel et al. −0.75, Yang et al. −1.21 ± 0.05), **quiescent −1.72 ± 0.21** (van der Wel et al. −1.48). The masses are the weak link: LePhare, CIGALE or Dense Basis masses turn our −0.98 into −0.74 to −0.88 for the same galaxies. One filter for all redshifts would give −0.58. **3-D shapes:** 80 ± 5% of the galaxies of 1–3 × 10⁹ M☉ are cigar-like at z = 3–8, 30 ± 8% at z = 0.5–1. **Mess:** real galaxies at z = 3–7 are 1.3–1.5 times as lopsided as z ≈ 1.25 galaxies moved out there by computer. **Bars:** the finder calls 17, 22, 15, 11 and 5% of the discs barred from z = 0.5 to 4. Beyond z = 2 it calls 9.3%, against 19.0% expected if discs had not changed (p = 0.0006), but 11.6% if bars were as small as the discs of that time (p = 0.20), so only long bars were clearly rarer; at z = 3–4 the calls are no more than the expected false alarms. **Milky Way ancestors** grow from 1.6 kpc at z = 3 to 4.2 kpc at z = 0.5. **Hubble** measured sizes within 3% of JWST's, but its catalogue lacks 26 of 253 massive galaxies beyond z = 3, mostly dusty ones. 12 figures, an offline page with portraits of 5,549 galaxies and a bar quiz, 70 self-checks |
+| Q19 Supernova Refsdal | not started |
+| Q20 WASP-39 b with JWST | not started |
+| R1–R55 Replications | not started; tracked in [replications/README.md](replications/README.md#status) |

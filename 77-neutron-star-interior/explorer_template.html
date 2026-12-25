@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a neutron star</title>
+<meta name="claude:search" content="An interactive neutron-star builder. Four sliders set how stiff matter is above nuclear density, and the page solves the TOV equations of general relativity in the browser to draw the whole family of stars on a mass-radius diagram, over NICER X-ray measurements of five pulsars, the 2.08 solar-mass pulsar J0740+6620 and the GW170817 merger. It reports the heaviest star, radius, tidal deformability and sound speed, draws a to-scale cut-away of the star and compares the crust with what pulsar glitches need; an equation-of-state explorer and mass-radius diagram toy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+/* VOICE everyday science for a curious amateur: exact numbers, calm ground, nothing loud
+   IDEA a journal's mass-radius plate that you drive: four numbers about matter in, a family of stars out
+   PICTURE the live mass-radius diagram over NICER regions, J0740's mass and GW170817; below, a to-scale cut-away of the star and its pressure curve
+   COLOUR white or deep night ground; ink for your stars; X-PSI blue, Illinois-Maryland orange, GW aqua; violet ramp for density; pass/fail green and red with icons
+   TYPE Literata 600 for titles and big figures, Source Sans 3 for text, labels and numbers
+   LAYOUT laptop: chart three fifths left, readouts, sliders and verdicts right; phone: title, chart, sticky readout, sliders, verdicts */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--panel:light-dark(#f4f5f7,#161a21);--ink:light-dark(#10131a,#e9ebf0);--ink2:light-dark(#4b5160,#b6bbc6);--muted:light-dark(#737985,#8d93a0);--grid:light-dark(#e7e8ec,#232833);--axis:light-dark(#b9bdc6,#454b59);--wash:light-dark(#e9ebef,#222731);--named:light-dark(#b4b8c1,#4f5664);--xpsi:light-dark(#2a78d6,#3987e5);--im:light-dark(#eb6834,#d95926);--gw:light-dark(#1baf7a,#199e70);--good:#0aac23;--goodtext:light-dark(#006c10,#4fd466);--bad:#dc3c3d;--badtext:light-dark(#b3261e,#ff8a80);--v1:light-dark(#efedf9,#2b2742);--v2:light-dark(#d6d0f1,#3d3566);--v3:light-dark(#aa9fe3,#584b9a);--v4:light-dark(#7867c9,#7f6fd0);--v5:light-dark(#4a3aa7,#ada2ee);--serif:"Literata",Georgia,"Times New Roman",serif;--sans:"Source Sans 3","Segoe UI",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 var(--sans);overflow-x:clip}
+.band{padding:clamp(22px,3.4vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px)}
+h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:10px}
+p{margin:.4em 0 .8em;max-width:70ch}
+.lede{font-size:17px;color:var(--ink2);margin-top:10px}
+.top{padding-bottom:6px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px 40px;align-items:end}
+.head .lede{margin:0}
+.stage{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(16px,2.4vw,36px);align-items:start}
+.plot{position:relative}
+.fig{position:relative;height:clamp(360px,64vh,620px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig svg text{font:13px var(--sans);fill:var(--ink2);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fig .tick{fill:var(--muted)}
+.fig .gl{stroke:var(--grid)}
+.fig .hl{stroke:var(--axis);stroke-width:1.1}
+.fig .frame{fill:none;stroke:var(--axis)}
+.fig .c95{fill-opacity:.06;stroke-width:1}
+.fig .c68{fill-opacity:.2;stroke:none}
+.fig .xp{fill:var(--xpsi);stroke:var(--xpsi)}
+.fig .imr{fill:var(--im);stroke:var(--im)}
+.fig .dim{opacity:.18}
+.fig .gwb{fill:none;stroke:var(--gw);stroke-width:1.6;stroke-dasharray:6 3}
+.fig .j0740{fill:var(--wash)}
+.fig .named{fill:none;stroke:var(--named);stroke-width:1.2}
+.fig .named.on{stroke:var(--ink2);stroke-width:2}
+.fig .you{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.fig .you.ac{stroke-width:2;stroke-dasharray:1 5}
+.fig .mk{fill:var(--bg);stroke:var(--ink);stroke-width:2.2}
+.fig .bf{fill-opacity:.16;stroke:none}
+.fig .bl{fill:none;stroke-width:1.4;stroke-dasharray:5 3}
+.fig .lead{stroke:var(--muted);fill:none}
+.fig .ref{stroke:var(--axis);stroke-dasharray:3 3}
+.fig .lab{fill:var(--ink)}
+.fig .strong{font-weight:600;fill:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--ink2);margin:0 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend svg{width:22px;height:12px;flex:none}
+.seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:14px;color:var(--ink2)}
+.seg button{font:inherit;font-size:14px;min-height:36px;padding:4px 12px;border-radius:18px;border:1px solid var(--axis);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg button:focus-visible,select:focus-visible,input:focus-visible,.tbtn:focus-visible{outline:2px solid var(--xpsi);outline-offset:2px}
+.note{font-size:14px;color:var(--ink2);margin-top:10px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.35;padding:6px 9px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-115%);display:none;z-index:3}
+.side{display:grid;gap:18px}
+.readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;background:var(--bg);border-bottom:1px solid var(--grid);padding-bottom:12px}
+.readout div{display:grid}
+.readout small{font-size:13px;color:var(--ink2)}
+.readout b{font:600 clamp(24px,2.6vw,32px)/1.1 var(--serif);white-space:nowrap;font-variant-numeric:tabular-nums}
+.readout b i{font:400 15px var(--sans);color:var(--ink2);font-style:normal}
+.controls{display:grid;gap:12px}
+label,.lbl{font-size:14px;color:var(--ink2)}
+select{font:16px var(--sans);width:100%;min-height:44px;padding:6px 10px;border:1px solid var(--axis);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:0 10px}
+.sl output{font:600 16px var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sl input{grid-column:1/-1}
+input[type=range]{width:100%;height:30px;margin:2px 0 0;accent-color:var(--ink);background:transparent}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tbtn{font:600 14px var(--sans);min-height:36px;padding:4px 12px;border-radius:8px;border:1px solid var(--axis);background:var(--panel);color:var(--ink);cursor:pointer}
+.small{font-size:13px;color:var(--muted)}
+.tests{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tests li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start;font-size:15px;line-height:1.4}
+.tests b{font-weight:600}
+.ic{width:18px;height:18px;flex:none;margin-top:1px}
+.ok{color:var(--goodtext)}.no{color:var(--badtext)}
+.nic{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.nic td,.nic th{padding:4px 6px;text-align:left;border-bottom:1px solid var(--grid);white-space:nowrap}
+.nic th{font-weight:600;color:var(--ink2)}
+.nic tr[data-psr]{cursor:default}
+.nic tr.on td{background:var(--panel)}
+.chip{display:inline-flex;align-items:center;gap:4px}
+.chip .ic{width:15px;height:15px;margin:0}
+.inside{background:var(--panel)}
+.ins{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(16px,3vw,44px);align-items:start}
+.cutfig{height:clamp(300px,42vh,420px)}
+.pfig{height:clamp(320px,46vh,440px)}
+.inside .fig svg text{stroke:var(--panel)}
+.meter{margin-top:14px}
+.track{position:relative;height:14px;background:var(--wash);border-radius:7px;margin:8px 0 26px}
+.fill{position:absolute;left:0;top:0;bottom:0;background:var(--v4);border-radius:7px}
+.mark{position:absolute;top:-4px;height:22px;border-left:2px solid var(--ink)}
+.mark span{position:absolute;top:24px;transform:translateX(-50%);font-size:13px;color:var(--ink2);white-space:nowrap}
+.scroll{overflow-x:auto}
+table.models{width:100%;border-collapse:collapse;font-size:15px}
+.models th,.models td{padding:7px 8px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}
+.models th{font-weight:600;color:var(--ink2);font-size:14px;vertical-align:bottom}
+.models td:first-child,.models th:first-child,.models td:nth-child(2),.models th:nth-child(2){text-align:left}
+.models td:nth-child(2){white-space:normal;color:var(--ink2);font-size:14px}
+.models td{font-variant-numeric:tabular-nums}
+.about{font-size:15px}
+.about .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 36px}
+.about h3{font:600 16px var(--sans);margin:12px 0 2px}
+.about p{color:var(--ink2);margin:0 0 6px}
+@media(max-width:900px){.stage,.ins,.head{grid-template-columns:minmax(0,1fr)}.fig{height:clamp(340px,58vh,520px)}}
+@media(max-width:600px){.lede{font-size:16px}.readout{position:sticky;top:0;z-index:4;padding-top:8px;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 8px}.readout b{font-size:20px}.readout b i{font-size:12px}.readout small{font-size:12px;line-height:1.2}
+table.models{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--grid)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--ink2);text-align:left}.stack td:first-child{font-weight:600}}
+@media(prefers-reduced-motion:no-preference){.fill{transition:width .25s ease}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-ok" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#0aac23"/><path d="M4.4 8.4l2.4 2.4 4.8-5.2" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-no" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#dc3c3d"/><path d="M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></symbol>
+</svg>
+<header class="band top"><div class="wrap head">
+<h1>Build a neutron star</h1>
+<p class="lede">A neutron star packs more than the Sun's mass into a ball about 24 km across. Its size and its heaviest possible mass hang on one unknown: how hard matter pushes back past nuclear density. Set that push, and the page solves Einstein's equations for every star it allows; the measurements judge the result.</p>
+</div></header>
+<main>
+<section class="band" aria-label="Mass-radius builder"><div class="wrap stage">
+<div class="plot">
+<div class="legend" id="legend"></div>
+<div class="fig" id="mrbox"><svg id="mr" role="img" aria-label="Mass against radius for the chosen equation of state, with the NICER pulsar regions, the mass of PSR J0740+6620 and the GW170817 radius box"></svg></div>
+<div class="tip" id="tip"></div>
+<div class="seg" id="bandpick"><span>Shade what the data prefer (90%):</span></div>
+<p class="note">Each point on the black curve is one star; heavier stars have denser centres. The curve ends at the heaviest star the matter can hold up: anything heavier collapses into a black hole. Dotted: stars whose centres need sound faster than light. Shaded regions: where NICER's X-ray pulse fits put five pulsars (darker 68%, lighter 95%). The two teams fit the same photons with different codes and hot-spot shapes.</p>
+</div>
+<aside class="side">
+<div class="readout" id="readout"></div>
+<div class="controls">
+<div><label for="preset">Start from</label><select id="preset"></select></div>
+<div id="sliders"></div>
+<div class="row"><button class="tbtn" id="reset" type="button">Back to the starting point</button><span class="small" id="pinfo"></span></div>
+</div>
+<div><ul class="tests" id="tests"></ul></div>
+</aside>
+</div></section>
+
+<section class="band inside" aria-label="Inside the star"><div class="wrap">
+<div class="ins">
+<div>
+<h2 id="insT">Inside the 1.4 M☉ star</h2>
+<div class="seg" id="whichpick"></div>
+<div class="fig cutfig"><svg id="cut" role="img" aria-label="To-scale cut-away of the star, layer by layer"></svg></div>
+<div class="meter" id="meter"></div>
+</div>
+<div>
+<h2>How hard matter pushes back</h2>
+<p class="note" style="margin-top:0">Pressure against density, the equation of state itself. Your three straight pieces (on these log scales) meet at the dashed densities; the dots are the centres of the 1.4 M☉ star and of the heaviest star. Grey: the published models' own tables.</p>
+<div class="fig pfig"><svg id="prho" role="img" aria-label="Pressure against rest-mass density for the chosen equation of state"></svg></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" aria-label="Published models"><div class="wrap">
+<h2>How the published models fare</h2>
+<p>The same four tests applied to each model's own table (not the four-number fit), from this project's scorecard. NICER counts the regions of the nine analyses shown above that the model's curve crosses. "Use the fit" loads Read et al.'s four-number version into the builder.</p>
+<div class="scroll"><table class="models stack" id="models"></table></div>
+<p class="small" style="max-width:none">Fastest sound: the largest sound speed anywhere inside the heaviest star, as the table is interpolated (straight lines in log pressure against log energy density). * ALF2's table has a pressure jump at its quark-matter transition (rows 95–96 of the LALSuite file: pressure up 58% while energy density rises 0.6%), which sends the interpolated sound speed to 1.5c; Read et al. (2009) list 0.64c for this model. † MPA1 passes c by 0.8% just below its centre; centred differences between table rows give 0.99c, and Read et al. 0.994c.</p>
+</div></section>
+
+<section class="band about" aria-label="About the calculation"><div class="wrap">
+<h2>How the page works</h2>
+<div class="cols">
+<div>
+<h3>The matter</h3>
+<p>Read et al.'s (2009) piecewise polytrope: the SLy crust, then three pieces where pressure rises as density to the power Γ₁, Γ₂ and Γ₃, meeting at 10<sup>14.7</sup> and 10<sup>15</sup> g/cm³ (1.9 and 3.8 times nuclear saturation), with p₁ the pressure at the first. The crust ends at SLy's 0.076 nucleons per fm³.</p>
+<h3>The stars</h3>
+<p>The Tolman-Oppenheimer-Volkoff equations, integrated in pseudo-enthalpy (Lindblom 1992), with the tidal Love number (Hinderer 2008) and Hartle's (1967) moment of inertia. It is this project's Python solver ported line by line to JavaScript: on 75 equations of state the two agree on maximum mass, radius and tidal deformability to about one part in a billion.</p>
+</div>
+<div>
+<h3>The tests</h3>
+<p>Heaviest pulsar: the heaviest star must not be so light that PSR J0740+6620 (2.08 ± 0.07 M☉, Fonseca et al. 2021) has under a 5% chance of being lighter. GW170817: the combined tidal deformability Λ̃ at chirp mass <span id="mcv"></span> M☉ and mass ratio 0.87 must lie in 70–720, the 90% range of Abbott et al. (2019, low-spin prior). The dashed box is LIGO/Virgo's 2018 radius, 11.9 ± 1.4 km. NICER: the curve must cross each 95% region. Causality: sound slower than light up to the heaviest star's centre.</p>
+</div>
+<div>
+<h3>The data and caveats</h3>
+<p>NICER regions are smoothed from the published samples: X-PSI team (Kini et al. 2026, Salmi et al. 2024, Choudhury et al. 2024, Mauviard et al. 2025, 2026) and Illinois-Maryland team (Miller et al. 2019, Dittmann et al. 2024, Miller et al. 2026a, b). Radii depend on the assumed hot-spot shapes. The shaded bands are this project's nested-sampling fits of the same four numbers. Glitch needs come from this project's fit to Vela's glitches (after Link et al. 1999); entrainment after Chamel (2013). Phase transitions and twin stars lie outside this family of models.</p>
+</div>
+</div>
+</div></section>
+</main>
+<script>
+/*__DATA__*/
+/*__SOLVER__*/
+{
+const D = DATA, C = D.constants;
+TOV.settings.rhoT = C.rho_t;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[c]);
+const f = (x, d) => Number.isFinite(x) ? x.toFixed(d) : "–";
+const ICON = ok => `<svg class="ic" aria-hidden="true"><use href="#i-${ok ? "ok" : "no"}"/></svg>`;
+const SAT = C.rho_sat, DRIP = 4.3e11, KC = C.r_causal_gm * TOV.MSUN_KM;
+const PSRS = [...new Set(D.nicer.map(n => n.psr))];
+const TEAMS = [["X-PSI", "X-PSI team", "xp", "--xpsi"], ["IM", "Illinois-Maryland team", "imr", "--im"]];
+const BANDCLR = {xpsi_now: "--xpsi", im_now: "--im", gw_j0740: "--gw"};
+const SLIDERS = [
+  {i: 0, label: "Pressure p₁ at 1.9 × nuclear density", min: 33.6, max: 35.4, step: 0.005,
+   show: v => `10<sup>${v.toFixed(2)}</sup> dyn/cm² (${f(10 ** v / 1.602176634e33, 0)} MeV/fm³)`},
+  {i: 1, label: "Stiffness Γ₁, from the crust to 1.9 × nuclear", min: 1.4, max: 5, step: 0.01, show: v => v.toFixed(2)},
+  {i: 2, label: "Stiffness Γ₂, from 1.9 to 3.8 × nuclear", min: 1, max: 5, step: 0.01, show: v => v.toFixed(2)},
+  {i: 3, label: "Stiffness Γ₃, above 3.8 × nuclear", min: 1, max: 5, step: 0.01, show: v => v.toFixed(2)}];
+
+/*__INREGION__*/
+function inPoly(L, x, y) {
+  let c = false;
+  for (let i = 0, j = L.length - 1; i < L.length; j = i++) {
+    const xi = L[i][0], yi = L[i][1], xj = L[j][0], yj = L[j][1];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c;
+  }
+  return c;
+}
+// does the M-R curve (m rising along the stable branch) cross any of these closed regions?
+function inRegion(lines, m, r, mMax) {
+  let lo = Infinity, hi = -Infinity;
+  for (const L of lines) for (const p of L) { lo = Math.min(lo, p[1]); hi = Math.max(hi, p[1]); }
+  const a = Math.max(lo, m[0]), b = Math.min(hi, mMax, m[m.length - 1]);
+  if (!(b > a)) return false;
+  let j = 0;
+  for (let k = 0; k <= 600; k++) {
+    const mm = a + (b - a) * k / 600;
+    while (j < m.length - 2 && m[j + 1] < mm) j++;
+    const rr = r[j] + (mm - m[j]) / (m[j + 1] - m[j]) * (r[j + 1] - r[j]);
+    if (!Number.isFinite(rr)) continue;
+    for (const L of lines) if (inPoly(L, rr, mm)) return true;
+  }
+  return false;
+}
+/*__END_INREGION__*/
+
+function cdfJ(m) {
+  const g = D.j0740;
+  if (m <= g.m[0]) return 0;
+  if (m >= g.m[g.m.length - 1]) return 1;
+  let i = 0;
+  while (g.m[i + 1] < m) i++;
+  return g.cdf[i] + (m - g.m[i]) / (g.m[i + 1] - g.m[i]) * (g.cdf[i + 1] - g.cdf[i]);
+}
+
+// ---- state ----------------------------------------------------------------------------
+let theta = D.presets[0].theta.slice(), preset = 0, band = "none", which = "s14", focus = null, S = null;
+try {
+  const saved = JSON.parse(localStorage.getItem("ns-builder") || "null");
+  if (saved && Array.isArray(saved.theta) && saved.theta.length === 4 && saved.theta.every(Number.isFinite)) {
+    theta = saved.theta; preset = Math.min(saved.preset | 0, D.presets.length - 1);
+  }
+} catch (e) { /* storage unavailable: start from the first preset */ }
+
+function solve() {
+  const eos = TOV.makePP(...theta), fam = TOV.family(eos);
+  const m = fam.stars.map(s => s.m), r = fam.stars.map(s => s.r);
+  const s14 = TOV.atMass(fam, 1.4, true), gw = TOV.lambdaTilde(fam, C.mc, C.q);
+  const top = TOV.star(eos, fam.hcMax, true);
+  const nic = D.nicer.map(n => inRegion(n.c95, m, r, fam.mMax));
+  S = {eos, fam, m, r, s14, gw, top, nic, pJ: cdfJ(fam.mMax)};
+}
+
+// ---- controls -------------------------------------------------------------------------
+$("preset").innerHTML = ["model", "fit"].map(k => `<optgroup label="${k === "model" ? "Published models (four-number fits)" : "Best fits to the data (this project)"}">` +
+  D.presets.map((p, i) => p.kind === k ? `<option value="${i}">${esc(p.label)}</option>` : "").join("") + "</optgroup>").join("");
+$("sliders").innerHTML = SLIDERS.map(s => `<div class="sl"><label for="s${s.i}">${s.label}</label><output id="o${s.i}" for="s${s.i}"></output>
+  <input type="range" id="s${s.i}" min="${s.min}" max="${s.max}" step="${s.step}"></div>`).join("");
+const legendItems = [
+  [`<svg viewBox="0 0 22 12"><path d="M1 6h20" stroke="var(--ink)" stroke-width="2.6"/></svg>`, "Your stars"],
+  [`<svg viewBox="0 0 22 12"><path d="M1 6h20" stroke="var(--named)" stroke-width="1.6"/></svg>`, "Published models"],
+  [`<svg viewBox="0 0 22 12"><rect x="1" y="1" width="20" height="10" rx="2" fill="var(--xpsi)" fill-opacity=".35" stroke="var(--xpsi)"/></svg>`, "NICER, X-PSI team"],
+  [`<svg viewBox="0 0 22 12"><rect x="1" y="1" width="20" height="10" rx="2" fill="var(--im)" fill-opacity=".35" stroke="var(--im)"/></svg>`, "NICER, Illinois-Maryland team"],
+  [`<svg viewBox="0 0 22 12"><rect x="1.5" y="1.5" width="19" height="9" fill="none" stroke="var(--gw)" stroke-width="1.6" stroke-dasharray="4 2"/></svg>`, "GW170817"]];
+function drawLegend(hl) {
+  const items = legendItems.slice();
+  if (hl) items.splice(2, 0, [`<svg viewBox="0 0 22 12"><path d="M1 6h20" stroke="var(--ink2)" stroke-width="2.2"/></svg>`, `${esc(hl)} as published`]);
+  $("legend").innerHTML = items.map(([s, t]) => `<span>${s}${t}</span>`).join("");
+}
+$("bandpick").innerHTML += [["none", "Nothing"], ...Object.keys(D.bands).map(k => [k, {xpsi_now: "X-PSI data", im_now: "Illinois-Maryland data", gw_j0740: "GW170817 + radio only"}[k]])]
+  .map(([k, t]) => `<button type="button" data-band="${k}" aria-pressed="${k === band}">${t}</button>`).join("");
+$("whichpick").innerHTML = [["s14", "1.4 M☉ star"], ["top", "Heaviest star"]]
+  .map(([k, t]) => `<button type="button" data-which="${k}" aria-pressed="${k === which}">${t}</button>`).join("");
+$("mcv").textContent = C.mc.toFixed(3);
+
+function syncSliders() {
+  SLIDERS.forEach(s => { $("s" + s.i).value = theta[s.i]; $("o" + s.i).innerHTML = s.show(theta[s.i]); });
+  $("preset").value = String(preset);
+  const p = D.presets[preset], same = p.theta.every((v, k) => Math.abs(v - theta[k]) < 1e-9);
+  $("pinfo").textContent = same ? "" : "changed from " + p.short;
+}
+let queued = false;
+function update() {
+  if (queued) return;
+  queued = true;
+  requestAnimationFrame(() => {
+    queued = false;
+    solve(); syncSliders(); drawAll();
+    try { localStorage.setItem("ns-builder", JSON.stringify({theta, preset})); } catch (e) { /* ignore */ }
+  });
+}
+SLIDERS.forEach(s => $("s" + s.i).addEventListener("input", e => { theta[s.i] = +e.target.value; update(); }));
+$("preset").addEventListener("change", e => { preset = +e.target.value; theta = D.presets[preset].theta.slice(); update(); });
+$("reset").addEventListener("click", () => { theta = D.presets[preset].theta.slice(); update(); });
+$("bandpick").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; band = b.dataset.band;
+  $("bandpick").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); drawAll(); });
+$("whichpick").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; which = b.dataset.which;
+  $("whichpick").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); drawInside(); });
+
+// ---- readouts and verdicts ----------------------------------------------------------------
+function drawText() {
+  const {fam, s14, gw, nic, pJ} = S;
+  const cs = Math.sqrt(fam.cs2Max), csT = cs < 1 && cs.toFixed(3) === "1.000" ? cs.toFixed(4) : f(cs, 3);
+  $("readout").innerHTML = [["Heaviest star", f(fam.mMax, 2), "M☉"], ["Radius at 1.4 M☉", s14 ? f(s14.r, 2) : "none", s14 ? "km" : ""],
+    ["Tidal Λ at 1.4 M☉", s14 ? f(s14.lam, 0) : "none", ""], ["Fastest sound", csT, "c"]]
+    .map(([t, v, u]) => `<div><small>${t}</small><b>${v}${u ? ` <i>${u}</i>` : ""}</b></div>`).join("");
+  const okM = pJ >= 0.05, okG = Number.isFinite(gw.lt) && gw.lt >= C.lt[0] && gw.lt <= C.lt[1];
+  const nPass = nic.filter(Boolean).length;
+  const gwText = Number.isFinite(gw.lt)
+    ? `Λ̃ = ${f(gw.lt, 0)} for the merging pair (${f(gw.m1, 2)} + ${f(gw.m2, 2)} M☉); the signal allows ${C.lt[0]}–${C.lt[1]}.`
+    : `these stars cannot reach the ${f(gw.m1, 2)} M☉ of the heavier merging star.`;
+  const rows = PSRS.map(p => {
+    const cells = TEAMS.map(([t]) => { const k = D.nicer.findIndex(n => n.psr === p && n.team === t);
+      return `<td>${k < 0 ? '<span class="small">no analysis</span>' : `<span class="chip ${nic[k] ? "ok" : "no"}">${ICON(nic[k])}${nic[k] ? "crosses" : "misses"}</span>`}</td>`; }).join("");
+    return `<tr data-psr="${esc(p)}"${focus === p ? ' class="on"' : ""}><td>PSR ${esc(p)}</td>${cells}</tr>`; }).join("");
+  $("tests").innerHTML = `
+    <li>${ICON(okM)}<span><b class="${okM ? "ok" : "no"}">Heaviest pulsar:</b> PSR J0740+6620 weighs 2.08 ± 0.07 M☉; your heaviest star is ${f(fam.mMax, 2)} M☉, so the chance J0740 is lighter is ${f(100 * pJ, pJ < 0.1 ? 1 : 0)}%.</span></li>
+    <li>${ICON(okG)}<span><b class="${okG ? "ok" : "no"}">GW170817 tides:</b> ${gwText}</span></li>
+    <li>${ICON(nPass === nic.length)}<span><b class="${nPass === nic.length ? "ok" : "no"}">NICER:</b> the curve crosses ${nPass} of ${nic.length} pulsar regions (95%).
+      <table class="nic"><thead><tr><th>Pulsar</th><th>X-PSI</th><th>Illinois-Maryland</th></tr></thead><tbody>${rows}</tbody></table></span></li>
+    <li>${ICON(fam.causal)}<span><b class="${fam.causal ? "ok" : "no"}">Causality:</b> sound reaches ${csT} c ${fam.causal ? "at most, slower than light" : `before the centre of the heaviest star, faster than light`}.</span></li>`;
+}
+$("tests").addEventListener("pointerover", e => { const tr = e.target.closest("tr[data-psr]"); const p = tr ? tr.dataset.psr : null;
+  if (p !== focus) { focus = p; document.querySelectorAll(".nic tr[data-psr]").forEach(x => x.classList.toggle("on", x.dataset.psr === focus)); drawMR(); } });
+$("tests").addEventListener("pointerleave", () => { if (focus) { focus = null; document.querySelectorAll(".nic tr.on").forEach(x => x.classList.remove("on")); drawMR(); } });
+
+// ---- the mass-radius diagram ----------------------------------------------------------------
+const mr = $("mr"), tip = $("tip");
+let hits = [];
+function drawMR() {
+  const W = mr.clientWidth, H = mr.clientHeight;
+  if (!W || !H || !S) return;
+  const small = W < 520, L = small ? 38 : 46, R = 8, T = 26, B = 40, x0 = 8, x1 = 16, y1 = 2.8;
+  const X = r => L + (r - x0) / (x1 - x0) * (W - L - R), Y = m => T + (y1 - m) / y1 * (H - T - B);
+  const P = pts => pts.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1)).join("");
+  let s = `<defs><clipPath id="mrc"><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}"/></clipPath>
+    <pattern id="mrh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" class="hl"/></pattern></defs>`;
+  for (let r = 8; r <= 16; r += small ? 2 : 1) s += `<line class="gl" x1="${X(r)}" x2="${X(r)}" y1="${T}" y2="${H - B}"/><text class="tick" x="${X(r)}" y="${H - B + 18}" text-anchor="middle">${r}</text>`;
+  for (let m = 0; m <= 2.51; m += 0.5) s += `<line class="gl" x1="${L}" x2="${W - R}" y1="${Y(m)}" y2="${Y(m)}"/><text class="tick" x="${L - 6}" y="${Y(m) + 4}" text-anchor="end">${m.toFixed(1)}</text>`;
+  s += `<text x="${W - R}" y="${H - 4}" text-anchor="end">Radius (km)</text><text x="4" y="14">Mass (M☉)</text><g clip-path="url(#mrc)">`;
+  s += `<path d="${P([[x0, x0 / KC], [y1 * KC, y1], [x0, y1]])}Z" fill="url(#mrh)"/>`;
+  s += `<rect class="j0740" x="${L}" width="${W - L - R}" y="${Y(2.15)}" height="${Y(2.01) - Y(2.15)}"/>`;
+  if (band !== "none" && D.bands[band]) {
+    const b = D.bands[band], clr = `var(${BANDCLR[band]})`;
+    s += `<path class="bf" style="fill:${clr}" d="${P(b.m.map((m, i) => [b.r5[i], m]).concat(b.m.map((m, i) => [b.r95[i], m]).reverse()))}Z"/>`;
+    s += `<path class="bl" style="stroke:${clr}" d="${P(b.m.map((m, i) => [b.r50[i], m]))}"/>`;
+  }
+  for (const n of D.nicer) {
+    const cls = n.team === "X-PSI" ? "xp" : "imr", dim = focus && focus !== n.psr ? " dim" : "";
+    s += n.c95.map(l => `<path class="${cls} c95${dim}" d="${P(l)}Z"/>`).join("") + n.c68.map(l => `<path class="${cls} c68${dim}" d="${P(l)}Z"/>`).join("");
+  }
+  s += `<rect class="gwb" x="${X(10.5)}" y="${Y(1.6)}" width="${X(13.3) - X(10.5)}" height="${Y(1.17) - Y(1.6)}"/>`;
+  const short = D.presets[preset].short;
+  hits = [];
+  for (const c of D.named) {
+    const on = c.label === short || c.label.startsWith(short + " ");
+    s += `<path class="named${on ? " on" : ""}" d="${P(c.r.map((r, i) => [r, c.m[i]]))}"/>`;
+    c.m.forEach((m, i) => hits.push({x: X(c.r[i]), y: Y(m), t: `${c.label} (published table): ${f(m, 2)} M☉, ${f(c.r[i], 2)} km`}));
+  }
+  const pts = S.m.map((m, i) => [S.r[i], m]), cut = S.fam.stars.findIndex(st => st.hc > S.fam.hAcausal);
+  const good = cut < 0 ? pts : pts.slice(0, cut), bad = cut < 0 ? [] : pts.slice(Math.max(cut - 1, 0));
+  s += `<path class="you" d="${P(good)}"/>` + (bad.length > 1 ? `<path class="you ac" d="${P(bad)}"/>` : "");
+  S.fam.stars.forEach(st => hits.push({x: X(st.r), y: Y(st.m), t: `Your star: ${f(st.m, 3)} M☉, ${f(st.r, 2)} km, Λ = ${f(st.lam, 0)}`, you: 1}));
+  s += `</g>`;
+  // labels: causal limit, J0740, GW box, pulsars, heaviest star, highlighted model
+  s += `<text x="${X(8.15)}" y="${Y(2.62)}">Too compact</text>` + (small ? "" : `<text x="${X(8.15)}" y="${Y(2.62) + 16}">for causal matter</text>`);
+  s += `<text x="${W - R - 4}" y="${Y(2.15) - 6}" text-anchor="end">PSR J0740+6620: 2.08 ± 0.07 M☉</text>`;
+  s += `<text x="${X(11.9)}" y="${Y(1.17) + 17}" text-anchor="middle">GW170817 (LIGO/Virgo 2018)</text>`;
+  const labs = PSRS.filter(p => !p.startsWith("J0740")).map(p => {
+    const mine = D.nicer.filter(n => n.psr === p), mpk = mine.reduce((a, n) => a + n.peak[1], 0) / mine.length;
+    let rmin = Infinity;
+    mine.forEach(n => n.c95.forEach(l => l.forEach(q => { if (Math.abs(q[1] - mpk) < 0.06) rmin = Math.min(rmin, q[0]); })));
+    if (!Number.isFinite(rmin)) rmin = mine[0].peak[0];
+    return {p, ax: X(rmin) - 3, ay: Y(mpk), y: Y(mpk) + 4};
+  }).sort((a, b) => a.y - b.y);
+  labs.forEach((l, i) => { if (i && l.y - labs[i - 1].y < 16) l.y = labs[i - 1].y + 16; });
+  for (const l of labs) {
+    const tx = L + 6, te = tx + 40;
+    if (l.ax > te + 4) s += `<path class="lead" d="M${te + 3} ${l.y - 4}L${l.ax} ${l.ay}"/>`;
+    s += `<text class="${focus === l.p ? "strong" : ""}" x="${tx}" y="${l.y}">${esc(l.p.slice(0, 5))}</text>`;
+  }
+  const tp = S.fam.top;
+  s += `<circle class="mk" cx="${X(tp.r)}" cy="${Y(tp.m)}" r="5.5"/><text class="lab" x="${X(tp.r) + 9}" y="${Y(tp.m) - 9}">heaviest, ${f(tp.m, 2)} M☉</text>`;
+  if (S.s14) s += `<circle class="mk" cx="${X(S.s14.r)}" cy="${Y(1.4)}" r="4.5"/>`;
+  const hl = D.named.find(c => c.label === short || c.label.startsWith(short + " "));
+  drawLegend(hl ? hl.label : null);
+  s += `<rect class="frame" x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}"/>`;
+  mr.innerHTML = s;
+}
+function showTip(e) {
+  const box = mr.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
+  let best = null, bd = 22 * 22;
+  for (const h of hits) { const d = (h.x - x) ** 2 + (h.y - y) ** 2 - (h.you ? 30 : 0); if (d < bd) { bd = d; best = h; } }
+  if (!best) { tip.style.display = "none"; return; }
+  tip.textContent = best.t;
+  tip.style.display = "block";
+  const pb = mr.parentElement.getBoundingClientRect(), host = mr.parentElement.parentElement.getBoundingClientRect();
+  tip.style.left = Math.min(Math.max(best.x + pb.left - host.left, 110), host.width - 110) + "px";
+  tip.style.top = (best.y + pb.top - host.top) + "px";
+}
+mr.addEventListener("pointermove", showTip);
+mr.addEventListener("pointerdown", showTip);
+mr.addEventListener("pointerleave", () => { tip.style.display = "none"; });
+window.addEventListener("scroll", () => { tip.style.display = "none"; }, {passive: true});
+
+// ---- inside the star ------------------------------------------------------------------------
+const cut = $("cut");
+function rAtRho(st, rho) {
+  const h = TOV.hOfRho(S.eos, rho), pr = st.prof;
+  if (h >= st.hc) return 0;
+  for (let i = 0; i < pr.h.length - 1; i++)
+    if (pr.h[i] >= h && pr.h[i + 1] <= h) return pr.r[i] + (pr.h[i] - h) / (pr.h[i] - pr.h[i + 1]) * (pr.r[i + 1] - pr.r[i]);
+  return st.r;
+}
+function drawInside() {
+  const st = which === "top" ? S.top : S.s14;
+  $("insT").textContent = which === "top" ? `Inside the heaviest star (${f(S.fam.mMax, 2)} M☉)` : "Inside the 1.4 M☉ star";
+  const box = cut.parentElement, W = cut.clientWidth, nar = W < 440;
+  if (!st) {
+    box.style.height = "";
+    cut.innerHTML = `<text x="8" y="40">This matter cannot make a 1.4 M☉ star:</text><text x="8" y="60">its heaviest star is ${f(S.fam.mMax, 2)} M☉.</text>`;
+    $("meter").innerHTML = ""; return;
+  }
+  const g = S.eos.theta, R = st.r, rs = 2 * TOV.MSUN_KM * st.m;
+  const layers = [
+    {r1: rAtRho(st, TOV.RHO2), c: "--v5", t: "Inner core", d: `above 3.8 × nuclear, Γ₃ = ${f(g[3], 2)}`},
+    {r1: rAtRho(st, TOV.RHO1), c: "--v4", t: "Middle core", d: `1.9–3.8 × nuclear, Γ₂ = ${f(g[2], 2)}`},
+    {r1: st.rt, c: "--v3", t: "Outer core", d: `0.5–1.9 × nuclear, Γ₁ = ${f(g[1], 2)}`},
+    {r1: rAtRho(st, DRIP), c: "--v2", t: "Inner crust", d: "nuclei in superfluid neutrons", crust: 1},
+    {r1: R, c: "--v1", t: "Outer crust", d: "a solid of nuclei and electrons", crust: 1}];
+  layers.forEach((l, i) => { l.r0 = i ? layers[i - 1].r1 : 0; });
+  const vis = layers.filter(l => l.r1 - l.r0 > 1e-3);
+  const name = l => l.crust ? `${l.t}, ${f(l.r1 - l.r0, 2)} km thick` : `${l.t}, ${l.r0 < 1e-3 ? "centre to " + f(l.r1, 1) : f(l.r0, 1) + "–" + f(l.r1, 1)} km`;
+  const items = [...vis].reverse().map(l => ({r: (l.r0 + l.r1) / 2, t: name(l), d: l.d, c: l.c}));
+  items.push({r: rs, t: `Schwarzschild radius, ${f(rs, 1)} km`, d: "any smaller: a black hole", dash: 1});
+  const Rp = nar ? Math.min(W - 24, 330) : Math.max(150, Math.min(340, W - 250));
+  const H = nar ? Rp + 46 + items.length * 40 : Math.max(Rp + 60, items.length * 42 + 50);
+  if (Math.abs(box.clientHeight - H) > 1) box.style.height = H + "px";
+  const cx = 10, cy = nar ? Rp + 14 : H - 34, k = Rp / R;
+  const arc = r => r <= 0 ? "" : `M${cx + r * k} ${cy}A${r * k} ${r * k} 0 0 0 ${cx} ${cy - r * k}`;
+  let s = "";
+  for (const l of [...vis].reverse()) s += `<path d="${arc(l.r1)}L${cx} ${cy}Z" style="fill:var(${l.c})"/>`;
+  s += `<path d="${arc(rs)}" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="4 4"/>`;
+  const step = Rp < 200 ? 4 : 2;
+  for (let x = 0; x < R - (nar ? 1.3 : 0.6) * step; x += step) s += `<line class="hl" x1="${cx + x * k}" x2="${cx + x * k}" y1="${cy}" y2="${cy + 5}"/><text class="tick" x="${cx + x * k}" y="${cy + 20}" text-anchor="middle">${x}</text>`;
+  s += `<line class="hl" x1="${cx + R * k}" x2="${cx + R * k}" y1="${cy}" y2="${cy + 5}"/><text class="lab" x="${cx + R * k}" y="${cy + 20}" text-anchor="${nar ? "end" : "middle"}">${f(R, 2)} km</text>`;
+  if (nar) {
+    items.forEach((o, i) => {
+      const y = cy + 46 + i * 40;
+      s += o.dash ? `<path d="M10 ${y - 5}h16" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="4 3"/>` : `<rect x="10" y="${y - 12}" width="16" height="14" rx="3" style="fill:var(${o.c})"/>`;
+      s += `<text class="lab" x="34" y="${y}">${o.t}</text><text x="34" y="${y + 16}">${o.d}</text>`;
+    });
+  } else {
+    const lx = cx + Rp + 18, gap = Math.max(36, Math.min(46, (cy - 20) / items.length));
+    let ly = Math.max(18, cy - Rp);
+    for (const [i, o] of items.entries()) {
+      const ang = 0.62 - 0.11 * i, ax = cx + o.r * k * Math.cos(ang), ay = cy - o.r * k * Math.sin(ang);
+      s += `<path class="lead" d="M${ax} ${ay}L${lx - 6} ${ly - 4}"/><circle cx="${ax}" cy="${ay}" r="2.5" style="fill:var(--ink)"/>`;
+      s += `<text class="lab" x="${lx}" y="${ly}">${o.t}</text><text x="${lx}" y="${ly + 16}">${o.d}</text>`;
+      ly += gap;
+    }
+  }
+  cut.innerHTML = s;
+  const pct = 100 * st.crust, sc = 12, nP = 100 * C.need_plain, nE = 100 * C.need_entrained;
+  const okP = pct >= nP, okE = pct >= nE;
+  $("meter").innerHTML = `<div class="row" style="justify-content:space-between"><span class="lbl">Crust's share of the star's moment of inertia</span><b style="font:600 22px var(--serif)">${f(pct, 1)}%</b></div>
+    <div class="track"><div class="fill" style="width:${Math.min(pct / sc, 1) * 100}%"></div>
+    <div class="mark" style="left:${nP / sc * 100}%"><span>${f(nP, 1)}%</span></div><div class="mark" style="left:${nE / sc * 100}%"><span>${f(nE, 1)}%</span></div></div>
+    <ul class="tests"><li>${ICON(okP)}<span>Vela's glitches need ${f(nP, 1)}% if the crust's superfluid neutrons move freely: ${okP ? "enough" : "too little"}.</span></li>
+    <li>${ICON(okE)}<span>They need ${f(nE, 1)}% if the crystal lattice drags the neutrons along (entrainment): ${okE ? "enough" : "too little"}.</span></li></ul>`;
+}
+
+// ---- pressure against density ----------------------------------------------------------------
+const pr = $("prho");
+function drawP() {
+  const W = pr.clientWidth, H = pr.clientHeight;
+  if (!W || !H) return;
+  const L = 46, R = 10, T = 24, B = 40, x0 = 13.9, x1 = 15.6, y0 = 32.5, y1 = 36.6;
+  const X = v => L + (v - x0) / (x1 - x0) * (W - L - R), Y = v => T + (y1 - v) / (y1 - y0) * (H - T - B);
+  const P = pts => pts.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1)).join("");
+  let s = `<defs><clipPath id="prc"><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}"/></clipPath></defs>`;
+  for (const [v, t] of [[14, "10¹⁴"], [Math.log10(3e14), "3×10¹⁴"], [15, "10¹⁵"], [Math.log10(3e15), "3×10¹⁵"]])
+    s += `<line class="gl" x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${H - B}"/><text class="tick" x="${X(v)}" y="${H - B + 18}" text-anchor="middle">${t}</text>`;
+  for (const [v, t] of [[33, "10³³"], [34, "10³⁴"], [35, "10³⁵"], [36, "10³⁶"]])
+    s += `<line class="gl" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tick" x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${t}</text>`;
+  s += `<text x="${W - R}" y="${H - 4}" text-anchor="end">Density (g/cm³)</text><text x="4" y="14">Pressure (dyn/cm²)</text><g clip-path="url(#prc)">`;
+  if (band !== "none" && D.bands[band]) {
+    const b = D.bands[band], clr = `var(${BANDCLR[band]})`;
+    s += `<path class="bf" style="fill:${clr}" d="${P(b.logrho.map((x, i) => [x, b.lp5[i]]).concat(b.logrho.map((x, i) => [x, b.lp95[i]]).reverse()))}Z"/>`;
+  }
+  for (const c of D.named) s += `<path class="named" d="${P(c.logrho.map((x, i) => [x, c.logp[i]]))}"/>`;
+  const refs = [[Math.log10(C.rho_t), "crust ends"], [Math.log10(SAT), "nuclear"], [14.7, "ρ₁"], [15, "ρ₂"]];
+  refs.forEach(([v, t], i) => { s += `<line class="ref" x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${H - B}"/>`; });
+  const rc = st => st ? (TOV.evalEOS(S.eos, st.hc, new Float64Array(4))[3] / TOV.RHO_TO_KM) : NaN;
+  const rcTop = rc(S.top), pts = [];
+  for (let i = 0; i <= 160; i++) { const lr = x0 + (x1 - x0) * i / 160; pts.push([lr, Math.log10(TOV.pOfRho(S.eos, 10 ** lr))]); }
+  const lin = pts.filter(p => p[0] <= Math.log10(rcTop)), past = pts.filter(p => p[0] >= Math.log10(rcTop) - 0.011);
+  s += `<path class="you" d="${P(lin)}"/>` + (past.length > 1 ? `<path class="you ac" d="${P(past)}"/>` : "");
+  const lv = C.lvk_p2nuc, x2 = Math.log10(2 * C.rho_nuc_lvk);
+  s += `<path d="M${X(x2)} ${Y(Math.log10(lv[0] - lv[1]))}V${Y(Math.log10(lv[0] + lv[2]))}" stroke="var(--gw)" stroke-width="2"/><rect x="${X(x2) - 4}" y="${Y(Math.log10(lv[0])) - 4}" width="8" height="8" style="fill:var(--gw)"/>`;
+  const dots = [];
+  for (const st of [S.s14, S.top]) if (st) { const lr = Math.log10(rc(st)), y = Y(Math.log10(TOV.pOfRho(S.eos, 10 ** lr)));
+    s += `<circle class="mk" cx="${X(lr)}" cy="${y}" r="${st === S.top ? 5.5 : 4.5}"/>`; dots.push([X(lr), y, st === S.top ? "heaviest" : "1.4 M☉"]); }
+  s += `</g>`;
+  refs.forEach(([v, t], i) => { s += `<text x="${X(v) + 4}" y="${T + 14 + (i % 2) * 15}">${t}</text>`; });
+  s += `<text x="${X(x2)}" y="${Y(Math.log10(lv[0] - lv[1])) + 17}" text-anchor="middle">GW170817</text>`;
+  dots.forEach(([x, y, t]) => { if (x + 9 < W - R - 50) s += `<text class="lab" x="${x + 10}" y="${y + 4}">${t}</text>`; });
+  s += `<rect class="frame" x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}"/>`;
+  pr.innerHTML = s;
+}
+
+// ---- the models table ------------------------------------------------------------------------
+function drawTable() {
+  const keys = D.nicer.map(n => n.key), cols = ["Model", "Matter", "Heaviest star (M☉)", "Radius at 1.4 (km)", "Λ at 1.4", "J0740", "GW170817", "NICER", "Fastest sound (c)", "Crust share at 1.4", ""];
+  const mark = {ALF2: "*", MPA1: "†"};
+  const head = `<thead><tr>${cols.map(c => `<th>${c}</th>`).join("")}</tr></thead>`;
+  const body = D.scorecard.map(r => {
+    const n = keys.filter(k => r.nicer[k]).length, pi = D.presets.findIndex(p => p.kind === "model" && (r.label === p.short || r.label.startsWith(p.short + " ")));
+    const v = [esc(r.label), esc(r.kind), f(r.m_max, 2), r.r14 == null ? "–" : f(r.r14, 2), r.lam14 == null ? "–" : r.lam14,
+      `<span class="chip">${ICON(r.pass_mass)}${r.pass_mass ? "yes" : "no"}</span>`, `<span class="chip">${ICON(r.pass_gw)}${r.pass_gw ? "yes" : "no"}</span>`,
+      `<span class="chip">${ICON(n === keys.length)}${n} of ${keys.length}</span>`, `<span class="chip">${ICON(r.causal)}${f(r.cs_max, 3)}${mark[r.label] || ""}</span>`,
+      r.crust14 == null ? "–" : f(100 * r.crust14, 1) + "%", pi < 0 ? "" : `<button class="tbtn" type="button" data-preset="${pi}">Use the fit</button>`];
+    return `<tr>${v.map((x, i) => `<td data-l="${cols[i]}">${x}</td>`).join("")}</tr>`;
+  }).join("");
+  $("models").innerHTML = head + `<tbody>${body}</tbody>`;
+}
+$("models").addEventListener("click", e => { const b = e.target.closest("button[data-preset]"); if (!b) return;
+  preset = +b.dataset.preset; theta = D.presets[preset].theta.slice(); update(); $("preset").scrollIntoView({behavior: "smooth", block: "center"}); });
+
+function drawAll() { if (!S) return; drawText(); drawMR(); drawInside(); drawP(); }
+const ro = new ResizeObserver(() => { if (S) { drawMR(); drawInside(); drawP(); } });
+[mr, cut, pr].forEach(el => ro.observe(el));
+drawTable();
+solve(); syncSliders(); drawAll();
+}
+</script>
+</body>
+</html>

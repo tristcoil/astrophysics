@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Weigh two stars</title>
+<meta name="claude:search" content="Interactive explorer of eclipsing binary stars: move eight sliders (or let the page fit) until a two-star model runs through real TESS light curves and HARPS velocities of AI Phoenicis and read off masses and radii; follow how a third star tips the orbit until the eclipses end; browse the 776 weighed stars of DEBCat by mass, brightness, size and life span. Plain light or dark page of charts with sliders. Also: eclipsing binary simulator, light-curve fitter, mass-luminosity relation, main-sequence lifetime.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    color-scheme: light;
+    --surface: #fcfcfb; --panel: #f4f3ef; --ink: #0b0b0b; --ink2: #52514e; --muted: #898781;
+    --grid: #e1e0d9; --axis: #c3c2b7; --dot: #898781; --dot2: #c9c7bf;
+    --s1: #2a78d6; --s2: #eb6834; --s3: #4a3aa7; --s4: #1baf7a;
+    --good: #1a7f55; --bad: #b8441c; --mid: #f0efec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme=light]) {
+      color-scheme: dark;
+      --surface: #1a1a19; --panel: #232321; --ink: #ecebe6; --ink2: #b8b6ae; --muted: #8f8d86;
+      --grid: #353531; --axis: #57564f; --dot: #8f8d86; --dot2: #57564f;
+      --s1: #3987e5; --s2: #d95926; --s3: #c3c2b7; --s4: #199e70;
+      --good: #4cc08f; --bad: #f08a5d; --mid: #383835;
+    }
+  }
+  :root[data-theme=dark] {
+    color-scheme: dark;
+    --surface: #1a1a19; --panel: #232321; --ink: #ecebe6; --ink2: #b8b6ae; --muted: #8f8d86;
+    --grid: #353531; --axis: #57564f; --dot: #8f8d86; --dot2: #57564f;
+    --s1: #3987e5; --s2: #d95926; --s3: #c3c2b7; --s4: #199e70;
+    --good: #4cc08f; --bad: #f08a5d; --mid: #383835;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--surface); color: var(--ink);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "DejaVu Sans", sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 6px; }
+  h2 { font-size: 1.2rem; line-height: 1.3; margin: 0 0 6px; }
+  h3 { font-size: 0.98rem; margin: 0 0 4px; }
+  p { margin: 0 0 10px; }
+  .lede, .say { color: var(--ink2); max-width: 74ch; }
+  section { margin: 26px 0 0; padding: 16px; background: var(--panel); border-radius: 12px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .half { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+  .view { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 10px; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .cols > *, .half > *, .view > *, .two > * { min-width: 0; }
+  .charts { margin-top: 8px; }
+  @media (max-width: 900px) {
+    .cols, .half { grid-template-columns: minmax(0, 1fr); }
+    /* the charts stay on the screen while the sliders below them are moved */
+    .weigh { display: block; } .weigh > div { display: contents; }
+    .charts { position: sticky; top: 0; z-index: 2; background: var(--panel); margin: 8px -12px 0; padding: 6px 12px 4px; border-bottom: 1px solid var(--grid); }
+    .weigh .key { margin-bottom: 10px; }
+  }
+  @media (max-width: 620px) { .view { grid-template-columns: minmax(0, 1fr) 104px; } section { padding: 12px; } main { padding: 14px 10px 40px; }
+                              .charts .cap { font-size: 11.5px; } }
+  svg { display: block; width: 100%; overflow: visible; }
+  svg text { font-size: 11.5px; fill: var(--ink2); font-variant-numeric: tabular-nums; }
+  svg .name { fill: var(--ink); font-weight: 600; }
+  svg .halo { paint-order: stroke; stroke: var(--panel); stroke-width: 3px; stroke-linejoin: round; }
+  .night { background: #0d0f15; border-radius: 8px; }
+  .night text { fill: #d9d7cf; }
+  .plot { touch-action: pan-y; }
+  .cap { font-size: 12.5px; color: var(--ink2); margin: 0 0 2px; }
+  .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tile { background: var(--surface); border-radius: 8px; padding: 8px 10px; min-width: 0; }
+  .tile .who { font-size: 12.5px; color: var(--ink2); display: flex; align-items: center; gap: 6px; }
+  .tile .who i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .tile .big { font-size: 1.35rem; font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums; }
+  .tile .small { font-size: 12px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+  .score { list-style: none; margin: 10px 0 0; padding: 0; font-size: 13.5px; }
+  .score li { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; border-top: 1px solid var(--grid);
+              font-variant-numeric: tabular-nums; }
+  .ok { color: var(--good); font-weight: 600; } .no { color: var(--bad); font-weight: 600; }
+  button { font: inherit; font-size: 13.5px; color: var(--ink); background: var(--surface); border: 1px solid var(--axis);
+           border-radius: 7px; padding: 5px 11px; cursor: pointer; margin: 6px 6px 0 0; }
+  button:hover { border-color: var(--ink2); }
+  button.main { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+  button[aria-pressed=true] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  :focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+  .ctl { display: block; margin: 9px 0 0; font-size: 13.5px; color: var(--ink2); }
+  .ctl b { color: var(--ink); font-variant-numeric: tabular-nums; float: right; }
+  .ctl small { color: var(--muted); }
+  input[type=range] { width: 100%; margin: 2px 0 0; accent-color: var(--ink2); }
+  input[type=search] { font: inherit; font-size: 13.5px; padding: 5px 8px; border: 1px solid var(--axis); border-radius: 7px;
+                       background: var(--surface); color: var(--ink); width: 100%; max-width: 220px; }
+  .time { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; }
+  .time button { margin: 0; flex: none; }
+  .time input { flex: 1 1 auto; min-width: 0; }
+  .now { font-size: 13px; color: var(--ink2); min-height: 1.5em; font-variant-numeric: tabular-nums; }
+  .now b { color: var(--ink); }
+  .key { display: flex; flex-wrap: wrap; gap: 3px 14px; font-size: 12.5px; color: var(--ink2); margin: 6px 0 0; }
+  .key[hidden] { display: none; }
+  .key span { display: inline-flex; align-items: center; gap: 6px; }
+  .key i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .key i.line { height: 3px; width: 16px; border-radius: 2px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 8px; }
+  .bar button { margin: 0; }
+  details { margin-top: 12px; font-size: 13.5px; }
+  summary { cursor: pointer; color: var(--ink2); }
+  .scroll { overflow: auto; max-height: 340px; margin-top: 8px; border: 1px solid var(--grid); border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; font-variant-numeric: tabular-nums; background: var(--surface); }
+  th, td { text-align: right; padding: 3px 8px; border-top: 1px solid var(--grid); white-space: nowrap; }
+  th { position: sticky; top: 0; background: var(--surface); color: var(--ink2); font-weight: 600; }
+  th button { margin: 0; padding: 0; border: 0; background: none; font-weight: 600; color: inherit; }
+  th:first-child, td:first-child { text-align: left; }
+  #tip { position: fixed; z-index: 9; pointer-events: none; background: var(--ink); color: var(--surface); font-size: 12.5px; line-height: 1.4;
+         border-radius: 7px; padding: 6px 9px; max-width: 260px; font-variant-numeric: tabular-nums; }
+  #tip[hidden] { display: none; }
+  .notes { background: none; padding: 0 2px; color: var(--ink2); font-size: 14px; }
+  .notes p { max-width: 84ch; }
+  .notes h2 { color: var(--ink); font-size: 1.02rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Weigh two stars</h1>
+  <p class="lede">AI Phoenicis is a pair of stars that hide each other in turn, every 24.6 days. How the light
+  drops tells how large they are; how fast they swing tells how heavy they are. Nothing else is needed, not
+  even their distance.</p>
+
+  <section id="weigh">
+    <h2>1. Do it yourself</h2>
+    <p class="say">The dots are real: light from NASA's TESS satellite, speeds from the HARPS spectrograph in Chile. The
+    lines are two spheres on an orbit, set by the eight sliders. Make the lines run through the dots, and the four
+    numbers are the stars' masses and radii. (Arrow keys move a slider in small steps.)</p>
+    <div class="cols weigh">
+      <div>
+        <div class="view">
+          <div><p class="cap">As seen from Earth, to scale</p><svg id="sky" class="night" role="img" aria-label="The two stars on their orbits as seen from Earth, to scale"></svg></div>
+          <div><p class="cap">Close-up</p><svg id="close" class="night" role="img" aria-label="Close-up of the two discs"></svg></div>
+        </div>
+        <div class="time">
+          <button id="play" aria-label="Play or pause the orbit">Play</button>
+          <input id="phase" type="range" min="-0.1" max="0.9" step="0.0002" aria-label="Time within the orbit">
+        </div>
+        <div class="now" id="now" aria-live="off"></div>
+        <div class="charts">
+          <div class="two">
+            <div><p class="cap">First dip: F star hidden</p><svg id="lc1" class="plot" role="img" aria-label="Brightness during the primary eclipse, measured and computed"></svg></div>
+            <div><p class="cap">Second dip: F star in front</p><svg id="lc2" class="plot" role="img" aria-label="Brightness during the secondary eclipse, measured and computed"></svg></div>
+          </div>
+          <p class="cap">Speed toward us (−) or away from us (+), km/s</p>
+          <svg id="rv" class="plot" role="img" aria-label="Velocities of both stars over one orbit, measured and computed"></svg>
+        </div>
+        <div class="key"><span><i style="background:var(--s1)"></i>F star (hotter, smaller)</span><span><i style="background:var(--s2)"></i>K star (cooler, larger)</span><span><i style="background:var(--ink)"></i>TESS, 15-minute averages</span><span><i class="line" style="background:var(--ink2)"></i>your model</span></div>
+      </div>
+      <div>
+        <div class="tiles" id="tiles"></div>
+        <ul class="score" id="score"></ul>
+        <button id="fit" class="main">Let the page fit it</button><button id="over">Start over</button>
+        <div id="sliders"></div>
+      </div>
+    </div>
+    <details><summary>The measurements as a table</summary><div class="scroll"><table id="rvtable"></table></div></details>
+  </section>
+
+  <section id="third">
+    <h2>2. A third star tips the orbit</h2>
+    <p class="say" id="thirdsay"></p>
+    <div class="half">
+      <div>
+        <h3>Eclipses come and go</h3>
+        <p class="cap">Share of the hidden star's disc that is covered in mid-eclipse (%); one small step per passage of the third star</p>
+        <svg id="ages" class="plot" role="img" aria-label="Depth of both eclipses over 24,000 years"></svg>
+        <input id="age" type="range" min="0" step="1" aria-label="Year, over 24,000 years">
+        <div class="bar" id="agebuttons"></div>
+        <div class="two">
+          <div><p class="cap">Mid-eclipse, F star behind</p><svg id="geo1" class="night" role="img" aria-label="The two discs at primary mid-eclipse"></svg></div>
+          <div><p class="cap">Mid-eclipse, F star in front</p><svg id="geo2" class="night" role="img" aria-label="The two discs at secondary mid-eclipse"></svg></div>
+        </div>
+        <p class="cap" style="margin-top:8px">The two dips in that year (brightness against hours)</p>
+        <svg id="agelc" class="plot" role="img" aria-label="Light curves of both eclipses in the chosen year"></svg>
+        <div class="now" id="agesay"></div>
+      </div>
+      <div>
+        <h3>Where the third star is</h3>
+        <p class="cap">Sky around the pair; north is up, east is left; milliarcseconds</p>
+        <svg id="map" class="plot" role="img" aria-label="Orbit of the third star around the pair on the sky"></svg>
+        <input id="yr" type="range" min="1970" max="2100" step="0.25" aria-label="Year, 1970 to 2100">
+        <div class="bar"><button id="vlt" aria-pressed="false">Show the Very Large Telescope's images of 2018</button></div>
+        <div class="key" id="vltkey" hidden><span><i style="background:#eb6834"></i>extra light</span><span><i style="background:var(--mid);border:1px solid var(--axis)"></i>as around other single stars</span><span><i style="background:#2a78d6"></i>missing light</span><span>full colour: 5 times the usual scatter</span></div>
+        <div class="now" id="yrsay"></div>
+        <p class="cap" style="margin-top:8px">Eclipses late (+) or early (−) against a steady clock, minutes</p>
+        <svg id="late" class="plot" role="img" aria-label="Delay of the eclipses from 1970 to 2100"></svg>
+      </div>
+    </div>
+    <details><summary>Both pictures as tables</summary><div class="two" style="margin-top:8px"><div class="scroll" style="margin:0"><table id="agetable"></table></div><div class="scroll" style="margin:0"><table id="yrtable"></table></div></div></details>
+  </section>
+
+  <section id="stars">
+    <h2>3. All the stars weighed this way</h2>
+    <p class="say">Each dot is one star of an eclipsing pair whose mass and radius are known to about 2% or better (the
+    DEBCat catalogue). Mass decides nearly everything: brightness, size, colour and life span. Point at a dot (or
+    tap it) for its name.</p>
+    <div class="bar" id="ybuttons" role="group" aria-label="What to plot against mass"></div>
+    <div class="cols">
+      <div>
+        <p class="cap" id="catcap"></p>
+        <svg id="cat" class="plot" role="img" aria-label="Weighed stars: chosen quantity against mass"></svg>
+        <div class="key" id="catkey"></div>
+      </div>
+      <div>
+        <label class="ctl">Mass of your star <b id="massv"></b><input id="mass" type="range" min="-1" max="1.4771" step="0.001"></label>
+        <div class="tiles" id="lifetiles" style="margin-top:8px"></div>
+        <p class="say" id="lifesay" style="margin-top:10px"></p>
+        <label class="ctl" for="find">Find a system</label><input id="find" type="search" placeholder="for example YY Gem" autocomplete="off">
+      </div>
+    </div>
+    <details id="cattable"><summary>All weighed stars as a table</summary><div class="scroll"><table id="stable"></table></div></details>
+  </section>
+
+  <section class="notes">
+    <h2>How it works</h2>
+    <p><b>Sizes.</b> An eclipse lasts as long as one disc needs to cross the other, and its depth says how much of the light
+    was hidden. That gives both radii as fractions of the distance between the stars. <b>Weights.</b> The speeds, times
+    the period, give the size of the orbit in kilometres; Newton's law turns size and period into mass. The page's
+    fitter is an ordinary least-squares fit of eight numbers to 208 light and 72 speed measurements. The full analysis in the project
+    fits single exposures, limb darkening, stray light and the third star as well.</p>
+    <p><b>Third star.</b> Its orbit comes from 49 years of eclipse times, the speeds of three spectrographs, Gaia's
+    single position measurements and the tilt seen by TESS. The long-term picture is a computation with the best-fitting orbit; the
+    dates of the first and last eclipses are uncertain by one to three centuries.</p>
+    <p><b>Data.</b> TESS light curves (NASA/MIT/SPOC via MAST); HARPS spectra (ESO archive; velocities measured in this
+    project); DEBCat, version of September 2026 (Southworth 2015, ASP Conf. Ser. 496, 164); computed stars: MIST 2.5 (Choi et al. 2016,
+    Dotter 2016); SPHERE images (ESO programmes 0101.C-0252 and 0102.C-0367). Part of project B9 of an astrophysics
+    atlas.</p>
+  </section>
+</main>
+<div id="tip" hidden></div>
+
+<script>/*CORE*/</script>
+<script>const DATA = /*DATA*/;</script>
+<script>
+"use strict";
+(function () {
+  const C = window.Core, D = DATA, M = D.measured, B = D.best, RAD = Math.PI / 180, NS = "http://www.w3.org/2000/svg";
+  const $ = id => document.getElementById(id);
+  const el = (tag, attrs, parent, text) => {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text !== undefined) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  };
+  const minus = s => String(s).replace("-", "−");
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const line = (xs, ys, f) => xs.map((x, i) => (i ? "L" : "M") + f.X(x).toFixed(1) + " " + f.Y(ys[i]).toFixed(1)).join("");
+
+  // --- tooltip -----------------------------------------------------------------------------------------------
+  const tip = $("tip");
+  function showTip(ev, lines) {
+    tip.replaceChildren(...lines.map((t, i) => { const d = document.createElement("div"); d.textContent = t; if (!i) d.style.fontWeight = 600; return d; }));
+    tip.hidden = false;
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    let x = ev.clientX + 14, y = ev.clientY - h - 12;
+    if (x + w > window.innerWidth - 6) x = ev.clientX - w - 14;
+    if (y < 6) y = ev.clientY + 18;
+    tip.style.left = clamp(x, 6, Math.max(6, window.innerWidth - w - 6)) + "px"; tip.style.top = y + "px";
+  }
+  function hover(svg, find) {
+    const go = ev => { const r = svg.getBoundingClientRect(), t = find(ev.clientX - r.left, ev.clientY - r.top); if (t) showTip(ev, t); else { tip.hidden = true; } };
+    svg.addEventListener("pointermove", go);
+    svg.addEventListener("pointerdown", go);
+    svg.addEventListener("pointerleave", ev => { if (ev.pointerType !== "touch") tip.hidden = true; });
+  }
+  addEventListener("pointerdown", ev => { if (!ev.target.closest || !ev.target.closest("svg.plot")) tip.hidden = true; });
+  addEventListener("scroll", () => { tip.hidden = true; }, { passive: true });
+
+  // --- a chart's frame: grid, axes, scales ------------------------------------------------------------------------
+  let uid = 0;
+  function frame(svg, o) {
+    const W = Math.max(150, svg.clientWidth || svg.parentNode.clientWidth), H = o.h;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+    svg.replaceChildren();
+    const L = o.left === undefined ? 38 : o.left, R = o.right || 6, T = o.top || 8, Bm = o.bottom === undefined ? 32 : o.bottom;
+    const lx = o.logx ? Math.log10 : v => v, ly = o.logy ? Math.log10 : v => v;
+    const X = v => L + (lx(v) - lx(o.x[0])) / (lx(o.x[1]) - lx(o.x[0])) * (W - L - R);
+    const Y = v => H - Bm - (ly(v) - ly(o.y[0])) / (ly(o.y[1]) - ly(o.y[0])) * (H - Bm - T);
+    const g = el("g", { stroke: "var(--grid)", "stroke-width": 1 }, svg);
+    const tx = o.tx || String, ty = o.ty || String;
+    for (const v of o.xt || []) { el("line", { x1: X(v), x2: X(v), y1: T, y2: H - Bm }, g); el("text", { x: X(v), y: H - Bm + 15, "text-anchor": "middle" }, svg, minus(tx(v))); }
+    for (const v of o.yt || []) { el("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v) }, g); el("text", { x: L - 6, y: Y(v) + 4, "text-anchor": "end" }, svg, minus(ty(v))); }
+    el("line", { x1: L, x2: W - R, y1: H - Bm, y2: H - Bm, stroke: "var(--axis)" }, svg);
+    if (o.xl) el("text", { x: (L + W - R) / 2, y: H - 2, "text-anchor": "middle" }, svg, o.xl);
+    const id = "c" + (++uid);
+    el("rect", { x: L, y: T - 4, width: W - L - R, height: H - Bm - T + 4 }, el("clipPath", { id }, el("defs", {}, svg)));
+    const body = el("g", { "clip-path": `url(#${id})` }, svg);
+    return { X, Y, W, H, L, R, T, B: Bm, body, svg, invX: px => { const u = lx(o.x[0]) + (px - L) / (W - L - R) * (lx(o.x[1]) - lx(o.x[0])); return o.logx ? 10 ** u : u; } };
+  }
+
+  // --- discs -------------------------------------------------------------------------------------------------------------
+  function gradients(svg) {
+    const defs = el("defs", {}, svg), id = "g" + (++uid);
+    for (const [k, a, b, c] of [["1", "#fffdf6", "#fdeccb", "#e9c48b"], ["2", "#ffdcae", "#f6b169", "#d98a45"]]) {
+      const g = el("radialGradient", { id: id + k }, defs);
+      el("stop", { offset: "0%", "stop-color": a }, g); el("stop", { offset: "70%", "stop-color": b }, g); el("stop", { offset: "100%", "stop-color": c }, g);
+    }
+    return id;
+  }
+  const RING = { 1: "#5fa3f2", 2: "#f08a5d" };
+  const disc = (parent, id, k, x, y, r) => el("circle", { cx: x, cy: y, r, fill: `url(#${id}${k})`, stroke: RING[k], "stroke-width": 1.2 }, parent);
+
+  // === 1. weigh =========================================================================================================
+  const S = { ...D.start, phase: 0 };
+  const params = () => { const p = { r1: S.r1, r2: S.r2, inc: S.inc * RAD, light2: S.light2, K1: S.K1, K2: S.K2, e: S.e, w: S.w * RAD, ld: M.ld };
+                         p.ltt = C.lightTime(p.K1, p.K2, p.e, p.inc); return p; };
+  const SLIDERS = [
+    ["r1", "Radius of the F star", "sets the depth of the second dip", 0.028, 0.048, 0.00002, v => (100 * v).toFixed(2) + "% of the distance"],
+    ["r2", "Radius of the K star", "sets how long the dips last", 0.046, 0.074, 0.00002, v => (100 * v).toFixed(2) + "% of the distance"],
+    ["inc", "Tilt of the orbit (90° = edge-on)", "sets how central the passage is", 87, 90, 0.002, v => v.toFixed(2) + "°"],
+    ["light2", "K star's share of the light", "sets the depth of the first dip", 0.35, 0.75, 0.0005, v => (100 * v).toFixed(1) + "%"],
+    ["K1", "Swing of the F star's speed", "height of the blue curve", 40, 62, 0.02, v => v.toFixed(2) + " km/s"],
+    ["K2", "Swing of the K star's speed", "height of the orange curve", 38, 60, 0.02, v => v.toFixed(2) + " km/s"],
+    ["e", "How stretched the orbit is", "shape of the speed curves, time of the second dip", 0, 0.45, 0.0005, v => v.toFixed(3)],
+    ["w", "Direction of the ellipse", "the same two things", 30, 170, 0.05, v => v.toFixed(1) + "°"]];
+  const outs = {}, ranges = {};
+  for (const [k, name, hint, lo, hi, step, f] of SLIDERS) {
+    const lab = document.createElement("label"), b = document.createElement("b"), i = document.createElement("input"), sm = document.createElement("small");
+    lab.className = "ctl"; sm.textContent = hint;
+    Object.assign(i, { type: "range", min: lo, max: hi, step, value: S[k] });
+    lab.append(name, b, document.createElement("br"), sm, i);
+    i.addEventListener("input", () => { stopFit(); S[k] = +i.value; drawWeigh(); });
+    outs[k] = v => { b.textContent = f(v); }; ranges[k] = i;
+    $("sliders").append(lab);
+  }
+  let fr = {};
+  const narrow = () => innerWidth <= 900;
+  function framesWeigh() {
+    const small = $("lc1").parentNode.clientWidth < 230;
+    const ax = { h: narrow() ? 142 : 236, y: [0.44, 1.02], yt: narrow() ? [0.6, 0.8, 1] : [0.5, 0.6, 0.7, 0.8, 0.9, 1], ty: v => v.toFixed(1), xl: "hours", left: 30 };
+    fr.a = frame($("lc1"), { ...ax, x: [-12, 12], xt: small ? [-10, 0, 10] : [-10, -5, 0, 5, 10] });
+    fr.b = frame($("lc2"), { ...ax, x: [-14, 14], xt: small ? [-10, 0, 10] : [-10, -5, 0, 5, 10] });
+    for (const [f, k, h, y] of [[fr.a, 1, M.h1, M.f1], [fr.b, 2, M.h2, M.f2]]) {
+      f.mark = el("line", { y1: f.T, y2: f.H - f.B, stroke: "var(--muted)", "stroke-width": 1 }, f.body);
+      for (let i = 0; i < h.length; i++) el("circle", { cx: f.X(h[i]), cy: f.Y(y[i]), r: small ? 1.7 : 2.4, fill: "var(--ink)" }, f.body);
+      f.curve = el("path", { fill: "none", stroke: `var(--s${k})`, "stroke-width": 2, "stroke-linejoin": "round" }, f.body);
+    }
+    fr.note = el("text", { x: (fr.b.L + fr.b.W) / 2, y: fr.b.Y(0.72), "text-anchor": "middle", class: "halo" }, $("lc2"), "");
+    const f = fr.v = frame($("rv"), { h: narrow() ? 150 : 282, x: [-0.1, 0.9], y: [-85, 70], xt: [0, 0.2, 0.4, 0.6, 0.8], yt: [-60, -30, 0, 30, 60], xl: "fraction of the orbit since the first dip" });
+    f.mark = el("line", { y1: f.T, y2: f.H - f.B, stroke: "var(--muted)", "stroke-width": 1 }, f.body);
+    f.c1 = el("path", { fill: "none", stroke: "var(--s1)", "stroke-width": 2 }, f.body);
+    f.c2 = el("path", { fill: "none", stroke: "var(--s2)", "stroke-width": 2 }, f.body);
+    M.phase.forEach((x, i) => { const u = x > 0.9 ? x - 1 : x;
+      el("circle", { cx: f.X(u), cy: f.Y(M.v1[i]), r: 4, fill: "var(--s1)", stroke: "var(--panel)", "stroke-width": 1.5 }, f.body);
+      el("circle", { cx: f.X(u), cy: f.Y(M.v2[i]), r: 4, fill: "var(--s2)", stroke: "var(--panel)", "stroke-width": 1.5 }, f.body); });
+  }
+  const HA = Array.from({ length: 97 }, (_, i) => -12 + i / 4), HB = Array.from({ length: 113 }, (_, i) => -14 + i / 4);
+  const PH = Array.from({ length: 201 }, (_, i) => -0.1 + i / 200);
+  const grade = (v, a, b) => v < a ? ["ok", "fits"] : v < b ? ["", "close"] : ["no", "off"];
+  let model = null;
+  function drawWeigh() {
+    const p = params(), gap = (C.interval(M.P, p.e, p.w, p.inc, p.ltt) - M.gap) * 24;
+    const a = C.eclipse(HA.map(h => h / 24), M.P, p, 1), b = C.eclipse(HB.map(h => (h - gap) / 24), M.P, p, 2), v = C.pattern(PH, p.e, p.w, p.inc);
+    model = { p, gap, a, b, v };
+    fr.a.curve.setAttribute("d", line(HA, a, fr.a)); fr.b.curve.setAttribute("d", line(HB, b, fr.b));
+    fr.note.textContent = Math.abs(gap) > 14 ? `yours comes ${Math.abs(gap).toFixed(0)} h too ${gap > 0 ? "late" : "early"}` : "";
+    fr.v.c1.setAttribute("d", line(PH, v.map(x => p.K1 * x), fr.v)); fr.v.c2.setAttribute("d", line(PH, v.map(x => -p.K2 * x), fr.v));
+    for (const [k] of SLIDERS) { outs[k](S[k]); ranges[k].value = S[k]; }
+    const w = C.weigh(M.P, p.K1, p.K2, p.e, p.inc, p.r1, p.r2), A = D.adopted;
+    const tile = (k, name, unit) => { const off = 100 * (w[k] / A[k][0] - 1);
+      return `<div class="tile"><div class="who"><i style="background:var(--s${k[1]})"></i>${name}</div><div class="big">${w[k].toFixed(3)} ${unit}</div>` +
+             `<div class="small">full analysis ${A[k][0].toFixed(4)} (yours ${off >= 0 ? "+" : "−"}${Math.abs(off).toFixed(Math.abs(off) < 1 ? 2 : 0)}%)</div></div>`; };
+    $("tiles").innerHTML = tile("M1", "F star, mass", "M☉") + tile("M2", "K star, mass", "M☉") + tile("R1", "F star, radius", "R☉") + tile("R2", "K star, radius", "R☉");
+    const r = C.residuals(p, M), n = M.f1.length + M.f2.length, rms = (u, s) => s * Math.sqrt(u.reduce((t, x) => t + x * x, 0) / u.length);
+    const li = 100 * rms(r.slice(0, n), M.ef), sp = rms(r.slice(n), M.ev), g1 = grade(li, 0.06, 0.6), g2 = grade(sp, 0.1, 1);
+    const one = (t, g) => `<li><span>${t}</span><span class="${g[0]}">${g[1]}</span></li>`;
+    $("score").innerHTML = one(`Light: typical miss ${li.toFixed(li < 1 ? 2 : 1)}%`, g1) + one(`Speeds: typical miss ${sp < 0.1 ? (1000 * sp).toFixed(0) + " m/s" : sp.toFixed(1) + " km/s"}`, g2) +
+      `<li><span>Distance between the stars</span><span>${w.a.toFixed(1)} R☉ = ${(w.a * 0.6957).toFixed(1)} million km</span></li>`;
+    drawSky();
+  }
+  function drawSky() {
+    const p = model.p, svg = $("sky"), W = svg.clientWidth, H = $("close").clientWidth, f1 = p.K1 / (p.K1 + p.K2);
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H); svg.replaceChildren();
+    const id = gradients(svg), sc = (W / 2 - 8) / ((1 + p.e) * Math.max(f1, 1 - f1) + 0.06), cy = H / 2 - 6;
+    const track = Array.from({ length: 121 }, (_, i) => C.position(i / 120, p.e, p.w, p.inc));
+    for (const [f, k] of [[f1, 1], [f1 - 1, 2]]) el("path", { d: track.map((q, i) => (i ? "L" : "M") + (W / 2 + f * q[0] * sc).toFixed(1) + " " + (cy - f * q[1] * sc).toFixed(1)).join(""),
+      fill: "none", stroke: RING[k], "stroke-width": 0.8, opacity: 0.55 }, svg);
+    const q = C.position(S.phase, p.e, p.w, p.inc), at = f => [W / 2 + f * q[0] * sc, cy - f * q[1] * sc], a = at(f1), b = at(f1 - 1);
+    const both = [[1, a, p.r1 * sc], [2, b, p.r2 * sc]];
+    if (q[2] < 0) both.reverse();                                  // the nearer star is drawn last
+    for (const [k, c, r] of both) disc(svg, id, k, c[0], c[1], r);
+    if (Math.abs(a[0] - b[0]) > 70) { el("text", { x: a[0], y: H - 8, "text-anchor": "middle" }, svg, "F star"); el("text", { x: b[0], y: H - 8, "text-anchor": "middle" }, svg, "K star"); }
+    else el("text", { x: (a[0] + b[0]) / 2, y: H - 8, "text-anchor": "middle" }, svg, q[2] > 0 ? "F star behind the K star" : "F star in front of the K star");
+    // close-up, K star in the middle
+    const s2 = $("close"), w2 = s2.clientWidth, h2 = H, z = 0.30 * h2 / 0.0612;
+    s2.setAttribute("viewBox", `0 0 ${w2} ${h2}`); s2.setAttribute("height", h2); s2.replaceChildren();
+    const i2 = gradients(s2), id2 = "k" + (++uid);
+    el("rect", { width: w2, height: h2, rx: 8 }, el("clipPath", { id: id2 }, el("defs", {}, s2)));
+    const g = el("g", { "clip-path": `url(#${id2})` }, s2), dx = q[0] * z, dy = -q[1] * z, two = [[1, w2 / 2 + dx, h2 / 2 + dy, p.r1 * z], [2, w2 / 2, h2 / 2, p.r2 * z]];
+    if (q[2] < 0) two.reverse();
+    for (const [k, x, y, r] of two) disc(g, i2, k, x, y, r);
+    if (Math.abs(dx) > w2 / 2 + p.r1 * z) el("text", { x: dx > 0 ? w2 - 8 : 8, y: h2 - 8, "text-anchor": dx > 0 ? "end" : "start" }, s2, dx > 0 ? "F star →" : "← F star");
+    // time markers and words
+    const t = S.phase * M.P, hrs = (t - M.gap) * 24, u = S.phase > 0.9 ? S.phase - 1 : S.phase, ha = u * M.P * 24;
+    const place = (f, x, on) => { f.mark.setAttribute("x1", f.X(x)); f.mark.setAttribute("x2", f.X(x)); f.mark.setAttribute("visibility", on ? "visible" : "hidden"); };
+    place(fr.a, ha, Math.abs(ha) < 12); place(fr.b, hrs, Math.abs(hrs) < 14); place(fr.v, u, true);
+    const light = C.eclipse([t], M.P, p, 1)[0], day = ((S.phase % 1) + 1) % 1 * M.P;
+    $("now").innerHTML = `Day <b>${day.toFixed(2)}</b> of ${M.P.toFixed(2)}, brightness <b>${(100 * light).toFixed(1)}%</b>` + (light < 0.99995 ? (q[2] > 0 ? ": the K star hides the F star" : ": the F star covers part of the K star") : "");
+    $("phase").value = u;
+  }
+  $("phase").addEventListener("input", e => { play(false); S.phase = +e.target.value; drawSky(); });
+  let playing = false, last = 0;
+  function play(on) { playing = on; $("play").textContent = on ? "Pause" : "Play"; if (on) { last = performance.now(); requestAnimationFrame(tick); } }
+  function tick(now) {
+    if (!playing) return;
+    const dt = Math.min(0.05, (now - last) / 1000), h = S.phase * M.P * 24, near = Math.abs(h) < 11 || Math.abs(h - 24 * M.gap) < 13 || h > 24 * M.P - 11;
+    last = now; S.phase += dt * (near ? 0.009 : 0.08); if (S.phase > 0.9) S.phase -= 1;
+    drawSky(); requestAnimationFrame(tick);
+  }
+  $("play").addEventListener("click", () => play(!playing));
+  let fitting = 0;
+  const stopFit = () => { fitting++; };
+  function take(x) { const p = C.fromVector(x, M.ld); Object.assign(S, { r1: p.r1, r2: p.r2, inc: p.inc / RAD, light2: p.light2, K1: p.K1, K2: p.K2, e: p.e, w: ((p.w / RAD) % 360 + 360) % 360 }); drawWeigh(); }
+  $("fit").addEventListener("click", () => {
+    const run = ++fitting, r = C.fit(params(), M), way = r.path;
+    if (calm) { take(r.x); return; }
+    const step = Math.max(1, Math.ceil(way.length / 45));
+    let i = 0;
+    const next = () => { if (run !== fitting) return; i += step; take(way[Math.min(i, way.length - 1)]); if (i < way.length - 1) setTimeout(next, 70); };
+    next();
+  });
+  $("over").addEventListener("click", () => { stopFit(); Object.assign(S, D.start); drawWeigh(); });
+  const eclTip = (f, H, F, X, Y, name) => px => { const x = f.invX(px); if (px < f.L) return null; let k = 0; H.forEach((h, i) => { if (Math.abs(h - x) < Math.abs(H[k] - x)) k = i; });
+    return [`${Math.abs(H[k]).toFixed(2)} h ${H[k] < 0 ? "before" : "after"} the middle`, `TESS ${(100 * F[k]).toFixed(2)}%`, `your model ${(100 * C.interp(X, Y(), H[k])).toFixed(2)}%`]; };
+  function hoverWeigh() {
+    hover($("lc1"), px => eclTip(fr.a, M.h1, M.f1, HA, () => model.a)(px));
+    hover($("lc2"), px => eclTip(fr.b, M.h2, M.f2, HB, () => model.b)(px));
+    hover($("rv"), px => { const f = fr.v, x = f.invX(px); if (px < f.L) return null; let k = 0; const u = M.phase.map(v => v > 0.9 ? v - 1 : v); u.forEach((v, i) => { if (Math.abs(v - x) < Math.abs(u[k] - x)) k = i; });
+      const m = C.interp(PH, model.v, u[k]); return [`HARPS, ${M.when[k]}`, `F star ${minus(M.v1[k].toFixed(2))} (model ${minus((model.p.K1 * m).toFixed(2))}) km/s`, `K star ${minus(M.v2[k].toFixed(2))} (model ${minus((-model.p.K2 * m).toFixed(2))}) km/s`]; });
+  }
+  function tableWeigh() {
+    const rows = [["dip", "hours from its middle", "brightness (%)"], ...M.h1.map((h, i) => ["first", h.toFixed(2), (100 * M.f1[i]).toFixed(2)]), ...M.h2.map((h, i) => ["second", h.toFixed(2), (100 * M.f2[i]).toFixed(2)])];
+    const v = [["year", "fraction of the orbit", "F star (km/s)", "K star (km/s)"], ...M.phase.map((x, i) => [M.when[i], x.toFixed(4), M.v1[i].toFixed(3), M.v2[i].toFixed(3)]).sort((a, b) => a[1] - b[1])];
+    const html = r => r.map((c, i) => `<tr>${c.map(x => i ? `<td>${minus(x)}</td>` : `<th>${x}</th>`).join("")}</tr>`).join("");
+    $("rvtable").innerHTML = `<tbody>${html(v)}</tbody>`;
+    const t = document.createElement("table"); t.innerHTML = `<tbody>${html(rows)}</tbody>`; $("rvtable").after(t);
+  }
+
+  // === 2. the third star ==================================================================================================
+  const A = D.ages, T3 = D.third, today = A.year.reduce((k, y, i) => Math.abs(y - 2026) < Math.abs(A.year[k] - 2026) ? i : k, 0);
+  const bc = y => y < 0 ? `${Math.round(-y).toLocaleString("en-US")} BC` : `AD ${y >= 1e4 ? Math.round(y).toLocaleString("en-US") : Math.round(y)}`;
+  const miss = (i, which) => Math.cos(A.inc[i] * RAD) * (1 - A.e[i] ** 2) / (1 + (which === 1 ? 1 : -1) * A.e[i] * Math.sin(A.w[i]));
+  const cover = [1, 2].map(k => A.year.map((_, i) => 100 * (k === 1 ? C.hidden(Math.abs(miss(i, 1)) + 1e-9, B.r2, B.r1) : C.hidden(Math.abs(miss(i, 2)) + 1e-9, B.r1, B.r2))));
+  $("thirdsay").textContent = `The pair is not alone. A red dwarf of ${D.m3[0].toFixed(2)} solar masses circles it every ${Math.round(D.P3[0])} years, the other way round and on a stretched path. ` +
+    `Each time it swings past, last in 2012, it tips the pair's orbit by about 0.06 degrees. Now the eclipses are just total. They will not stay so.`;
+  const Q = { age: today, yr: 2026, vlt: false }, near = y => A.year.reduce((k, v, i) => Math.abs(v - y) < Math.abs(A.year[k] - y) ? i : k, 0);
+  let fa, fm, fl;
+  function framesThird() {
+    fa = frame($("ages"), { h: 250, x: [-12000, 12000], y: [0, 108], xt: innerWidth < 500 ? [-10000, 0, 10000] : [-10000, -5000, 0, 5000, 10000], yt: [0, 50, 100], tx: v => v.toLocaleString("en-US"), xl: "year (negative: BC)", left: 34 });
+    [0, 1].forEach(k => el("path", { d: line(A.year, cover[k], fa), fill: "none", stroke: `var(--s${k + 1})`, "stroke-width": 2 }, fa.body));
+    el("text", { x: fa.X(4700), y: fa.Y(78), class: "halo" }, $("ages"), "F star"); el("text", { x: fa.X(-400), y: fa.Y(24), "text-anchor": "middle", class: "halo" }, $("ages"), "K star");
+    fa.mark = el("line", { y1: fa.T, y2: fa.H - fa.B, stroke: "var(--ink)", "stroke-width": 1.2 }, fa.body);
+    // the sky: east to the left, equal scales
+    const W = $("map").clientWidth, L = 38, R = 6, T = 8, Bm = 32, h = T + Bm + (W - L - R) * 232 / 215;
+    fm = frame($("map"), { h: Math.round(h), x: [65, -150], y: [-84, 148], xt: [50, 0, -50, -100, -150], yt: [-50, 0, 50, 100], xl: "toward east (mas)", left: L, right: R, top: T, bottom: Bm });
+    if (Q.vlt) vltImage();
+    el("path", { d: line(T3.east, T3.north, fm), fill: "none", stroke: "var(--s3)", "stroke-width": 1.8 }, fm.body);
+    const at = y => [fm.X(C.interp(T3.year, T3.east, y)), fm.Y(C.interp(T3.year, T3.north, y))];
+    for (const y of [1980, 2000, 2010, 2020, 2030, 2040, 2060]) {
+      const [px, py] = at(y), a = at(y - 0.5), b = at(y + 0.5), r = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      let nx = -(b[1] - a[1]) / r, ny = (b[0] - a[0]) / r;               // across the path, pointing out of the ellipse
+      if (nx * (px - fm.X(-51)) + ny * (py - fm.Y(37)) < 0) { nx = -nx; ny = -ny; }
+      el("circle", { cx: px, cy: py, r: 3, fill: "var(--s3)" }, fm.body);
+      el("text", { x: px + 24 * nx, y: py + 15 * ny + 4, "text-anchor": "middle", class: "halo" }, fm.svg, y);
+    }
+    el("circle", { cx: fm.X(0), cy: fm.Y(0), r: 5, fill: "var(--ink)", stroke: "var(--panel)", "stroke-width": 2 }, fm.svg);
+    el("text", { x: fm.X(-8), y: fm.Y(0) + 4, class: "halo" }, fm.svg, "the pair");
+    el("line", { x1: fm.X(-85), x2: fm.X(-85 - 58.26), y1: fm.Y(-74), y2: fm.Y(-74), stroke: "var(--ink)", "stroke-width": 1.5 }, fm.svg);
+    el("text", { x: fm.X(-114), y: fm.Y(-74) - 6, "text-anchor": "middle", class: "halo" }, fm.svg, innerWidth < 500 ? "10 AU" : "10 Earth–Sun distances");
+    fm.dot = el("circle", { r: 7, fill: "var(--s3)", stroke: "var(--panel)", "stroke-width": 2 }, fm.svg);
+    fl = frame($("late"), { h: 150, x: [1970, 2100], y: [-26, 52], xt: [1980, 2000, 2020, 2040, 2060, 2080, 2100].filter((_, i) => innerWidth > 500 || i % 2 === 0), yt: [-20, 0, 20, 40], bottom: 20, left: 38 });
+    el("path", { d: line(T3.year, T3.late, fl), fill: "none", stroke: "var(--ink)", "stroke-width": 2 }, fl.body);
+    fl.mark = el("line", { y1: fl.T, y2: fl.H - fl.B, stroke: "var(--ink)", "stroke-width": 1.2 }, fl.body);
+  }
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  function vltImage() {
+    const ax = T3.map.axis, n = ax.length, c = document.createElement("canvas"), g = c.getContext("2d");
+    const mid = getComputedStyle(document.documentElement).getPropertyValue("--mid").trim(), m = [1, 3, 5].map(i => parseInt(mid.slice(i, i + 2), 16));
+    c.width = c.height = n;
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {          // i: east, j: north; the picture has east left, north up
+      const v = T3.map.signal[j][i];
+      if (v === null) continue;
+      const rgb = mix(m, v > 0 ? [235, 104, 52] : [42, 120, 214], Math.min(1, Math.abs(v) / 5));
+      g.fillStyle = `rgb(${rgb})`; g.fillRect(n - 1 - i, n - 1 - j, 1, 1);
+    }
+    const half = (ax[1] - ax[0]) / 2, a = ax[n - 1] + half;
+    el("image", { href: c.toDataURL(), x: fm.X(a), y: fm.Y(a), width: fm.X(-a) - fm.X(a), height: fm.Y(-a) - fm.Y(a), preserveAspectRatio: "none" }, fm.body);
+  }
+  function geometry(svg, which, i) {
+    const W = svg.clientWidth, H = Math.min(180, W), z = H * 0.205 / 0.0612, id = (svg.setAttribute("viewBox", `0 0 ${W} ${H}`), svg.setAttribute("height", H), svg.replaceChildren(), gradients(svg));
+    const cid = "k" + (++uid), g = el("g", { "clip-path": `url(#${cid})` }, svg);
+    el("rect", { width: W, height: H, rx: 8 }, el("clipPath", { id: cid }, el("defs", {}, svg)));
+    // F star relative to the K star; at secondary eclipse it stands on the other side of the orbit
+    const y = H / 2 - (which === 1 ? 1 : -1) * miss(i, which) * z, x = W / 2;
+    el("line", { x1: x - 0.105 * z, x2: x + 0.105 * z, y1: y, y2: y, stroke: RING[1], "stroke-width": 1, opacity: 0.7 }, g);
+    const two = [[1, x, y, B.r1 * z], [2, x, H / 2, B.r2 * z]];
+    if (which === 2) two.reverse();
+    for (const [k, a, b, r] of two) disc(g, id, k, a, b, r);
+    if (which === 1) el("circle", { cx: x, cy: y, r: B.r1 * z, fill: "none", stroke: RING[1], "stroke-width": 1.2, "stroke-dasharray": "3 3" }, g);
+  }
+  function drawAge() {
+    const i = Q.age, y = A.year[i], p = { ...B, inc: A.inc[i] * RAD, e: A.e[i], w: A.w[i], ld: M.ld, ltt: 0 };
+    $("age").value = i;
+    fa.mark.setAttribute("x1", fa.X(y)); fa.mark.setAttribute("x2", fa.X(y));
+    geometry($("geo1"), 1, i); geometry($("geo2"), 2, i);
+    const f = frame($("agelc"), { h: 180, x: [-13, 41], y: [0.52, 1.03], xt: [-10, 0, 10, 18, 28, 38], tx: v => v > 13 ? v - 28 : v, yt: [0.6, 0.8, 1], ty: v => v.toFixed(1), bottom: 20, left: 30 });
+    const a = C.eclipse(HA.map(h => h / 24), M.P, p, 1), b = C.eclipse(HB.map(h => h / 24), M.P, p, 2);
+    Object.assign(Q, { f, a, b });
+    el("path", { d: line(HA, a, f), fill: "none", stroke: "var(--s1)", "stroke-width": 2 }, f.body);
+    el("path", { d: line(HB.map(h => h + 28), b, f), fill: "none", stroke: "var(--s2)", "stroke-width": 2 }, f.body);
+    const tot = C.totality(M.P, p, 1), c1 = cover[0][i], c2 = cover[1][i], pc = v => v > 99.95 ? "all" : v < 0.05 ? "none" : v.toFixed(v > 99 || v < 1 ? 1 : 0) + "%";
+    $("agesay").innerHTML = `<b>${i === today ? "Today" : "About " + bc(Math.round(y / 20) * 20)}</b>: tilt ${A.inc[i].toFixed(2)}°. ` +
+      (c1 < 0.05 ? "No eclipses: the stars pass each other without touching." : `At the first dip ${pc(c1)} of the F star is hidden${tot > 0 ? ` (completely for ${tot < 100 ? Math.round(tot) + " minutes" : (tot / 60).toFixed(1) + " hours"})` : ""}, and the pair shines at ${(100 * Math.min(...a)).toFixed(Math.min(...a) > 0.985 ? 1 : 0)}%. ` +
+        (c2 < 0.05 ? "The second dip is missing." : `At the second ${pc(c2)} of the K star, ${(100 * Math.min(...b)).toFixed(Math.min(...b) > 0.985 ? 1 : 0)}%.`));
+  }
+  function drawYear() {
+    const y = Q.yr, at = k => C.interp(T3.year, T3[k], y), e = at("east"), n = at("north"), late = at("late");
+    $("yr").value = y;
+    fm.dot.setAttribute("cx", fm.X(e)); fm.dot.setAttribute("cy", fm.Y(n));
+    fl.mark.setAttribute("x1", fl.X(y)); fl.mark.setAttribute("x2", fl.X(y));
+    $("yrsay").innerHTML = `<b>${y.toFixed(1)}</b>: ${Math.hypot(e, n).toFixed(0)} mas from the pair on the sky, truly ${at("au").toFixed(1)} Earth–Sun distances. Eclipses come ${Math.abs(late).toFixed(1)} minutes ${late > 0 ? "late" : "early"}; the pair's tilt is ${at("inc").toFixed(3)}°.` +
+      (Q.vlt ? ` The colours show what is left of the images once the pair's own glare is taken away. The strongest spot lies about 5 mas from where the orbit puts the third star in 2018. At the predicted place there is ${(100 * T3.image[0][0]).toFixed(2)} ± ${(100 * T3.image[0][1]).toFixed(2)}% of the pair's infrared light; a red dwarf of this mass should give ${(100 * T3.image[1]).toFixed(2)}%.` : "");
+  }
+  function thirdControls() {
+    const s = $("age"); s.max = A.year.length - 1;
+    s.addEventListener("input", () => { Q.age = +s.value; drawAge(); });
+    const ev = T3.events;
+    for (const [t, y] of [["first eclipses", ev["first eclipses"][1] + 250], ["edge-on", -334], ["today", 2026], ["in 80 years", 2106], ["last eclipses", ev["last primary eclipse"][1] - 250]]) {
+      const b = document.createElement("button"); b.textContent = t; b.addEventListener("click", () => { Q.age = near(y); drawAge(); }); $("agebuttons").append(b);
+    }
+    $("yr").addEventListener("input", () => { Q.yr = +$("yr").value; drawYear(); });
+    $("vlt").addEventListener("click", () => { Q.vlt = !Q.vlt; $("vlt").setAttribute("aria-pressed", Q.vlt); $("vltkey").hidden = !Q.vlt; if (Q.vlt) Q.yr = 2018.5; framesThird(); drawAge(); drawYear(); });
+    const rows = (id, head, list) => { $(id).innerHTML = `<tbody><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr>${list.map(r => `<tr>${r.map(c => `<td>${minus(c)}</td>`).join("")}</tr>`).join("")}</tbody>`; };
+    rows("agetable", ["year", "tilt (°)", "F star hidden (%)", "K star hidden (%)"], A.year.map((y, i) => [i === today ? "today" : bc(y), A.inc[i].toFixed(2), cover[0][i].toFixed(1), cover[1][i].toFixed(1)]).filter((_, i) => (i - today) % 10 === 0));
+    rows("yrtable", ["year", "east (mas)", "north (mas)", "distance (AU)", "delay (min)"], T3.year.map((y, i) => [y.toFixed(0), T3.east[i].toFixed(1), T3.north[i].toFixed(1), T3.au[i].toFixed(1), T3.late[i].toFixed(1)]).filter((_, i) => i % 8 === 0));
+    hover($("agelc"), px => { if (px < Q.f.L) return null; const h = Q.f.invX(px), two = h > 14; if (h > 13 && h < 14) return null;
+      return [two ? "second dip" : "first dip", `${Math.abs(two ? h - 28 : h).toFixed(1)} h ${(two ? h - 28 : h) < 0 ? "before" : "after"} the middle`, `brightness ${(100 * (two ? C.interp(HB, Q.b, h - 28) : C.interp(HA, Q.a, h))).toFixed(1)}%`]; });
+    hover($("ages"), px => { if (px < fa.L) return null; const i = near(fa.invX(px)); return [i === today ? "today" : bc(A.year[i]), `F star hidden: ${cover[0][i].toFixed(1)}%`, `K star hidden: ${cover[1][i].toFixed(1)}%`]; });
+    hover($("late"), px => { if (px < fl.L) return null; const y = clamp(fl.invX(px), 1970, 2100), v = C.interp(T3.year, T3.late, y); return [y.toFixed(1), `${Math.abs(v).toFixed(1)} minutes ${v > 0 ? "late" : "early"}`]; });
+    hover($("map"), (px, py) => { let k = -1, d = 18; T3.year.forEach((y, i) => { const r = Math.hypot(fm.X(T3.east[i]) - px, fm.Y(T3.north[i]) - py); if (r < d) { d = r; k = i; } });
+      return k < 0 ? null : [T3.year[k].toFixed(1), `${Math.hypot(T3.east[k], T3.north[k]).toFixed(0)} mas from the pair`, `${T3.au[k].toFixed(1)} Earth–Sun distances away from it`]; });
+  }
+
+  // === 3. the catalogue ======================================================================================================
+  const cat = D.catalogue, mo = cat.model, stars = cat.stars.map(s => ({ sys: cat.systems[s[0]][0], P: cat.systems[s[0]][1], feh: cat.systems[s[0]][2], comp: s[1], sp: s[2], M: s[3], eM: s[4], R: s[5], eR: s[6], T: s[7], L: s[8],
+    ms: !!(s[9] & 1), poor: !!(s[9] & 2) }));
+  const pow = v => { const e = Math.round(Math.log10(v)); return e >= -2 && e <= 4 ? v.toLocaleString("en-US") : "10" + String(e).split("").map(c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c] || "⁻").join(""); };
+  const VIEWS = {
+    L: { name: "Brightness", cap: "Luminosity against mass (Sun = 1, both logarithmic)", y: [3e-4, 1e6], yt: [1e-2, 1, 1e2, 1e4, 1e6], f: s => s.L, m: [mo.L0, mo.L1] },
+    R: { name: "Size", cap: "Radius against mass (Sun = 1, both logarithmic)", y: [0.1, 70], yt: [0.1, 0.3, 1, 3, 10, 30], f: s => s.R, m: [mo.R0, mo.R1] },
+    T: { name: "Temperature", cap: "Surface temperature against mass (kelvin, both logarithmic)", y: [2500, 50000], yt: [3000, 5000, 10000, 20000, 40000], f: s => s.T, m: [mo.T0, mo.T1] },
+    t: { name: "Life span", cap: "Life on the main sequence in billion years against mass (dots: 10 × mass ÷ brightness)", y: [1e-3, 6e3], yt: [1e-2, 0.1, 1, 10, 100, 1000], f: s => s.ms && s.L ? 10 * s.M / s.L : null, m: [mo.life] } };
+  const Z = { view: "L", mass: 0, find: "" };
+  let fc, pts = [];
+  function drawCat() {
+    const v = VIEWS[Z.view];
+    $("catcap").textContent = v.cap;
+    fc = frame($("cat"), { h: 420, x: [0.085, 36], y: v.y, logx: true, logy: true, xt: [0.1, 0.3, 1, 3, 10, 30], yt: v.yt, ty: Z.view === "L" ? pow : x => x.toLocaleString("en-US"), xl: "mass (Suns)", left: 48 });
+    pts = [];
+    const want = Z.find.trim().toLowerCase(), hit = [];
+    for (const s of stars) {
+      const y = v.f(s);
+      if (!y || y < v.y[0] || y > v.y[1]) continue;
+      const px = fc.X(s.M), py = fc.Y(y), own = s.sys === "AI Phe" || s.sys === "CM Dra";
+      pts.push({ s, px, py });
+      if (want && s.sys.toLowerCase().includes(want)) hit.push([px, py, s]);
+      if (own) continue;
+      if (s.poor) el("circle", { cx: px, cy: py, r: 3.4, fill: "none", stroke: "var(--s4)", "stroke-width": 1.8 }, fc.body);
+      else el("circle", { cx: px, cy: py, r: s.ms ? 2.7 : 2.3, fill: s.ms ? "var(--dot)" : "var(--dot2)" }, fc.body);
+    }
+    v.m.forEach((y, k) => { const keep = mo.mass.map((m, i) => i).filter(i => k === 0 || mo.mass[i] >= 0.85);
+      el("path", { d: line(keep.map(i => mo.mass[i]), keep.map(i => y[i]), fc), fill: "none", stroke: "var(--ink)", "stroke-width": k ? 1.4 : 2, "stroke-dasharray": k ? "5 4" : "none" }, fc.body); });
+    if (Z.view === "t") { const y = fc.Y(13.8); el("line", { x1: fc.L, x2: fc.W - fc.R, y1: y, y2: y, stroke: "var(--ink2)", "stroke-width": 1 }, fc.body); el("text", { x: fc.W - fc.R, y: y - 5, "text-anchor": "end", class: "halo" }, fc.svg, "age of the Universe"); }
+    for (const [sys, m1, m2, r1, r2] of D.own) [[m1, r1, 1], [m2, r2, 2]].forEach(([m, r, k]) => {
+      const s = stars.find(q => q.sys === sys && Math.abs(q.M / m - 1) < 0.04 && Math.abs(q.R / r - 1) < 0.06), y = s && (Z.view === "R" ? r : v.f(s));
+      if (y) { el("circle", { cx: fc.X(m), cy: fc.Y(y), r: 5.5, fill: `var(--s${k})`, stroke: "var(--panel)", "stroke-width": 2 }, fc.body);
+        if (k === 2) { const low = sys === "CM Dra" && Z.view === "t"; el("text", { x: fc.X(m) + (low ? -8 : 13), y: fc.Y(y) + (low ? 24 : 17), "text-anchor": low ? "middle" : "start", class: "name halo" }, fc.svg, sys); } } });
+    for (const [x, y, s] of hit) el("circle", { cx: x, cy: y, r: 8, fill: "none", stroke: "var(--ink)", "stroke-width": 2 }, fc.body);
+    if (hit.length && hit.length < 7) { const [x, y, s] = hit[0]; el("text", { x: clamp(x + 13, fc.L, fc.W - 70), y: y - 9, class: "name halo" }, fc.svg, s.sys); }
+    fc.mark = el("line", { y1: fc.T, y2: fc.H - fc.B, stroke: "var(--ink)", "stroke-width": 1, "stroke-dasharray": "2 3" }, fc.body);
+    fc.dot = el("circle", { r: 6.5, fill: "var(--panel)", stroke: "var(--ink)", "stroke-width": 2.4 }, fc.body);
+    $("catkey").innerHTML = `<span><i style="background:var(--dot)"></i>main-sequence stars</span>` + (Z.view === "t" ? "" : `<span><i style="background:var(--dot2)"></i>giants, subgiants, newborn stars</span>`) +
+      `<span><i style="border:2px solid var(--s4)"></i>metal-poor stars</span><span><i class="line" style="background:var(--ink)"></i>computed${Z.view === "t" ? "" : ": start (solid) and end (dashed) of the main sequence"}</span><span><i style="border:2px solid var(--ink)"></i>your star</span>`;
+    drawMass();
+  }
+  const sig = (x, n) => { const v = +x.toPrecision(n); return v >= 1e3 ? v.toLocaleString("en-US") : String(v); };
+  const years = g => g >= 1000 ? sig(g / 1000, 2) + " trillion years" : g >= 1 ? sig(g, 3) + " billion years" : sig(1000 * g, 3) + " million years";
+  function drawMass() {
+    const m = 10 ** Z.mass, at = k => C.interpLog(mo.mass, mo[k], m), life = at("life");
+    $("massv").textContent = `${m.toFixed(m < 1 ? 3 : 2)} Suns`; $("mass").value = Z.mass;
+    const y = Z.view === "L" ? at("L0") : Z.view === "R" ? at("R0") : Z.view === "T" ? at("T0") : life;
+    fc.mark.setAttribute("x1", fc.X(m)); fc.mark.setAttribute("x2", fc.X(m)); fc.dot.setAttribute("cx", fc.X(m)); fc.dot.setAttribute("cy", fc.Y(y));
+    const late = m >= 0.85, to = (a, b, u, n) => late ? `${sig(a, n)} → ${sig(b, n)}${u}` : sig(a, n) + u;
+    const tile = (n, v, s) => `<div class="tile"><div class="who">${n}</div><div class="big" style="font-size:1.12rem">${v}</div><div class="small">${s}</div></div>`;
+    const span = late ? "from start to end" : "hardly changes yet";
+    $("lifetiles").innerHTML = tile("Life span", years(life), "burning hydrogen in the core") + tile("Brightness", to(at("L0"), at("L1"), "", 2), `Suns, ${span}`) +
+      tile("Radius", to(at("R0"), at("R1"), "", 2), `Suns, ${span}`) + tile("Surface", to(Math.round(at("T0") / 100) * 100, Math.round(at("T1") / 100) * 100, " K", 3), span);
+    const ratio = C.interpLog(mo.mass, mo.life, 1) / life;
+    $("lifesay").textContent = Math.abs(Z.mass) < 0.004 ? "This is the Sun: 4.6 billion years old, not quite halfway." :
+      life > 13.8 ? `It lives ${sig(life / 13.8, 2)} times as long as the Universe has existed: every such star ever born still shines.` :
+      life < 4.6 ? `Had it been born with the Sun 4.6 billion years ago, it would ${life < 1 ? "long " : ""}be gone. ` + `It has ${sig(m, 2)} times the Sun's fuel, but spends it so fast that the Sun lives ${sig(ratio, 2)} times as long.`
+      : `Had it been born with the Sun 4.6 billion years ago, it would still be shining, for another ${sig(life - 4.6, 2)} billion years.`;
+  }
+  function catControls() {
+    for (const k in VIEWS) { const b = document.createElement("button"); b.textContent = VIEWS[k].name; b.setAttribute("aria-pressed", k === Z.view);
+      b.addEventListener("click", () => { Z.view = k; for (const c of $("ybuttons").children) c.setAttribute("aria-pressed", c === b); drawCat(); }); $("ybuttons").append(b); }
+    $("mass").addEventListener("input", e => { Z.mass = +e.target.value; drawMass(); });
+    $("find").addEventListener("input", e => { Z.find = e.target.value; drawCat(); if ($("cattable").open) table(); });
+    hover($("cat"), (px, py) => { let b = null, d = 14; for (const q of pts) { const r = Math.hypot(q.px - px, q.py - py); if (r < d) { d = r; b = q.s; } }
+      return b && [`${b.sys}, star ${b.comp}`, `${b.M} ± ${sig(b.M * b.eM / 100, 1)} M☉, ${b.R} ± ${sig(b.R * b.eR / 100, 1)} R☉`, `${b.T ? b.T.toLocaleString("en-US") + " K, " : ""}${b.L ? sig(b.L, 3) + " L☉" : ""}`, `period ${b.P} days${b.sp ? ", type " + b.sp : ""}`]; });
+    $("cattable").addEventListener("toggle", () => { if ($("cattable").open) table(); });
+  }
+  let sortKey = "M", sortUp = false;
+  function table() {
+    const cols = [["sys", "system"], ["comp", "star"], ["sp", "type"], ["P", "period (d)"], ["M", "mass (M☉)"], ["R", "radius (R☉)"], ["T", "temp. (K)"], ["L", "luminosity (L☉)"]];
+    const want = Z.find.trim().toLowerCase(), rows = stars.filter(s => !want || s.sys.toLowerCase().includes(want)).sort((a, b) => (a[sortKey] > b[sortKey] ? 1 : a[sortKey] < b[sortKey] ? -1 : 0) * (sortUp ? 1 : -1));
+    const t = $("stable");
+    t.innerHTML = `<thead><tr>${cols.map(c => `<th><button data-k="${c[0]}">${c[1]}${c[0] === sortKey ? (sortUp ? " ▲" : " ▼") : ""}</button></th>`).join("")}</tr></thead><tbody>${rows.map(s => `<tr>${cols.map(c => `<td>${s[c[0]] === null ? "" : s[c[0]]}</td>`).join("")}</tr>`).join("")}</tbody>`;
+    t.querySelectorAll("th button").forEach(b => b.addEventListener("click", () => { sortUp = sortKey === b.dataset.k ? !sortUp : b.dataset.k === "sys"; sortKey = b.dataset.k; table(); }));
+  }
+
+  // === start ======================================================================================================================
+  function all() { framesWeigh(); drawWeigh(); framesThird(); drawAge(); drawYear(); drawCat(); }
+  thirdControls(); catControls(); hoverWeigh(); tableWeigh();
+  // On claude.ai a new version of this page reloads it: hand the reader's settings over. Elsewhere this does nothing.
+  function start(kept) {
+    if (kept && kept.S) {
+      const num = (v, lo, hi, or) => Number.isFinite(v) ? clamp(v, lo, hi) : or;
+      for (const [k, , , lo, hi] of SLIDERS) S[k] = num(kept.S[k], lo, hi, S[k]);
+      S.phase = num(kept.S.phase, -0.1, 0.9, 0);
+      Q.age = near(num(kept.age, -12000, 12000, 2026)); Q.yr = num(kept.yr, 1970, 2100, 2026); Q.vlt = kept.vlt === true;
+      Z.mass = num(kept.mass, -1, 1.4771, 0); Z.find = String(kept.find || ""); if (Object.hasOwn(VIEWS, kept.view)) Z.view = kept.view;
+      $("find").value = Z.find; $("vlt").setAttribute("aria-pressed", Q.vlt); $("vltkey").hidden = !Q.vlt;
+      Object.keys(VIEWS).forEach((k, i) => $("ybuttons").children[i].setAttribute("aria-pressed", k === Z.view));
+    }
+    all();
+  }
+  const hot = window.claude?.hot;
+  hot?.snapshot?.(() => ({ S, age: A.year[Q.age], yr: Q.yr, vlt: Q.vlt, mass: Z.mass, find: Z.find, view: Z.view }));
+  if (hot?.ready) hot.ready(start); else start(hot?.data);
+  let w0 = document.documentElement.clientWidth, timer = 0;
+  addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(() => { const w = document.documentElement.clientWidth; if (w !== w0) { w0 = w; all(); } }, 120); });
+  if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", all);
+  new MutationObserver(all).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+})();
+</script>
+</body>
+</html>

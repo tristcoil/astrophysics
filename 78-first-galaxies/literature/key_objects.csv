@@ -1,0 +1,139 @@
+object,quantity,value,err_lo,err_hi,unit,reference,arxiv_id,where_read,notes
+JADES-GS-z14-0,"z_break (Lyman-alpha break, prism)",14.32,0.20,0.08,,"Carniani et al. 2024, Nature 633, 318",2405.18485,TeX Table 1,
+JADES-GS-z14-0,"z_CIII] (tentative, 3.6 sigma)",14.178,0.013,0.013,,"Carniani et al. 2024, Nature 633, 318",2405.18485,TeX text,requires DLA with log N_HI=22.23
+JADES-GS-z14-0,z_[OIII]88um (ALMA),14.1796,0.0007,0.0007,,"Carniani et al. 2025, A&A 696, A87",2409.20533,abstract + TeX,6.67 sigma at 223.524 GHz
+JADES-GS-z14-0,z_[OIII]88um (ALMA),14.1793,0.0007,0.0007,,"Schouws et al. 2025, ApJ 988, 19",2409.20549,abstract + TeX,6.6 sigma at 223.528 +/- 0.009 GHz
+JADES-GS-z14-0,z_line (compilation),14.1832,,,,"Heintz et al. 2026, arXiv preprint",2606.30787,TeX Tables 1-2,Heintz z_break for the same spectrum 14.44
+JADES-GS-z14-0,M_UV,-20.81,0.16,0.16,AB mag,"Carniani et al. 2024, Nature 633, 318",2405.18485,TeX Table 1,corrected for magnification mu=1.17
+JADES-GS-z14-0,magnification,1.17,,,,"Carniani et al. 2024, Nature 633, 318",2405.18485,TeX Table 1,
+JADES-GS-z14-0,beta_UV,-2.20,0.07,0.07,,"Carniani et al. 2024, Nature 633, 318",2405.18485,TeX Table 1,
+JADES-GS-z14-0,r_half (UV),260,20,20,pc,"Carniani et al. 2024, Nature 633, 318",2405.18485,TeX Table 1,
+JADES-GS-z14-0,r_half (UV),0.079,0.006,0.006,arcsec,"Carniani et al. 2024, Nature 633, 318",2405.18485,TeX Table 1,
+JADES-GS-z14-0,log10 M*,8.6,0.2,0.7,log Msun,"Carniani et al. 2024, Nature 633, 318",2405.18485,TeX Table 1,
+JADES-GS-z14-0,log10 M*,8.29,0.09,0.14,log Msun,"Carniani et al. 2025, A&A 696, A87",2409.20533,abstract + TeX,prospector fit including ALMA
+JADES-GS-z14-0,M* (MIRI-based),~5e8,,,Msun,"Helton et al. 2025, Nat. Astron. 9, 729",2405.18462,abstract,'half a billion solar masses'; >=1/3 of F770W flux from H-beta/[OIII]
+JADES-GS-z14-0,SFR (100 Myr),4,3,9,Msun/yr,"Carniani et al. 2024, Nature 633, 318",2405.18485,TeX Table 1,
+JADES-GS-z14-0,SFR (10 Myr),19,6,6,Msun/yr,"Carniani et al. 2024, Nature 633, 318",2405.18485,TeX Table 1,
+JADES-GS-z14-0,log10 SFR (10 Myr),1.16,0.07,0.05,log Msun/yr,"Carniani et al. 2025, A&A 696, A87",2409.20533,abstract + TeX,
+JADES-GS-z14-0,log10 N_HI,22.23,0.08,0.08,log cm^-2,"Carniani et al. 2024, Nature 633, 318",2405.18485,TeX text,DLA needed if the CIII] redshift is right
+JADES-GS-z14-0,log10 N_HI,21.96,0.09,0.08,log cm^-2,"Carniani et al. 2025, A&A 696, A87",2409.20533,abstract + TeX,
+JADES-GS-z14-0,log10 N_HI,22.27,0.09,0.08,log cm^-2,"Heintz et al. 2025, ApJL 987, L2",2502.06016,abstract,at z=14.179
+JADES-GS-z14-0,log10 N_HI,22.25,0.13,0.11,log cm^-2,"Heintz et al. 2026, arXiv preprint",2606.30787,TeX Tables 1-2,
+JADES-GS-z14-0,Lyman-alpha EW0,<10,,,Angstrom,"Carniani et al. 2024, Nature 633, 318",2405.18485,TeX text,upper limit
+JADES-GS-z14-0,CIII] flux,1.4e-19,0.4e-19,0.4e-19,erg/s/cm2,"Carniani et al. 2024, Nature 633, 318",2405.18485,TeX text,tentative
+JADES-GS-z14-0,CIII] EW0,8.0,2.3,2.3,Angstrom,"Carniani et al. 2024, Nature 633, 318",2405.18485,TeX text,tentative
+JADES-GS-z14-0,CIII] (OASIS),"10 sigma detection, offset ~400 pc from stellar continuum",,,,"Carniani et al. 2026, arXiv preprint",2604.11899,abstract,interpreted as an outflow
+JADES-GS-z14-0,log10 M_dyn,9.4,0.4,0.8,log Msun,"Scholtz et al. 2025, arXiv preprint",2503.10751,abstract,tentative [OIII] rotation
+JADES-GS-z14-0,flux F200W,34.8,0.5,0.5,nJy,"Carniani et al. 2024, Nature 633, 318",2405.18485,TeX photometry table,F770W also in Helton et al. 2025
+JADES-GS-z14-0,flux F277W,55.1,0.6,0.6,nJy,"Carniani et al. 2024, Nature 633, 318",2405.18485,TeX photometry table,F770W also in Helton et al. 2025
+JADES-GS-z14-0,flux F444W,46.9,0.6,0.6,nJy,"Carniani et al. 2024, Nature 633, 318",2405.18485,TeX photometry table,F770W also in Helton et al. 2025
+JADES-GS-z14-0,flux F770W,74.4,5.6,5.6,nJy,"Carniani et al. 2024, Nature 633, 318",2405.18485,TeX photometry table,F770W also in Helton et al. 2025
+JADES-GS-z14-1,z_break (prism),13.90,0.17,0.17,,"Carniani et al. 2024, Nature 633, 318",2405.18485,TeX Table 1,
+JADES-GS-z14-1,z_break (56 h prism),13.86,0.05,0.04,,"Wu et al. 2025, ApJ 992, 212",2507.22858,abstract,
+JADES-GS-z14-1,z_line (compilation),14.0848,,,,"Heintz et al. 2026, arXiv preprint",2606.30787,TeX Tables 1-2,Heintz z_break 14.07 (+0.07/-0.08)
+JADES-GS-z14-1,M_UV,-19.0,0.4,0.4,AB mag,"Carniani et al. 2024, Nature 633, 318",2405.18485,TeX Table 1,
+JADES-GS-z14-1,M_UV,-19.32,0.08,0.08,AB mag,"Heintz et al. 2026, arXiv preprint",2606.30787,TeX Tables 1-2,
+JADES-GS-z14-1,beta_UV,-2.71,0.19,0.19,,"Carniani et al. 2024, Nature 633, 318",2405.18485,TeX Table 1,
+JADES-GS-z14-1,r_half (UV),<160,,,pc,"Carniani et al. 2024, Nature 633, 318",2405.18485,TeX Table 1,upper limit
+JADES-GS-z14-1,r_half (UV),<~50,,,pc,"Wu et al. 2025, ApJ 992, 212",2507.22858,abstract,
+JADES-GS-z14-1,log10 M*,8.0,0.3,0.4,log Msun,"Carniani et al. 2024, Nature 633, 318",2405.18485,TeX Table 1,
+JADES-GS-z14-1,M*,~4e7,,,Msun,"Wu et al. 2025, ApJ 992, 212",2507.22858,abstract,
+JADES-GS-z14-1,SFR (100 Myr),1.2,0.9,0.7,Msun/yr,"Carniani et al. 2024, Nature 633, 318",2405.18485,TeX Table 1,
+JADES-GS-z14-1,SFR (10 Myr),2,0.4,0.7,Msun/yr,"Carniani et al. 2024, Nature 633, 318",2405.18485,TeX Table 1,
+JADES-GS-z14-1,log10 N_HI,<21.1,,,log cm^-2,"Heintz et al. 2026, arXiv preprint",2606.30787,TeX Tables 1-2,upper limit
+JADES-GS-z14-1,flux F200W,7.5,0.7,0.7,nJy,"Carniani et al. 2024, Nature 633, 318",2405.18485,TeX photometry table,
+JADES-GS-z14-1,flux F277W,10.1,0.3,0.3,nJy,"Carniani et al. 2024, Nature 633, 318",2405.18485,TeX photometry table,
+MoM-z14,z_spec (UV lines),14.44,0.02,0.02,,"Naidu et al. 2025, arXiv preprint",2505.11263,TeX (v2) properties and line tables,
+MoM-z14,z_break,14.42,0.09,0.10,,"Naidu et al. 2025, arXiv preprint",2505.11263,TeX (v2) properties and line tables,
+MoM-z14,z_line (compilation),14.4441,,,,"Heintz et al. 2026, arXiv preprint",2606.30787,TeX Tables 1-2,Heintz z_break 14.39 (+0.08/-0.11)
+MoM-z14,M_UV,-20.23,0.06,0.06,AB mag,"Naidu et al. 2025, arXiv preprint",2505.11263,TeX (v2) properties and line tables,abstract rounds to -20.2; Heintz+2026 -19.86 +/- 0.15
+MoM-z14,beta_UV,-2.47,0.17,0.17,,"Naidu et al. 2025, arXiv preprint",2505.11263,TeX (v2) properties and line tables,Pollock+2026 Table A1: -2.32
+MoM-z14,r_e (circularised),74,12,15,pc,"Naidu et al. 2025, arXiv preprint",2505.11263,TeX (v2) properties and line tables,"major axis a=147 pc, b/a=0.25; image pixel 30 mas = 98 pc"
+MoM-z14,log10 M*,8.1,0.2,0.3,log Msun,"Naidu et al. 2025, arXiv preprint",2505.11263,TeX (v2) properties and line tables,
+MoM-z14,SFR (5 Myr),13.0,3.5,3.7,Msun/yr,"Naidu et al. 2025, arXiv preprint",2505.11263,TeX (v2) properties and line tables,
+MoM-z14,SFR (50 Myr),2.2,0.6,1.5,Msun/yr,"Naidu et al. 2025, arXiv preprint",2505.11263,TeX (v2) properties and line tables,
+MoM-z14,log10 N_HI,19.42,,,log cm^-2,"Pollock et al. 2026, arXiv preprint",2602.11783,TeX Table A1,Naidu+2025 only say >1 dex below GS-z14-0; Heintz+2026 Table 2 upper limit <21.0
+MoM-z14,line flux NIV]1487,54.3,15.5,16.1,1e-20 erg/s/cm2,"Naidu et al. 2025, arXiv preprint",2505.11263,TeX line table,each detected at ~3 sigma (S/N 2.7-3.4)
+MoM-z14,"line flux CIV1548,1551",44.0,12.8,12.8,1e-20 erg/s/cm2,"Naidu et al. 2025, arXiv preprint",2505.11263,TeX line table,each detected at ~3 sigma (S/N 2.7-3.4)
+MoM-z14,"line flux HeII1640+OIII]1661,1666",45.3,14.8,15.6,1e-20 erg/s/cm2,"Naidu et al. 2025, arXiv preprint",2505.11263,TeX line table,each detected at ~3 sigma (S/N 2.7-3.4)
+MoM-z14,line flux NIII]1747-1754,25.2,8.9,9.9,1e-20 erg/s/cm2,"Naidu et al. 2025, arXiv preprint",2505.11263,TeX line table,each detected at ~3 sigma (S/N 2.7-3.4)
+MoM-z14,"line flux CIII]1907,1909",21.5,7.6,7.7,1e-20 erg/s/cm2,"Naidu et al. 2025, arXiv preprint",2505.11263,TeX line table,each detected at ~3 sigma (S/N 2.7-3.4)
+MoM-z14,flux F277W,22,2,2,nJy,"Naidu et al. 2025, arXiv preprint",2505.11263,TeX photometry,
+GN-z11,"z_spec (8 lines, gratings)",10.6034,0.0013,0.0013,,"Bunker et al. 2023, A&A 677, A88",2302.07256,TeX,
+GN-z11,z_grism (HST break),11.09,0.12,0.08,,"Oesch et al. 2016, ApJ 819, 129",1603.00461,abstract + TeX,
+GN-z11,z (Keck MOSFIRE UV lines),10.957,0.001,0.001,,"Jiang et al. 2021, Nat. Astron. 5, 256",2012.06936,PDF p.1-2,
+GN-z11,M_UV,-21.5,,,AB mag,"Bunker et al. 2023, A&A 677, A88",2302.07256,abstract,
+GN-z11,"M_UV (observed, whole galaxy)",-21.58,0.04,0.03,AB mag,"Tacchella et al. 2023, ApJ 952, 74",2302.07234,TeX Table (properties),
+GN-z11,beta_UV,-2.4,,,,"Bunker et al. 2023, A&A 677, A88",2302.07256,abstract,
+GN-z11,beta_UV,-2.41,0.07,0.06,,"Tacchella et al. 2023, ApJ 952, 74",2302.07234,TeX Table (properties),
+GN-z11,R_e (galaxy component),64,20,20,pc,"Tacchella et al. 2023, ApJ 952, 74",2302.07234,TeX Table (properties),point source + Sersic model; extended component 196 +/- 12 pc
+GN-z11,R_e (galaxy component),0.016,0.005,0.005,arcsec,"Tacchella et al. 2023, ApJ 952, 74",2302.07234,TeX Table (properties),extended component 0.049 +/- 0.003 arcsec
+GN-z11,log10 M*,9.1,0.4,0.3,log Msun,"Tacchella et al. 2023, ApJ 952, 74",2302.07234,TeX Table (properties),"Prospector, no AGN light assumed"
+GN-z11,log10 M*,8.73,0.06,0.06,log Msun,"Bunker et al. 2023, A&A 677, A88",2302.07256,TeX BEAGLE table,
+GN-z11,SFR,21,10,22,Msun/yr,"Tacchella et al. 2023, ApJ 952, 74",2302.07234,TeX Table (properties),
+GN-z11,SFR,18.78,0.69,0.81,Msun/yr,"Bunker et al. 2023, A&A 677, A88",2302.07256,TeX BEAGLE table,
+GN-z11,Lyman-alpha EW0,18.0,2.0,2.0,Angstrom,"Bunker et al. 2023, A&A 677, A88",2302.07256,TeX line table,uses 5-pixel extraction (table footnote lettering g/f mismatch in source)
+GN-z11,Lyman-alpha velocity offset,555,,,km/s,"Bunker et al. 2023, A&A 677, A88",2302.07256,abstract,
+GN-z11,log10 N_HI,<20.7,,,log cm^-2,"Heintz et al. 2026, arXiv preprint",2606.30787,TeX Tables 1-2,upper limit
+GN-z11,log10(N/O),>-0.25,,,dex,"Cameron et al. 2023, MNRAS 523, 3516",2302.10142,TeX table (fiducial),conservative >-0.49 (text: >-0.55 incl. disfavoured Te=3e4 K)
+GN-z11,log10(N/O)_total,-0.38,0.04,0.05,dex,"Senchyna et al. 2024, ApJ 966, 92",2303.04179,TeX,[N/O]=+0.52; gas-phase -0.25
+JADES-GS-z13-1-LA,z_sys,13.01,0.01,0.02,,"Witstok et al. 2025, Nature 639, 897",2408.16608,TeX model table (default column),
+JADES-GS-z13-1-LA,z_sys (OASIS + JADES),13.07,0.02,0.04,,"Witstok et al. 2026, arXiv preprint",2603.18775,TeX,
+JADES-GS-z13-1-LA,z_line (compilation),12.7959,,,,"Heintz et al. 2026, arXiv preprint",2606.30787,TeX Tables 1-2,conflicts with the Lyman-alpha systemic redshift
+JADES-GS-z13-1-LA,M_UV,-18.492,,,AB mag,"Witstok et al. 2025, Nature 639, 897",2408.16608,TeX,RB+2025 -18.70; Heintz+2026 -19.00 +/- 0.40
+JADES-GS-z13-1-LA,beta_UV (photometric),-2.75,0.10,0.10,,"Witstok et al. 2025, Nature 639, 897",2408.16608,TeX,spectral model default beta -3.62 (+0.89/-0.65); Witstok+2026 beta < -3.27 (3 sigma)
+JADES-GS-z13-1-LA,r_half,<~10,,,mas,"Witstok et al. 2025, Nature 639, 897",2408.16608,TeX,
+JADES-GS-z13-1-LA,r_half,<~35,,,pc,"Witstok et al. 2025, Nature 639, 897",2408.16608,TeX,
+JADES-GS-z13-1-LA,M*,5.5e7,1.2e7,2.1e7,Msun,"Witstok et al. 2025, Nature 639, 897",2408.16608,TeX,
+JADES-GS-z13-1-LA,SFR (10 Myr),0.19,0.17,0.51,Msun/yr,"Witstok et al. 2025, Nature 639, 897",2408.16608,TeX,
+JADES-GS-z13-1-LA,log10 N_HI,22.77,0.36,0.28,log cm^-2,"Witstok et al. 2025, Nature 639, 897",2408.16608,TeX model table (default column),
+JADES-GS-z13-1-LA,log10 N_HI,22.86,0.22,0.16,log cm^-2,"Heintz et al. 2026, arXiv preprint",2606.30787,TeX Tables 1-2,
+JADES-GS-z13-1-LA,Lyman-alpha flux,7.42e-19,1.16e-19,1.16e-19,erg/s/cm2,"Witstok et al. 2025, Nature 639, 897",2408.16608,TeX,
+JADES-GS-z13-1-LA,Lyman-alpha flux,6.6e-19,0.5e-19,0.5e-19,erg/s/cm2,"Witstok et al. 2026, arXiv preprint",2603.18775,TeX,
+JADES-GS-z13-1-LA,Lyman-alpha EW (emergent),43,11,15,Angstrom,"Witstok et al. 2025, Nature 639, 897",2408.16608,TeX model table (default column),model table 'EW_obs'; intrinsic 691 (+467/-254)
+JADES-GS-z13-1-LA,Lyman-alpha EW,66,9,10,Angstrom,"Witstok et al. 2026, arXiv preprint",2603.18775,TeX,
+CEERS-93316,z_phot (EAZY),16.39,0.22,0.32,,"Donnan et al. 2023, MNRAS 518, 6011",2207.12356,TeX table,'sets a new redshift record'; RA 14:19:39.49 Dec +52:56:34.94
+CEERS-93316,z_phot (Bagpipes),16.4,0.1,0.1,,"Donnan et al. 2023, MNRAS 518, 6011",2207.12356,TeX text,
+CEERS-93316,z_phot,16.25,0.46,0.24,,"Harikane et al. 2023, ApJS 265, 5",2208.01612,TeX,named CR2-z16-1; text writes 'ID 93116' (typo for 93316)
+CEERS-93316,z_phot (Prospector),16.0,0.6,0.6,,"Naidu et al. 2022b, arXiv preprint",2208.02794,TeX table,named CEERS-1749; low-z alternatives z=4.8/4.9 discussed
+CEERS-93316,z_phot (EAZY),16.3,1.1,0.4,,"Naidu et al. 2022b, arXiv preprint",2208.02794,TeX table,best fit 16.6
+CEERS-93316,"z_phot (CIGALE, with 850um)",~16.4,,,,"Zavala et al. 2023, ApJL 943, L9",2208.01816,TeX,tentative 2.6 sigma SCUBA-2 850 um; argue dusty z~5 interloper
+CEERS-93316,z_spec,4.912,0.001,0.001,,"Arrabal Haro et al. 2023a, Nature 622, 707",2303.15431,TeX Table 1,DJA ceers-ddt-v4_prism-clear_2750_b209: 4.9043 (grade 3)
+CEERS-93316,M_UV (if z=16.39),-21.66,,,AB mag,"Donnan et al. 2023, MNRAS 518, 6011",2207.12356,TeX table,
+CEERS-93316,M_UV (if z~16),-22.0,,,AB mag,Naidu et al. 2022b,2208.02794,TeX table,
+CEERS-93316,M_UV (at z=4.912),-16.2,,,AB mag,"Arrabal Haro et al. 2023a, Nature 622, 707",2303.15431,TeX Table 1,
+CEERS-93316,beta_UV (if z=16.4),-2.06,0.25,0.25,,Donnan et al. 2023,2207.12356,TeX text,
+CEERS-93316,beta_UV (if z~16),-2.3,,,,Naidu et al. 2022b,2208.02794,TeX table,
+CEERS-93316,log10 M* (if z=16.4),9.0,0.5,0.4,log Msun,Donnan et al. 2023,2207.12356,TeX text,"Bagpipes, Kroupa IMF"
+CEERS-93316,log10 M* (if z~16),9.6,,,log Msun,Naidu et al. 2022b,2208.02794,TeX table,
+CEERS-93316,log10 M* (at z=4.912),8.8,0.1,0.1,log Msun,Arrabal Haro et al. 2023a,2303.15431,TeX,"Synthesizer; Bagpipes 8.4, CIGALE 9.0"
+CEERS-93316,SFR (at z=4.912),60,20,20,Msun/yr,Arrabal Haro et al. 2023a,2303.15431,TeX,Synthesizer; SFR(H-alpha) 28 (+7/-6)
+CEERS-93316,A_V (at z=4.912),2.3,,,mag,Arrabal Haro et al. 2023a,2303.15431,TeX,Balmer decrement H-alpha/H-beta 5.2 +/- 0.5; E(B-V)=0.60 +/- 0.10
+CEERS-93316,flux F115W,-1,5,5,nJy,Naidu et al. 2022b,2208.02794,TeX photometry table,
+CEERS-93316,flux F150W,3,6,6,nJy,Naidu et al. 2022b,2208.02794,TeX photometry table,
+CEERS-93316,flux F200W,26,3,3,nJy,Naidu et al. 2022b,2208.02794,TeX photometry table,
+CEERS-93316,flux F277W,127,5,5,nJy,Naidu et al. 2022b,2208.02794,TeX photometry table,
+CEERS-93316,flux F356W,110,5,5,nJy,Naidu et al. 2022b,2208.02794,TeX photometry table,
+CEERS-93316,flux F410M,107,9,9,nJy,Naidu et al. 2022b,2208.02794,TeX photometry table,
+CEERS-93316,flux F444W,91,5,5,nJy,Naidu et al. 2022b,2208.02794,TeX photometry table,
+CEERS-93316,flux HST F606W,5,6,6,nJy,Naidu et al. 2022b,2208.02794,TeX photometry table,
+CEERS-93316,flux HST F814W,5,8,8,nJy,Naidu et al. 2022b,2208.02794,TeX photometry table,
+CEERS-93316,flux HST F125W,5,11,11,nJy,Naidu et al. 2022b,2208.02794,TeX photometry table,
+CEERS-93316,flux HST F140W,9,24,24,nJy,Naidu et al. 2022b,2208.02794,TeX photometry table,
+CEERS-93316,flux HST F160W,-4,10,10,nJy,Naidu et al. 2022b,2208.02794,TeX photometry table,
+CEERS-93316,mag F150W,>29.68,,,AB mag,Donnan et al. 2023,2207.12356,TeX photometry table,True
+CEERS-93316,mag F200W,28.25,0.16,0.18,AB mag,Donnan et al. 2023,2207.12356,TeX photometry table,True
+CEERS-93316,mag F277W,26.49,0.05,0.06,AB mag,Donnan et al. 2023,2207.12356,TeX photometry table,True
+CEERS-93316,mag F356W,26.48,0.05,0.06,AB mag,Donnan et al. 2023,2207.12356,TeX photometry table,True
+CEERS-93316,mag F410M,26.44,0.07,0.07,AB mag,Donnan et al. 2023,2207.12356,TeX photometry table,True
+CEERS-93316,mag F444W,26.63,0.06,0.07,AB mag,Donnan et al. 2023,2207.12356,TeX photometry table,True
+CEERS-93316,colour F200W-F277W (from Donnan mags),1.76,,,mag,Donnan et al. 2023,2207.12356,computed here from tabulated mags,"derived, not a published number"
+CEERS-93316,line flux CIII],<189,,,1e-20 erg/s/cm2,Arrabal Haro et al. 2023a,2303.15431,TeX line table,
+CEERS-93316,line flux [OII],91,17,17,1e-20 erg/s/cm2,Arrabal Haro et al. 2023a,2303.15431,TeX line table,
+CEERS-93316,line flux [NeIII],<52,,,1e-20 erg/s/cm2,Arrabal Haro et al. 2023a,2303.15431,TeX line table,
+CEERS-93316,line flux H-gamma,54,12,12,1e-20 erg/s/cm2,Arrabal Haro et al. 2023a,2303.15431,TeX line table,
+CEERS-93316,line flux H-beta,101,10,10,1e-20 erg/s/cm2,Arrabal Haro et al. 2023a,2303.15431,TeX line table,
+CEERS-93316,line flux [OIII]4960,256.9,4.0,4.0,1e-20 erg/s/cm2,Arrabal Haro et al. 2023a,2303.15431,TeX line table,
+CEERS-93316,line flux [OIII]5008,755,12,12,1e-20 erg/s/cm2,Arrabal Haro et al. 2023a,2303.15431,TeX line table,
+CEERS-93316,line flux H-alpha+[NII],538,11,11,1e-20 erg/s/cm2,Arrabal Haro et al. 2023a,2303.15431,TeX line table,
+CEERS-93316,line flux [SII],60.0,8.3,8.3,1e-20 erg/s/cm2,Arrabal Haro et al. 2023a,2303.15431,TeX line table,

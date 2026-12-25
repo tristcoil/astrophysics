@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Galaxies grow up</title>
+<meta name="claude:search" content="Interactive explorer of galaxy evolution with JWST and Hubble pictures. Drag cosmic time and watch 5,500 real galaxies climb a chart of size against mass, open any portrait, push nearby galaxies to greater distances, slide between Hubble and JWST, and play a bar-or-no-bar quiz. Dark page with galaxy pictures; similar to a galaxy zoo or a cosmic time machine.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#141218;--panel:#1f1b25;--line:#4a4354;--ink:#f4efe6;--soft:#c3bac8;--sf:#3987e5;--q:#d95926;--moved:#199e70}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Avenir Next","Segoe UI",system-ui,"DejaVu Sans",sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.4vw,48px) max(16px,3vw)}
+.band>*{max-width:1240px;margin-left:auto;margin-right:auto}
+.alt{background:var(--panel)}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;margin-top:0;margin-bottom:8px;font-weight:650;letter-spacing:-.01em}
+h2{font-size:clamp(23px,2.7vw,32px);line-height:1.12;margin-top:0;margin-bottom:8px;font-weight:650}
+h3{font-size:18px;line-height:1.3;margin:0 0 6px;font-weight:650}
+p{margin-top:0;margin-bottom:12px}
+.lede{color:var(--soft);margin-bottom:18px}
+.lede span{display:block;max-width:76ch}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,310px);gap:clamp(18px,2.4vw,34px);align-items:start}
+#plot{position:relative;width:100%;touch-action:pan-y;cursor:crosshair}
+#plot canvas,#plot svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#plot svg{pointer-events:none}
+svg text{font-size:13px;fill:var(--soft);font-variant-numeric:tabular-nums}
+svg .name{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.when{display:flex;flex-wrap:wrap;gap:2px 22px;align-items:baseline;margin:0 0 6px;font-variant-numeric:tabular-nums}
+.when b{font-size:clamp(21px,2.5vw,29px);font-weight:650;line-height:1.2}
+.when span{color:var(--soft);font-size:15px}
+.time{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin:8px 0 10px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--ink);background:transparent}
+button{font:inherit;font-size:15px;color:var(--ink);background:transparent;border:1px solid var(--line);min-height:44px;padding:8px 14px;cursor:pointer;border-radius:4px}
+button:hover{border-color:var(--soft)}
+button[aria-pressed=true]{background:var(--ink);color:#141218;border-color:var(--ink)}
+button:focus-visible,input:focus-visible,#plot:focus-visible{outline:3px solid var(--moved);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.key button[aria-pressed=false]{color:var(--soft);text-decoration:line-through}
+.key button[aria-pressed=true]{background:transparent;color:var(--ink);border-color:var(--soft)}
+#law{margin:12px 0 0;max-width:80ch}
+#big{width:100%;aspect-ratio:1;display:block;background:#000;border-radius:4px}
+dl{margin:10px 0 12px}
+dt{color:var(--soft);font-size:14px;line-height:1.35}
+dd{margin:0 0 7px;font-variant-numeric:tabular-nums;line-height:1.35}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:16px 0 8px;list-style:none;padding:0}
+.strip figure{margin:0}
+.strip div{aspect-ratio:1;background-color:#000;background-size:900% 100%;border-radius:3px}
+.strip figcaption{font-size:15px;line-height:1.35;padding-top:6px}
+.strip small{display:block;color:var(--soft);font-size:14px}
+.picks{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.picks button{padding:0;width:64px;height:64px;min-height:0;background-color:#000;background-size:cover;overflow:hidden}
+.picks button[aria-pressed=true]{background-color:#000;border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:start}
+#stage{position:relative;aspect-ratio:1;width:100%;max-width:560px;overflow:hidden;background:#000;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;border-radius:4px}
+#stage img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#edge{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--ink);pointer-events:none}
+#edge::after{content:"";position:absolute;left:50%;bottom:52px;width:32px;height:32px;margin-left:-16px;border-radius:50%;border:2px solid var(--ink);background:rgba(20,18,24,.5)}
+.tag{position:absolute;bottom:10px;padding:3px 9px;background:rgba(10,8,12,.78);font-size:14px;pointer-events:none}
+#left{left:10px}#right{right:10px}
+#slide{max-width:560px}
+#quiz{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+#shot{position:relative;aspect-ratio:1;width:100%;background:#000;border-radius:4px;overflow:hidden}
+#shot img,#shot svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.verdict{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:14px 0;font-variant-numeric:tabular-nums}
+.verdict dt{font-size:16px}.verdict dd{margin:0;font-weight:600}
+#score{min-height:3.2em}
+.big{font-size:clamp(32px,4.4vw,48px);line-height:1;font-weight:650;margin-bottom:8px}
+footer{color:var(--soft);font-size:14px}
+footer p{max-width:100ch}
+a{color:var(--ink)}
+@media(max-width:900px){.work,.two,#quiz{grid-template-columns:minmax(0,1fr)}.card{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:0 18px;align-items:start}#shot{max-width:440px}}
+@media(max-width:640px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.card{grid-template-columns:minmax(0,1fr)}#big{max-width:280px}.picks button{width:56px;height:56px}}
+</style>
+</head>
+<body>
+<main>
+<section class="band">
+<h1>Galaxies grow up</h1>
+<p class="lede"><span><b id="count"></b> real galaxies from one small patch of sky, measured on JWST pictures. Each stands at its weight and size, and every portrait is about 100,000 light-years wide. Drag time and watch the crowd climb.</span></p>
+<div class="work">
+<div>
+<div class="when" aria-live="off"><b id="age"></b><span id="back"></span><span id="shown"></span></div>
+<div id="plot" tabindex="0" role="application" aria-label="Chart of galaxy size against mass. Arrow keys step through the galaxies."><canvas id="sky"></canvas><svg id="axes" aria-hidden="true"></svg></div>
+<div class="time"><button id="play" aria-pressed="false">Play</button><input type="range" id="t" min="0" max="1000" step="1" aria-label="Cosmic time"></div>
+<div class="row key">
+<button id="faces" aria-pressed="true">Star</button>
+<button id="kSF" aria-pressed="true"><i style="background:var(--sf)"></i>Making stars</button>
+<button id="kQ" aria-pressed="true"><i style="background:var(--q)"></i>Stopped making stars</button>
+</div>
+<p id="law"></p>
+</div>
+<aside class="card">
+<canvas id="big" width="560" height="560" role="img" aria-label="Portrait of the chosen galaxy"></canvas>
+<div>
+<dl id="facts" aria-live="polite"></dl>
+<div class="row"><button id="next">Another galaxy</button><button id="ring" aria-pressed="true">Half-light ellipse</button></div>
+</div>
+</aside>
+</div>
+</section>
+
+<section class="band alt">
+<h2>Distance makes a galaxy look tidy</h2>
+<p class="lede"><span>Far galaxies are dimmer and more blurred, so part of their mess never reaches us. To see how much, eight galaxies from the time around redshift 1.2 were moved farther away by computer and hidden in real JWST images.</span></p>
+<div class="picks" id="movers" role="group" aria-label="Choose a galaxy"></div>
+<ol class="strip" id="trip"></ol>
+<div class="row"><button id="same" aria-pressed="false">Only farther away</button><button id="shrunk" aria-pressed="true">Farther away, and as small as discs were then</button></div>
+<div class="two" style="margin-top:26px">
+<div><h3>How lopsided galaxies look</h3><svg id="lop" role="img" aria-label="Asymmetry against redshift: real galaxies stay above the moved ones"></svg></div>
+<div><h3>The early mess is real</h3>
+<p>Turn a galaxy upside down, subtract it from itself, and what is left over is its asymmetry. Moved galaxies (green) lose about half of theirs on the way to redshift 6.</p>
+<p>Real galaxies (blue) do not follow. Between redshift 3 and 7 they are about 1.3 to 1.5 times as lopsided as the moved ones. Young galaxies truly were untidier, more than their pictures show.</p></div>
+</div>
+</section>
+
+<section class="band">
+<h2>What Hubble saw, and what JWST adds</h2>
+<p class="lede"><span>Seven galaxies, each seen by both telescopes. Drag the line. With its larger mirror JWST is three times sharper at the same wavelength.</span></p>
+<div class="two">
+<div>
+<div id="stage"><img id="under" alt="JWST picture"><img id="over" alt="Hubble picture"><div id="edge"></div><div class="tag" id="left">Hubble</div><div class="tag" id="right">JWST</div></div>
+<input type="range" id="slide" min="0" max="100" step="0.5" value="50" aria-label="Move the dividing line">
+</div>
+<div>
+<div class="picks" id="couples" role="group" aria-label="Choose a galaxy" style="margin-bottom:16px"></div>
+<div class="row" style="margin-bottom:16px"><button id="alike" aria-pressed="false">Same light in both</button><button id="tint" aria-pressed="true">JWST in colour</button></div>
+<h3 id="pairname"></h3>
+<p id="pairsay"></p>
+<p>Hubble's sizes were right all the same: for 945 galaxies measured by both, they agree to 3% on average. What Hubble lacked were the reddest galaxies. Of those above 10 billion suns beyond redshift 3, about one in ten is missing from its catalogue.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt">
+<h2>Bar or no bar?</h2>
+<p class="lede"><span>Many discs carry a straight bar of stars through the centre. In 24 galaxies, drawn at random from those that Galaxy Zoo volunteers judged, half have one according to them. Look for a straight bright line across the middle, often with a spiral arm starting at each end.</span></p>
+<div id="quiz">
+<div id="shot"><img id="face" alt="Galaxy to judge"><svg id="mark" viewBox="0 0 100 100" aria-hidden="true"></svg></div>
+<div>
+<p id="step"></p>
+<div class="row"><button id="yes">Bar</button><button id="no">No bar</button><button id="on" hidden>Next galaxy</button></div>
+<dl class="verdict" id="verdict" aria-live="polite" hidden></dl>
+<p id="score"></p>
+<p id="fine"></p>
+</div>
+</div>
+</section>
+
+<footer class="band">
+<p>Pictures: JWST (CEERS survey) and Hubble (CANDELS survey) images of the Extended Groth Strip; NASA, ESA, CSA, STScI, reduced by the DAWN JWST Archive. Bar votes: Galaxy Zoo CEERS (Géron et al. 2025). Sizes, shapes, the moved galaxies and the bar finder are this project's own (Q18 of an astrophysics project atlas).</p>
+<p>Portrait colours use the three filters nearest to 0.42, 0.55 and 0.72 micron in each galaxy's own frame. Below redshift 1.7 that light is bluer than the survey's bluest filter, so nearer galaxies are shown in redder light and look a little redder than they should. Where one of the three filters has no data, the portrait is grey. Each portrait is brightened to suit itself: brightness cannot be compared between them. Most redshifts and all masses are estimates from colours; a mass is uncertain by a factor of about two.</p>
+</footer>
+</main>
+<script>
+{
+const D = /*DATA*/null;
+const $ = i => document.getElementById(i), NS = 'http://www.w3.org/2000/svg', LY = 3.2616;
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const INK = css('--ink'), SOFT = css('--soft'), LINE = css('--line'), HUE = [css('--sf'), css('--q')], GREEN = css('--moved');
+const el = (tag, at, parent, text) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (text != null) e.textContent = text; if (parent) parent.append(e); return e; };
+const press = (b, on) => b.setAttribute('aria-pressed', on ? 'true' : 'false');
+const num = v => v >= 9.95 ? Math.round(v).toLocaleString('en') : v.toFixed(1);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- 1: the time machine ---------- */
+const A = D.chart, N = A.z.length, z = A.z.map(v => v / 1000), m = A.m.map(v => v / 100), r = A.r.map(v => v / 1000);
+const old = i => A.c[i] & 1;
+$('count').textContent = N.toLocaleString('en');
+const pics = new Map();
+const pic = src => { let im = pics.get(src); if (!im) { im = new Image(); im.onload = () => { im.ok = true; paint(); face(); }; pics.set(src, im); im.src = src; } return im; };
+const cell = (set, i) => { const n = set.row * set.row, j = i % n; return {im: pic(set.sheets[Math.floor(i / n)]), x: (j % set.row) * set.tile, y: Math.floor(j / set.row) * set.tile, w: set.tile}; };
+const stamp = i => cell(D, i);
+let seen = 0; const sharp = A.c.map(c => c & 4 ? seen++ : -1);
+const order = Array.from({length: N}, (_, i) => Math.imul(i + 1, 2654435761) >>> 0);
+const at = (xs, ys, v) => { let i = 1; while (i < xs.length - 1 && xs[i] < v) i++; const f = (v - xs[i - 1]) / (xs[i] - xs[i - 1]); return ys[i - 1] + f * (ys[i] - ys[i - 1]); };
+const law = (c, zz, mm) => { const p = A.law[c]; return Math.log10(p[0]) + p[1] * Math.log10(1 + zz) + p[2] * (mm - 10.7); };
+const ZA = 6, ZB = 0.6;
+const S = {z: 1.2, faces: true, on: [true, true], pick: -1, ring: true, mover: 0, shrunk: true, pair: 5, tint: true, quiz: null};
+const toSlider = v => 1000 * Math.log((1 + ZA) / (1 + v)) / Math.log((1 + ZA) / (1 + ZB));
+const fromSlider = v => (1 + ZA) * Math.pow((1 + ZB) / (1 + ZA), v / 1000) - 1;
+const X0 = 8.97, X1 = 11.65, Y0 = -0.72, Y1 = 1.30;
+let W = 0, H = 0, L = 50, B = 46, P = 54, slice = [], placed = [];
+const px = v => L + (v - X0) / (X1 - X0) * (W - L - 8), py = v => 6 + (Y1 - v) / (Y1 - Y0) * (H - B - 6);
+
+function choose() {
+  const a = Math.log(1 + S.z) - 0.1, b = Math.log(1 + S.z) + 0.1;
+  slice = [];
+  for (let i = 0; i < N; i++) { const v = Math.log(1 + z[i]); if (v >= a && v <= b && S.on[old(i)]) slice.push(i); }
+  slice.sort((i, j) => order[i] - order[j]);
+  placed = [];
+  if (S.faces) for (const i of slice) {
+    const x = px(m[i]), y = py(r[i]);
+    if (y < 6 + P * 0.3 || y > H - B - P * 0.3 || x < L + P * 0.3 || x > W - P * 0.4) continue;
+    if (placed.every(p => (p.x - x) ** 2 + (p.y - y) ** 2 > (0.86 * P) ** 2)) placed.push({i, x, y});
+  }
+}
+function paint() {
+  const c = $('sky'), g = c.getContext('2d'), k = devicePixelRatio || 1;
+  g.setTransform(k, 0, 0, k, 0, 0);
+  g.clearRect(0, 0, W, H);
+  g.save(); g.beginPath(); g.rect(L, 0, W - L, H - B); g.clip();
+  for (const i of slice) {
+    g.globalAlpha = S.faces ? 0.5 : 0.8;
+    g.fillStyle = HUE[old(i)];
+    g.beginPath(); g.arc(px(m[i]), py(r[i]), S.faces ? 1.8 : 3.4, 0, 7); g.fill();
+  }
+  g.globalAlpha = 1;
+  g.imageSmoothingQuality = 'high';
+  for (const p of placed) {
+    const s = stamp(p.i);
+    if (!s.im.ok) continue;
+    g.save(); g.beginPath(); g.arc(p.x, p.y, P / 2, 0, 7); g.clip();
+    g.fillStyle = '#000'; g.globalAlpha = 0.72; g.fill(); g.globalAlpha = 1;
+    g.globalCompositeOperation = 'lighten';
+    g.drawImage(s.im, s.x, s.y, D.tile, D.tile, p.x - P / 2, p.y - P / 2, P, P);
+    g.restore();
+    g.strokeStyle = HUE[old(p.i)]; g.globalAlpha = 0.55; g.lineWidth = 1; g.beginPath(); g.arc(p.x, p.y, P / 2 - 0.5, 0, 7); g.stroke(); g.globalAlpha = 1;
+  }
+  const i = S.pick;
+  if (i >= 0 && slice.includes(i)) {
+    const p = placed.find(q => q.i === i);
+    g.strokeStyle = INK; g.lineWidth = 2.5; g.beginPath(); g.arc(px(m[i]), py(r[i]), p ? P / 2 : 7, 0, 7); g.stroke();
+  }
+  g.restore();
+}
+function axes() {
+  const s = $('axes'); s.replaceChildren(); s.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const small = W < 520;
+  for (const v of [1, 3, 10, 30, 100, 300]) {
+    const x = px(9 + Math.log10(v));
+    el('line', {x1: x, x2: x, y1: 6, y2: H - B, stroke: LINE, 'stroke-width': 1, opacity: 0.45}, s);
+    el('text', {x, y: H - B + 18, 'text-anchor': 'middle'}, s, v);
+  }
+  for (const v of [1, 3, 10, 30]) {
+    const y = py(Math.log10(v / LY));
+    el('line', {x1: L, x2: W - 8, y1: y, y2: y, stroke: LINE, 'stroke-width': 1, opacity: 0.45}, s);
+    el('text', {x: L - 8, y: y + 4, 'text-anchor': 'end'}, s, v);
+  }
+  el('text', {x: (L + W) / 2, y: H - 6, 'text-anchor': 'middle'}, s, 'stars, in billion suns');
+  el('text', {x: 14, y: (H - B) / 2, transform: `rotate(-90 14 ${(H - B) / 2})`, 'text-anchor': 'middle'}, s, small ? 'half-light radius (1,000 ly)' : 'half-light radius, in thousand light-years');
+  const line = (c, zz, x0, x1, at) => el('line', {x1: px(x0), y1: py(law(c, zz, x0)), x2: px(x1), y2: py(law(c, zz, x1)), ...at}, s);
+  const now = {stroke: INK, 'stroke-width': 1.3, 'stroke-dasharray': '5 5', opacity: 0.6};
+  if (S.on[0]) {
+    line('SF', 0, 9.5, 11.5, now);
+    el('text', {x: px(11.5), y: py(law('SF', 0, 11.5)) - 7, 'text-anchor': 'end', class: 'name'}, s, small ? 'today' : 'today, by the same law');
+    line('SF', S.z, 9.3, 11.5, {stroke: '#141218', 'stroke-width': 6}); line('SF', S.z, 9.3, 11.5, {stroke: HUE[0], 'stroke-width': 3, 'stroke-linecap': 'round'});
+  }
+  if (S.on[1] && S.z < 2.55) { line('Q', S.z, 10.3, 11.5, {stroke: '#141218', 'stroke-width': 6}); line('Q', S.z, 10.3, 11.5, {stroke: HUE[1], 'stroke-width': 3, 'stroke-linecap': 'round'}); }
+  const mw = at(A.sky.z, A.sky.milky, S.z);
+  if (S.on[0] && mw > 9.02) {
+    const x = px(mw), y = py(law('SF', S.z, mw)), left = x > W - 160;
+    el('circle', {cx: x, cy: y, r: 8, fill: 'none', stroke: '#141218', 'stroke-width': 5}, s);
+    el('circle', {cx: x, cy: y, r: 8, fill: 'none', stroke: INK, 'stroke-width': 2.5}, s);
+    el('text', {x: left ? x - 14 : x + 14, y: y + (left ? -12 : 22), 'text-anchor': left ? 'end' : 'start', class: 'name'}, s, 'Milky Way ancestor');
+  }
+}
+function words() {
+  const age = at(A.sky.z, A.sky.age, S.z), back = at(A.sky.z, A.sky.back, S.z);
+  $('age').textContent = `${age.toFixed(1)} billion years after the Big Bang`;
+  $('back').textContent = `redshift ${S.z.toFixed(1)}, light on its way for ${back.toFixed(1)} billion years`;
+  $('shown').textContent = S.faces ? `${placed.length} of ${slice.length} galaxies shown as portraits` : `${slice.length} galaxies`;
+  const now = 10 ** law('SF', 0, 10.7) * LY, then = 10 ** law('SF', S.z, 10.7) * LY;
+  $('law').textContent = `At this time a galaxy of 50 billion suns that still made stars had half its light within ${num(then)},000 light-years. The same law (blue line) gives ${num(now)},000 for today, ${(now / then).toFixed(1)} times as wide.`;
+  if (then < 9.95) $('law').textContent = $('law').textContent.replace(`${num(then)},000`, (Math.round(then * 10) * 100).toLocaleString('en'));
+}
+function refresh() {
+  choose(); axes();
+  if (S.pick >= 0 && !slice.includes(S.pick) && slice.length) { S.pick = (placed[0] || {i: slice[0]}).i; face(); facts(); }
+  paint(); words(); $('t').value = toSlider(S.z);
+}
+function face() {
+  const c = $('big'), g = c.getContext('2d'), n = c.width, i = S.pick;
+  g.fillStyle = '#000'; g.fillRect(0, 0, n, n);
+  if (i < 0) return;
+  let s = stamp(i);
+  if (sharp[i] >= 0) { const b = cell(D.large, sharp[i]); if (b.im.ok) s = b; }
+  g.imageSmoothingQuality = 'high';
+  if (s.im.ok) g.drawImage(s.im, s.x + 0.5, s.y + 0.5, s.w - 1, s.w - 1, 0, 0, n, n);
+  if (S.ring && A.q[i] != null && A.t[i] != null) {
+    const a = 10 ** r[i] / 30 * n;
+    g.save(); g.translate(n / 2, n / 2); g.rotate(-A.t[i] * Math.PI / 180);
+    g.strokeStyle = INK; g.lineWidth = 2.5; g.setLineDash([9, 8]); g.beginPath(); g.ellipse(0, 0, a, a * A.q[i] / 100, 0, 0, 7); g.stroke(); g.restore();
+  }
+  const bar = 30 / LY / 30 * n;
+  g.fillStyle = INK; g.fillRect(22, n - 28, bar, 4); g.font = '22px "Segoe UI",system-ui,sans-serif'; g.fillText('30,000 light-years', 22, n - 38);
+}
+function facts() {
+  const i = S.pick, f = $('facts'); f.replaceChildren();
+  if (i < 0) return;
+  const back = at(A.sky.z, A.sky.back, z[i]), size = 10 ** r[i] * LY * 1000, c = old(i) ? 'Q' : 'SF', ns = A.n[i];
+  const typical = 10 ** law(c, z[i], m[i]) * LY * 1000, mass = 10 ** (m[i] - 9);
+  const add = (a, b) => { const x = document.createElement('dt'), y = document.createElement('dd'); x.textContent = a; y.textContent = b; f.append(x, y); };
+  const round = v => (v >= 10000 ? Math.round(v / 1000) * 1000 : Math.round(v / 100) * 100).toLocaleString('en');
+  add('Its light left', `${back.toFixed(1)} billion years ago, redshift ${z[i].toFixed(2)} (${A.c[i] & 2 ? 'from a spectrum' : 'from colours'})`);
+  add('Stars', `${num(mass)} billion suns, ${old(i) ? 'no longer making new ones' : 'and making more'}`);
+  add('Half the light lies within', `${round(size)} light-years` + ((c === 'SF' && m[i] > 9.4) || (c === 'Q' && m[i] > 10.2 && z[i] < 2.6) ? `; ${round(typical)} was typical` : ''));
+  if (ns != null) add('Profile', ns < 15 ? 'spread out like a disc' : ns > 25 ? 'strongly concentrated' : 'in between disc and spheroid');
+}
+function pick(i) { if (i === S.pick) return; S.pick = i; face(); facts(); paint(); }
+function near(e) {
+  const b = $('plot').getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+  let best = -1, d = (P / 2) ** 2;
+  for (const p of placed) { const q = (p.x - x) ** 2 + (p.y - y) ** 2; if (q < d) { d = q; best = p.i; } }
+  if (best < 0) { d = 14 ** 2; for (const i of slice) { const q = (px(m[i]) - x) ** 2 + (py(r[i]) - y) ** 2; if (q < d) { d = q; best = i; } } }
+  return best;
+}
+for (const t of ['pointermove', 'pointerdown']) $('plot').addEventListener(t, e => { const i = near(e); if (i >= 0) pick(i); });
+const step = d => { const a = placed.length ? placed.map(p => p.i) : slice; if (a.length) pick(a[(Math.max(a.indexOf(S.pick), d > 0 ? -1 : 0) + d + a.length) % a.length]); };
+$('plot').addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[e.key]; if (d) { e.preventDefault(); step(d); } });
+$('next').onclick = () => step(1);
+$('ring').onclick = () => { S.ring = !S.ring; press($('ring'), S.ring); face(); };
+$('faces').onclick = () => { S.faces = !S.faces; label(); refresh(); };
+const label = () => { $('faces').textContent = S.faces ? 'Show as dots' : 'Show as portraits'; $('faces').removeAttribute('aria-pressed'); };
+['kSF', 'kQ'].forEach((id, k) => { $(id).onclick = () => { S.on[k] = !S.on[k]; press($(id), S.on[k]); refresh(); }; });
+$('t').oninput = () => { stop(); S.z = fromSlider(+$('t').value); refresh(); };
+let run = 0;
+const stop = () => { cancelAnimationFrame(run); clearTimeout(run); run = 0; press($('play'), false); $('play').textContent = 'Play'; };
+$('play').onclick = () => {
+  if (run) { stop(); return; }
+  let v = +$('t').value > 985 ? 0 : +$('t').value, last = performance.now();
+  press($('play'), true); $('play').textContent = 'Pause';
+  const go = now => {
+    v += still ? 60 : (now - last) / 18; last = now;
+    S.z = fromSlider(Math.min(v, 1000)); refresh();
+    if (v >= 1000) { stop(); return; }
+    run = still ? setTimeout(() => go(performance.now()), 900) : requestAnimationFrame(go);
+  };
+  run = requestAnimationFrame(go);
+};
+function size() {
+  const w = $('plot').parentElement.clientWidth, k = devicePixelRatio || 1;
+  if (w === W) return;
+  W = w; H = Math.round(Math.max(330, Math.min(w * 0.62, 580))); L = w < 520 ? 44 : 50; P = Math.max(38, Math.min(62, w / 12.5));
+  $('plot').style.height = H + 'px'; $('sky').width = W * k; $('sky').height = H * k;
+  refresh();
+}
+
+/* ---------- 2: sent away ---------- */
+function trip() {
+  const g = D.sent[S.mover], list = $('trip'); list.replaceChildren();
+  g.tiles.forEach((t, k) => {
+    if (k && t.s !== (S.shrunk ? 1 : 0)) return;
+    const li = document.createElement('li'), f = document.createElement('figure'), d = document.createElement('div'), c = document.createElement('figcaption'), s = document.createElement('small');
+    d.style.backgroundImage = `url(${g.img})`; d.style.backgroundPosition = `${k / 8 * 100}% 0`; d.setAttribute('role', 'img');
+    d.setAttribute('aria-label', `${g.name} at redshift ${t.z}`);
+    c.textContent = k ? `Moved to redshift ${t.z}` : `As it is, redshift ${t.z}`;
+    s.textContent = `${at(A.sky.z, A.sky.back, t.z).toFixed(1)} billion years back`;
+    c.append(s); f.append(d, c); li.append(f); list.append(li);
+  });
+  [...$('movers').children].forEach((b, k) => press(b, k === S.mover));
+  press($('same'), !S.shrunk); press($('shrunk'), S.shrunk);
+}
+D.sent.forEach((g, k) => {
+  const b = document.createElement('button'); b.style.backgroundImage = `url(${g.img})`; b.style.backgroundSize = '900% 100%'; b.style.backgroundPosition = '0 0';
+  b.title = g.name; b.setAttribute('aria-label', g.name); b.onclick = () => { S.mover = k; trip(); }; $('movers').append(b);
+});
+$('same').onclick = () => { S.shrunk = false; trip(); lop(); };
+$('shrunk').onclick = () => { S.shrunk = true; trip(); lop(); };
+function lop() {
+  const s = $('lop'), w = s.parentElement.clientWidth, h = 270, l = 46, b = 44, Q = D.smooth; s.replaceChildren();
+  s.setAttribute('viewBox', `0 0 ${w} ${h}`); s.style.height = h + 'px'; s.style.width = '100%';
+  const x = v => l + Math.log((1 + v) / 1.5) / Math.log(7.4 / 1.5) * (w - l - 10), y = v => 10 + (0.24 - v) / 0.24 * (h - b - 10);
+  for (const v of [0, 0.1, 0.2]) { el('line', {x1: l, x2: w - 10, y1: y(v), y2: y(v), stroke: LINE, opacity: v ? 0.6 : 1}, s); el('text', {x: l - 8, y: y(v) + 4, 'text-anchor': 'end'}, s, v ? v.toFixed(1) : '0'); }
+  for (const v of [0.5, 1, 2, 3, 4, 6]) el('text', {x: x(v), y: h - b + 20, 'text-anchor': 'middle'}, s, v);
+  el('text', {x: (l + w) / 2, y: h - 5, 'text-anchor': 'middle'}, s, 'redshift');
+  const c = Q.home.concat(S.shrunk ? Q.shrunk : Q.same);
+  el('path', {d: 'M' + c.map(p => `${x(p[0]).toFixed(1)} ${y(p[1]).toFixed(1)}`).join('L'), fill: 'none', stroke: GREEN, 'stroke-width': 3, 'stroke-linejoin': 'round'}, s);
+  for (const p of c.slice(1)) el('circle', {cx: x(p[0]), cy: y(p[1]), r: 4, fill: GREEN}, s);
+  for (const p of Q.real) { const o = el('circle', {cx: x(p[0]), cy: y(p[1]), r: 6, fill: HUE[0], stroke: css('--panel'), 'stroke-width': 1.5}, s); el('title', {}, o, `real galaxies at redshift ${p[0]}: ${p[1].toFixed(2)}`); }
+  const e = c[c.length - 1], f = Q.real[Q.real.length - 1];
+  el('text', {x: x(e[0]) + 4, y: y(e[1]) + 24, 'text-anchor': 'end'}, s, 'moved galaxies').setAttribute('style', `fill:${INK}`);
+  el('text', {x: x(f[0]) + 10, y: y(0.2) - 6, 'text-anchor': 'end'}, s, 'real galaxies').setAttribute('style', `fill:${INK}`);
+}
+
+/* ---------- 3: Hubble and JWST ---------- */
+const NOTE = ['A long bar with an arm at each end. Hubble saw it too, only blurred.', 'A bar inside a ring of two arms. Both telescopes show the bar; JWST separates the arms from the disc.', 'Two broad arms wind around a bright centre, with a small neighbour on the left.',
+  'For Hubble a pale patch with a bright point. JWST resolves a spiral with bright knots.', 'In the shorter light, a disc full of knots without a centre. JWST in colour shows the centre, glowing red.', 'A dusty disc. Its long bar stands out only in the red light that Hubble could not record.', 'A ragged disc. Again the centre appears only in red light.'];
+function pair() {
+  const p = D.pairs[S.pair];
+  $('over').src = p.hubble; $('under').src = S.tint ? p.colour : p.webb;
+  $('right').textContent = S.tint ? 'JWST, 1.5 to 4.4 micron' : 'JWST, 1.5 micron'; $('left').textContent = 'Hubble, 1.5 micron';
+  $('pairname').textContent = `Redshift ${p.z.toFixed(2)}: ${at(A.sky.z, A.sky.back, p.z).toFixed(1)} billion years ago`;
+  $('pairsay').textContent = NOTE[S.pair];
+  press($('alike'), !S.tint); press($('tint'), S.tint);
+  [...$('couples').children].forEach((b, k) => press(b, k === S.pair));
+}
+const cut = v => { $('over').style.clipPath = `inset(0 ${100 - v}% 0 0)`; $('edge').style.left = v + '%'; $('slide').value = v; };
+D.pairs.forEach((p, k) => { const b = document.createElement('button'); b.style.backgroundImage = `url(${p.colour})`; b.setAttribute('aria-label', `Galaxy at redshift ${p.z}`); b.onclick = () => { S.pair = k; pair(); }; $('couples').append(b); });
+$('alike').onclick = () => { S.tint = false; pair(); };
+$('tint').onclick = () => { S.tint = true; pair(); };
+$('slide').oninput = () => cut(+$('slide').value);
+let held = false;
+const drag = e => { const b = $('stage').getBoundingClientRect(); cut(Math.max(0, Math.min(100, (e.clientX - b.left) / b.width * 100))); };
+$('stage').addEventListener('pointerdown', e => { held = true; try { $('stage').setPointerCapture(e.pointerId); } catch {} drag(e); });
+$('stage').addEventListener('pointermove', e => { if (held || e.pointerType === 'mouse') drag(e); });
+for (const t of ['pointerup', 'pointercancel']) $('stage').addEventListener(t, () => { held = false; });
+
+/* ---------- 4: bar or not? ---------- */
+const NQ = D.quiz.length, barred = q => q.gz !== 'No';
+const fresh = () => ({k: 0, said: []});
+S.quiz = fresh();
+function ask() {
+  const q = S.quiz, done = q.said.length > q.k, over = q.k >= NQ, g = D.quiz[Math.min(q.k, NQ - 1)];
+  $('face').src = g.img; $('mark').replaceChildren();
+  $('step').textContent = over ? 'That was the last one.' : `Galaxy ${q.k + 1} of ${NQ}, redshift ${g.z}. The frame is 78,000 light-years wide.`;
+  $('yes').hidden = $('no').hidden = done || over; $('on').hidden = !(done || over); $('on').textContent = over ? 'Start again' : q.k === NQ - 1 ? 'See the result' : 'Next galaxy';
+  const v = $('verdict'); v.replaceChildren(); v.hidden = !done || over;
+  if (done && !over) {
+    const add = (a, b) => { const x = document.createElement('dt'), y = document.createElement('dd'); x.textContent = a; y.textContent = b; v.append(x, y); };
+    add('You', q.said[q.k] ? 'bar' : 'no bar'); add('Volunteers', {Strong: 'strong bar', Weak: 'weak bar', No: 'no bar'}[g.gz]); add('Computer', g.bar ? 'bar, marked in the picture' : 'no bar');
+    if (g.bar) for (const s of [-1, 1]) { const t = g.pa * Math.PI / 180, a = g.a * 100; el('line', {x1: 50 + s * (a + 2) * Math.cos(t), y1: 50 - s * (a + 2) * Math.sin(t), x2: 50 + s * (a + 11) * Math.cos(t), y2: 50 - s * (a + 11) * Math.sin(t), stroke: HUE[1], 'stroke-width': 1.4, 'stroke-linecap': 'round'}, $('mark')); }
+  }
+  const n = q.said.length, you = q.said.filter((a, k) => a === barred(D.quiz[k])).length, pc = D.quiz.slice(0, n).filter(g => g.bar === barred(g)).length;
+  $('score').textContent = n ? `Agreement with the volunteers after ${n} ${n === 1 ? 'galaxy' : 'galaxies'}: you ${you}, computer ${pc}.` : '';
+  const c = D.rates;
+  $('fine').textContent = n ? `Over all ${c.bar.n + c.No.n} galaxies the computer finds ${Math.round(100 * c.bar.cross_validated)}% of the volunteers' bars and sees one in ${Math.round(100 * c.No.cross_validated)}% of the galaxies they call unbarred. People disagree as well: of 31 bars that one team of astronomers found here by eye, the volunteers call 12 unbarred.` : '';
+}
+const say = v => { S.quiz.said[S.quiz.k] = v; ask(); };
+$('yes').onclick = () => say(true); $('no').onclick = () => say(false);
+$('on').onclick = () => { if (S.quiz.k >= NQ) S.quiz = fresh(); else S.quiz.k++; ask(); };
+
+/* ---------- start; settings survive a new version of the page ---------- */
+function start(d) {
+  const s = d && d.s;
+  if (s && typeof s === 'object') {
+    if (typeof s.z === 'number' && s.z >= ZB && s.z <= ZA) S.z = s.z;
+    for (const k of ['faces', 'ring', 'shrunk', 'tint']) if (typeof s[k] === 'boolean') S[k] = s[k];
+    if (Array.isArray(s.on) && s.on.length === 2) S.on = s.on.map(Boolean);
+    if (Number.isInteger(s.pick) && s.pick >= 0 && s.pick < N) S.pick = s.pick;
+    if (Number.isInteger(s.mover) && D.sent[s.mover]) S.mover = s.mover;
+    if (Number.isInteger(s.pair) && D.pairs[s.pair]) S.pair = s.pair;
+    const q = s.quiz;
+    if (q && Number.isInteger(q.k) && q.k >= 0 && q.k <= NQ && Array.isArray(q.said) && q.said.length >= q.k && q.said.length <= Math.min(q.k + 1, NQ)) S.quiz = {k: q.k, said: q.said.map(Boolean)};
+  }
+  label(); press($('kSF'), S.on[0]); press($('kQ'), S.on[1]); press($('ring'), S.ring);
+  size(); new ResizeObserver(() => { size(); lop(); }).observe($('plot').parentElement);
+  if (S.pick < 0) { const p = placed.filter(q => !old(q.i) && m[q.i] > 10.5 && r[q.i] > 0.75)[0] || placed[0]; if (p) S.pick = p.i; }
+  face(); facts(); paint(); trip(); lop(); pair(); cut(50); ask();
+}
+window.claude?.hot?.snapshot?.(() => ({s: S}));
+if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
